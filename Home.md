@@ -67,7 +67,7 @@ To install Galacticus from source (necessary only if you want to modify or add t
 
 //Note that the degree of success you experience with the installation script may be less than you hoped for!// If the script fails, open a bug report at the [installation scripts repo](https://bitbucket.org/galacticusdev/installationscripts).
 
-Step-by-step instructions on how to compile Galacticus on [Linux](https://bitbucket.org/galacticusdev/galacticus/wiki/Installation%20from%20source) and [Mac OS](https://bitbucket.org/galacticusdev/galacticus/wiki/Install%20from%20source%20on%20Mac%20OS) yourself are also available.
+Step-by-step instructions on how to compile Galacticus on [Linux](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source) yourself are also available.
 
 == Contribution guidelines =
 
