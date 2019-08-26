@@ -1,14 +1,14 @@
-= Welcome to Galacticus =
+# Welcome to Galacticus
 
 Welcome to the Galacticus project. Galacticus is a semi-analytic model of galaxy formation - a powerful toolkit for modeling the physics of how galaxies form. For a scientific description of the model see the [New Astronomy article](http://arxiv.org/abs/1008.1786) on Galacticus.
 
-== Contact =
+## Contact
 
 For questions about installing or using Galacticus, please contact:
 
 * [Andrew Benson](mailto:abenson@carnegiescience.edu) (repo owner)
 
-== Downloads ==
+## Downloads
 
 Snapshots of the entire source, along with statically-linked executables are created automatically every day. You can check the status of the automated builds [here](https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusStatus.html).
 
@@ -18,11 +18,11 @@ Snapshots of the entire source, along with statically-linked executables are cre
 * [Bundled external tools](https://bitbucket.org/galacticusdev/galacticus/downloads/tools.tar.bz2)
 * [Documentation](https://bitbucket.org/galacticusdev/galacticus/downloads/Galacticus.pdf)
 
-== How do I install and use Galacticus? ==
+## How do I install and use Galacticus?
 
 Galacticus is designed to run on Linux systems - we currently do not support installation on Mac OS. 
 
-=== Installing using a pre-compiled binary ===
+### Installing using a pre-compiled binary
 
 By far the easiest way to install and use Galacticus is to use a pre-compiled binary. To do this:
 
@@ -61,7 +61,7 @@ You can then run a quick test model using:
 galacticus.exe parameters/quickTest.xml
 ```
 
-=== Installing from source ===
+### Installing from source
 
 To install Galacticus from source (necessary only if you want to modify or add to the code yourself), the recommended approach is to use the [installation script](https://bitbucket.org/galacticusdev/installationscripts/src/installationScripts/galacticusInstall.sh). The installation script will attempt to download and install all dependencies, before downloading and installing Galacticus.
 
@@ -69,6 +69,6 @@ To install Galacticus from source (necessary only if you want to modify or add t
 
 Step-by-step instructions on how to compile Galacticus on [Linux](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source) yourself are also available.
 
-== Contribution guidelines =
+## Contribution guidelines
 
 * ....
