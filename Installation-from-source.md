@@ -111,7 +111,7 @@ Galacticus uses Perl during compilation to preprocess the source code. The follo
 
 If you cannot install these packages via you distro's package manager you can install via CPAN, e.g.:
 ```
-perl -MCPAN -e 'install Scalar::Util'
+perl -MCPAN -e 'install(Scalar::Util)'
 ```
 Note that if you do not have root access you will first need to install Perls' ```local::lib``` module to permit you to install these packages as a non-root user:
 ```
