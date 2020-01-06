@@ -65,7 +65,7 @@ galacticus.exe parameters/quickTest.xml
 
 To install Galacticus from source (necessary only if you want to modify or add to the code yourself), the recommended approach is to use the [installation script](https://bitbucket.org/galacticusdev/installationscripts/src/installationScripts/galacticusInstall.sh). The installation script will attempt to download and install all dependencies, before downloading and installing Galacticus.
 
-//Note that the degree of success you experience with the installation script may be less than you hoped for!// If the script fails, open a bug report at the [installation scripts repo](https://bitbucket.org/galacticusdev/installationscripts).
+**Note that the degree of success you experience with the installation script may be less than you hoped for!** If the script fails, open a bug report at the [installation scripts repo](https://bitbucket.org/galacticusdev/installationscripts).
 
 Step-by-step instructions on how to compile Galacticus on [Linux](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source) yourself are also available.
 
