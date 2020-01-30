@@ -12,18 +12,17 @@ Throughout these instructions it is assumed that libraries and other tools neede
 
 ## Compilers ##
 
-Galacticus is usually built using the GCC compiler. Currently a very recent version of GCC is needed to support the Fortran 2003/2008 features which Galacticus uses. It is recommended to use [GCC 10.0](https://gcc.gnu.org/gcc-10/criteria.html). However, GCC 10.0 (the current trunk) contains a bug which prevents Galacticus from compiling and has yet to be fixed (see the [bug report](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=87103) for details). Therefore, GCC 10.0 should be compiled from source, as follows:
+Galacticus is usually built using the GCC compiler. Currently a very recent version of GCC is needed to support the Fortran 2003/2008 features which Galacticus uses. It is recommended to use [GCC 10.0](https://gcc.gnu.org/gcc-10/criteria.html) - earlier versions contain compiler bugs which will prevent Galacticus from being compiled. Currently, GCC 10.0 should be compiled from source, as follows:
 
 
 ```
-wget https://bigsearcher.com/mirrors/gcc/snapshots/10-20190609/gcc-10-20190609.tar.xz
-tar xvf gcc-10-20190609.tar.xz
-cd gcc-10-20190609
+wget https://bigsearcher.com/mirrors/gcc/snapshots/10-20200126/gcc-10-20200126.tar.xz
+tar xvf gcc-10-20200126.tar.xz
+cd gcc-10-20200126
 ./contrib/download_prerequisites
-sed -i~ -r s/"gfc_internal_error \(\"new_symbol\(\): Symbol name too long\"\);"/"printf \(\"new_symbol\(\): Symbol name too long\"\);"/ gcc/fortran/symbol.c
 cd..
-mkdir gcc-10-20190609-build
-cd gcc-10-20190609-build
+mkdir gcc-10-20200126-build
+cd gcc-10-20200126-build
 ../gcc/configure --prefix=$INSTALL_PATH --enable-languages=c,c++,fortran --disable-multilib
 make
 make install
