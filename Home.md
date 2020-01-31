@@ -26,14 +26,16 @@ Galacticus is designed to run on Linux systems - we currently do not support ins
 
 By far the easiest way to install and use Galacticus is to use a pre-compiled binary. To do this:
 
-* download and unpack the [datasets](https://github.com/galacticusorg/datasets) that are needed at run-time:
+* download and unpack the [source](https://github.com/galacticusorg/galacticus/archive/master.zip) and [datasets](https://github.com/galacticusorg/datasets) that are needed at run-time:
 
 ```
+wget https://github.com/galacticusorg/galacticus/archive/master.zip -O galacticus.zip
 wget https://github.com/galacticusorg/datasets/archive/master.zip -O datasets.zip
+unzip galacticus.zip
 unzip datasets.zip
 ```
 
-* download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe), and give it executable permissions:
+* download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe), put it inside the ```galacticus``` directory and give it executable permissions:
 
 ```
 cd galacticus
@@ -41,11 +43,11 @@ wget https://github.com/galacticusorg/galacticus/releases/download/masterRelease
 chmod u=wrx galacticus.exe
 ```
 
-* set environment variables to indicate the locations at which you downloaded the data:
+* set environment variables to indicate the locations at which you downloaded the source and data:
 
 ```
-
-export GALACTICUS_DATA_PATH=/path/to/data/folder
+export GALACTICUS_EXEC_PATH=/path/to/galacticus/folder
+export GALACTICUS_DATA_PATH=/path/to/datasets/folder
 ```
 
 (Galacticus needs to write some data files to disk at run time. Usually these are written to ``$GALACTICUS_DATA_PATH/dynamic/``. If you do not have write permission to that location, you should set the environment variable ``GALACTICUS_DYNAMIC_DATA_PATH`` to a path where dynamically-generated files can be written.)
@@ -53,7 +55,7 @@ export GALACTICUS_DATA_PATH=/path/to/data/folder
 You can then run a quick test model using:
 
 ```
-galacticus.exe parameters/quickTest.xml
+./galacticus.exe parameters/quickTest.xml
 ```
 
 ### Installing from source
