@@ -132,9 +132,8 @@ perl -I$HOME/perl5/lib/perl5 -Mlocal::lib >> $HOME/.bashrc
 ## Compiling Galacticus ##
 
 ```
-hg clone ssh://hg@bitbucket.org/galacticusdev/galacticus
+git clone git@github.com:galacticusorg/galacticus.git
 cd galacticus
-hg update default
 export GALACTICUS_EXEC_PATH=`pwd`
 make Galacticus.exe
 ```
