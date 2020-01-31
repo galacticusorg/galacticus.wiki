@@ -66,6 +66,10 @@ To install Galacticus from source (necessary only if you want to modify or add t
 
 Step-by-step instructions on how to compile Galacticus on [Linux](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source) yourself are also available.
 
+## Tutorials
+
+You can find a collection of tutorials on how to use Galacticus [here](https://github.com/galacticusorg/galacticus/wiki/Tutorials).
+
 ## Contribution guidelines
 
 * ....
