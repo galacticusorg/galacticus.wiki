@@ -12,11 +12,11 @@ For questions about installing or using Galacticus, please contact:
 
 Snapshots of the entire source, along with statically-linked executables are created automatically every day. You can check the status of the automated builds [here](https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusStatus.html).
 
-* [Bundled source code](https://bitbucket.org/galacticusdev/galacticus/get/default.tar.gz)
-* [Statically-linked binary (Linux x86_64)](https://bitbucket.org/galacticusdev/galacticus/downloads/galacticus.exe)
-* [Bundled datasets](https://bitbucket.org/galacticusdev/galacticus_datasets/get/default.tar.gz)
-* [Bundled external tools](https://bitbucket.org/galacticusdev/galacticus/downloads/tools.tar.bz2)
-* [Documentation](https://bitbucket.org/galacticusdev/galacticus/downloads/Galacticus.pdf)
+* [Bundled source code](https://github.com/galacticusorg/galacticus/archive/master.zip)
+* [Statically-linked binary (Linux x86_64)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe)
+* [Bundled datasets](https://github.com/galacticusorg/datasets/archive/master.zip)
+* [Bundled external tools](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/tools.tar.bz2)
+* [Documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf)
 
 ## How do I install and use Galacticus?
 
@@ -26,30 +26,25 @@ Galacticus is designed to run on Linux systems - we currently do not support ins
 
 By far the easiest way to install and use Galacticus is to use a pre-compiled binary. To do this:
 
-* download and unpack the [source](https://bitbucket.org/galacticusdev/galacticus/get/default.tar.gz), [datasets](https://bitbucket.org/galacticusdev/datasets/get/default.tar.gz), and [external tools](https://bitbucket.org/galacticusdev/galacticus/downloads/tools.tar.bz2) tarballs (which contain various tools and datasets that are needed at run-time):
+* download and unpack the [datasets](https://github.com/galacticusorg/datasets) that are needed at run-time:
 
 ```
-wget https://bitbucket.org/galacticusdev/galacticus/get/default.tar.gz -O galacticus.tar.gz
-wget https://bitbucket.org/galacticusdev/datasets/get/default.tar.gz -O galacticus_datasets.tar.gz
-mkdir galacticus; tar xvfz galacticus.tar.gz -C galacticus --strip-components 1
-mkdir datasets; tar xvfz galacticus_datasets.tar.gz -C datasets --strip-components 1
-cd datasets
-wget https://bitbucket.org/galacticusdev/galacticus/downloads/tools.tar.bz2
-tar xvfz tools.tar.gz
+wget https://github.com/galacticusorg/datasets/archive/master.zip -O datasets.zip
+unzip datasets.zip
 ```
 
-* download the [pre-compiled binary](https://bitbucket.org/galacticusdev/galacticus/downloads/galacticus.exe), and give it executable permissions:
+* download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe), and give it executable permissions:
 
 ```
 cd galacticus
-wget https://bitbucket.org/galacticusdev/galacticus/downloads/galacticus.exe
+wget https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe
 chmod u=wrx galacticus.exe
 ```
 
-* set environment variables to indicate the locations at which you downloaded the source and data:
+* set environment variables to indicate the locations at which you downloaded the data:
 
 ```
-export GALACTICUS_EXEC_PATH=/path/to/source/folder
+
 export GALACTICUS_DATA_PATH=/path/to/data/folder
 ```
 
@@ -63,9 +58,9 @@ galacticus.exe parameters/quickTest.xml
 
 ### Installing from source
 
-To install Galacticus from source (necessary only if you want to modify or add to the code yourself), the recommended approach is to use the [installation script](https://bitbucket.org/galacticusdev/installationscripts/src/installationScripts/galacticusInstall.sh). The installation script will attempt to download and install all dependencies, before downloading and installing Galacticus.
+To install Galacticus from source (necessary only if you want to modify or add to the code yourself), the recommended approach is to use the [installation script](https://raw.githubusercontent.com/galacticusorg/installationscripts/installationScripts/galacticusInstall.sh). The installation script will attempt to download and install all dependencies, before downloading and installing Galacticus.
 
-**Note that the degree of success you experience with the installation script may be less than you hoped for!** If the script fails, open a bug report at the [installation scripts repo](https://bitbucket.org/galacticusdev/installationscripts).
+**Note that the degree of success you experience with the installation script may be less than you hoped for!** If the script fails, open a bug report at the [installation scripts repo](https://github.com/galacticusorg/installationscripts).
 
 Step-by-step instructions on how to compile Galacticus on [Linux](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source) yourself are also available.
 
