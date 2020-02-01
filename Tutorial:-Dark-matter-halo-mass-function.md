@@ -10,7 +10,7 @@ Galacticus works by reading a parameter file that describes what you want it to 
 $ ./Galacticus.exe parameters/tutorials/haloMassFunction.xml
 ```
 
-If everything is working you should see output which look something like:
+If everything is working you should see output which looks something like:
 
 ```
               ##                                     
