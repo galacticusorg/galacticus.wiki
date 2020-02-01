@@ -36,7 +36,7 @@ and a file ```haloMassFunction.hdf5``` will have been created.
 
 # Understanding the input
 
-You can look at the entire parameter file for this tutorial [here](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/haloMassFunction.xml). Below we'll explore each section of the file to understand what it does. Galacticus parameter files use XML.
+You can look at the entire parameter file for this tutorial [here](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/haloMassFunction.xml). Below we'll explore each section of the file to understand what it does. Galacticus parameter files use [XML](https://www.w3schools.com/xml/xml_whatis.asp).
 
 ```
   <!-- Specify tasks to perform -->
@@ -76,7 +76,7 @@ In this block we're setting up a cosmological model. The first option specifies 
   </cosmologicalMassVarianceMethod>
 ```
 
-Next we set up the linear theory power spectrum. We choose to use the Eisenstein & Hu (1999) CDM transfer function, a power-law primordial power spectrum (with no running of the index). The "```powerSpectrumPrimordialTransferredMethod```" options specifies how to combine these into the linear theory power spectrum. The "```simple```" option just multiplies the primordial power spectrum by the transfer function squared. Finally, we specify a normalization for the power spectrum by choosing an option for computing the variance of the mas density field ("```filteredPower```" just means that we integrate the power spectrum under some window function - a top-hat function by default - to compute the variance), and then giving a value for the sigma_8 parameter.
+Next we set up the linear theory power spectrum. We choose to use the [Eisenstein & Hu (1999)](http://adsabs.harvard.edu/abs/1999ApJ...511....5E) CDM transfer function, a power-law primordial power spectrum (with no running of the index). The "```powerSpectrumPrimordialTransferredMethod```" options specifies how to combine these into the linear theory power spectrum. The "```simple```" option just multiplies the primordial power spectrum by the transfer function squared. Finally, we specify a normalization for the power spectrum by choosing an option for computing the variance of the mas density field ("```filteredPower```" just means that we integrate the power spectrum under some window function - a top-hat function by default - to compute the variance), and then giving a value for the sigma_8 parameter.
 
 ```
   <!-- Structure formation options -->
@@ -86,7 +86,7 @@ Next we set up the linear theory power spectrum. We choose to use the Eisenstein
   <virialDensityContrastMethod value="sphericalCollapseCllsnlssMttrCsmlgclCnstnt"/>
 ```
 
-This section deals with structure growth. We choose to model linear growth assuming collisionless matter, specify that critical overdensities for collapse of halos (as used in Press-Schechter-type models) and virial density contrasts of halos are computed using the spherical collapse model, and that the halo mass function should be computed using the fitting function of Tinker et al. (2008).
+This section deals with structure growth. We choose to model linear growth assuming collisionless matter, specify that critical overdensities for collapse of halos (as used in [Press-Schechter](http://adsabs.harvard.edu/abs/1974ApJ...187..425P)-type models) and virial density contrasts of halos are computed using the spherical collapse model, and that the halo mass function should be computed using the fitting function of [Tinker et al. (2008)](http://adsabs.harvard.edu/abs/2008ApJ...688..709T).
 
 ```
   <!-- Dark matter halo structure options -->
@@ -94,7 +94,7 @@ This section deals with structure growth. We choose to model linear growth assum
   <darkMatterProfileConcentrationMethod value="gao2008"/>
 ```
 
-We next specify how dark matter halo density profiles should be computed. We choose to use NFW halos, and the Gao et al. (2008) fitting function to assign them concentrations.
+We next specify how dark matter halo density profiles should be computed. We choose to use [NFW](http://adsabs.harvard.edu/abs/1997ApJ...490..493N) halos, and the [Gao et al. (2008)](http://adsabs.harvard.edu/abs/2008MNRAS.387..536G) fitting function to assign them concentrations.
 
 ```
   <!-- Output options -->
@@ -108,7 +108,7 @@ Finally we specify an file to output the results to, and a set of redshifts at w
 
 # Understanding the output
 
-The output file ```haloMassFunction.hdf5``` is an HDF5 file - it contains datasets organized into a hierarchical tree of "groups" (like files in a directories in a filesystem). Most programming languages have tools to interact with HDF5 files. Here we'll explore the output file using the command-line tools ```h5ls``` and ```h5dump```. 
+The output file ```haloMassFunction.hdf5``` is an [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) file - it contains datasets organized into a hierarchical tree of "groups" (like files in a directories in a filesystem). Most programming languages have tools to interact with HDF5 files. Here we'll explore the output file using the command-line tools [```h5ls```](https://portal.hdfgroup.org/display/HDF5/h5ls) and [```h5dump```](https://portal.hdfgroup.org/display/HDF5/h5dump). 
 
 To see the content of the file use:
 ```
