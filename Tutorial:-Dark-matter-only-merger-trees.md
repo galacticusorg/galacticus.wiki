@@ -81,7 +81,7 @@ Note the prefixes to these lines: "MM:" and " 2:". Galacticus runs in parallel w
 
 # Understanding the input
 
-We'll explore the relevant parts of the input parameter file. Sections that we've already explored in previous tutorials and which haven't changed we'll just skip over.
+We'll explore the relevant parts of the input parameter file - you can explore the full file [here](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/darkMatterOnlyMergerTrees.xml). Sections that we've already explored in previous tutorials and which haven't changed we'll just skip over.
 
 The first block in the parameter file is:
 ```
