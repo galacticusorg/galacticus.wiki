@@ -83,12 +83,14 @@ Note the prefixes to these lines: "MM:" and " 2:". Galacticus runs in parallel w
 
 We'll explore the relevant parts of the input parameter file. Sections that we've already explored in previous tutorials and which haven't changed we'll just skip over.
 
-The first block in the parameter file is
+The first block in the parameter file is:
 ```
   <!-- Specify tasks to perform -->
   <taskMethod value="evolveForests"/>
 ```
+As usual, we have to tell Galacticus what task we want it to perform (although, in this case we could omit this parameter as "```evolveForests```" is the default task). The "```evolveForests```" tasks tells Galacticus to generate a set of merger trees for dark matter halos, then evolve them forward in time according to whatever physics you specify and output the results.
 
+A merger tree is made up of a collection of "nodes" - you can think of a node as representing a single dark matter halo (or subhalo) along with everything inside it, such as gas, stars, black holes, etc. Each thing that a node may contain is called a "component" - so we next specify what components we want to use:
 ```
   <!-- Component selection -->
   <treeNodeMethodBasic             value="standard"/>
@@ -100,7 +102,12 @@ The first block in the parameter file is
   <treeNodeMethodSpheroid          value="null"    />
   <treeNodeMethodSpin              value="null"    />
 ```
+In this tutorial we're going to run a dark matter only model, so most of the components above which describe baryonic content are set to "null" - this deactivates those components. We set three components to something other than "null":
+*  The "basic" component tracks the total mass of each node and the time at which the node exists - so is (almost) always needed - we choose the "standard" implementation of this component (don't worry yet about what other choices there might be). 
+* The "darkMatterProfile" component tracks properties of the dark matter halo density profile. We're going to use NFW profiles for our halos, and these are defined by a scale-length. So, we choose the "scale" implementation of this component to allow Galacticus to track those scale-lengths.
+* The "satellite" component tracks details about the orbits of subhalos within their host halo. We choose the "standard" implementation which just tracks how long until the subhalo merges with its host halo, ignoring any other details.
 
+We next specify cosmological parameters - we've already seen this in previous tutorials, but there's a slight difference:
 ```
   <!-- Cosmological parameters and options -->
   <cosmologyFunctionsMethod  value="matterLambda"/>
@@ -112,7 +119,9 @@ The first block in the parameter file is
     <temperatureCMB  value=" 2.72548"/>
   </cosmologyParametersMethod>
 ```
+Note that we've set the "```OmegaBaryon```" parameter to zero since we want to run a dark matter only calculation.
 
+Next we specify the power spectrum. We've already seen this in previous tutorials, but here we again do something slightly different:
 ```
    <!-- Power spectrum options -->
   <transferFunctionMethod value="eisensteinHu1999">
@@ -127,7 +136,11 @@ The first block in the parameter file is
     </cosmologyParametersMethod>
   </transferFunctionMethod>
 ```
+Note that within the transfer function block we include a block of cosmological parameters. We've already specified cosmological parameters above, so why do so again here? Notice that here we've set a non-zero value for "```OmegaBaryon```", while above we set this parameter to zero. What's going on? Often, in dark matter-only N-body simulations the initial conditions (i.e. the density field, derived from the power spectrum) is computed assuming that the universe contains baryons (which is important since the baryons affect the power spectrum) even though the simulation itself is going to be run using only dark matter. This can be useful to capture features such as BAO in the simulation.
 
+Here we're doing the same thing. We want to run our calculation with no baryons, but construct our power spectrum including the effects of baryons. In this case, the transfer function method we've selected (Eisenstein & Hu 1999) needs to know the cosmological model. It will first look for a cosmological model specified inside its own block in the parameter file. If it finds one there, it will use it. If not, it moves up one level in the parameters structure and looks again, and uses whatever cosmological parameters it finds there.
+
+The task we've selected will generate and evolve a set of merger trees. Our next block of parameters therefore specifies what trees to create:
 ```
   <!-- Merger tree building options -->
   <mergerTreeConstructorMethod value="build"   />
@@ -147,12 +160,17 @@ The first block in the parameter file is
     <treesPerDecade  value="2"     />
   </mergerTreeBuildMassesMethod>
 ```
- 
+First we specify how to generate the trees. We select the "```build```" method, which means trees are built internally within Galacticus (other options including reading trees from a file). Then we need to specify the algorithm to use for that tree building - we go with the Cole et al. (2000) algorithm and specify two parameter values that control the numerical precision of the algorithm. That method requires some description of the branching probabilities in trees (i.e. the merger rates of dark matter halos) - we select the Parkinson, Cole, & Helly (2005) branching probabilties, and choose parameter values for that algorithm taken from their paper (we also specify the "```accuracyFirstOrder```" parameter which controls the numerical precision of the algorithm).
+
+Finally in this section we need to specify the _z_=0 masses of the trees and how many trees to create. There are many ways to do this, but we're going to use a uniform distribution of tree masses sampled from a distribution (the default distribution is just the halo mass function). We specify the minimum and maximum tree masses to use (masses are always in units of Solar masses, M<sub>☉</sub> - **not** h<sup>-1</sup>M<sub>☉</sub>). We also specify ```treesPerDecade```=2 - this is the number of trees per decade of halo mass to generate. In this case we have log<sub>10</sub>(1.0e13/1.0e10)=3 decades of halo mass, so we'll get a total of 6 trees.
+
+The next block of parameters specifies how Galacticus should handle the hierarchy of substructures that form as halos merge. We'll choose "```singleLevelHierarchy```" (currently the only option) which means that we don't allow for any levels of the hierarchy deeper than the first - so there are substructures, but not sub-substructures etc.
 ```
   <!-- Substructure hierarchy options -->
   <mergerTreeNodeMergerMethod value="singleLevelHierarchy"/>
 ```
 
+We next specify how the structure of our dark matter halos is to be determined. We'll use NFW density profiles, and choose their concentrations using the Gao et al. (2008) fitting function. We'll also set a limit on the concentration so that it can never go below 4 (which is unphysical, but can happen if the fitting function is applied far outside its range of validity):
 ```
   <!-- Dark matter halo structure options -->
   <darkMatterProfileDMOMethod            value="NFW"    />
@@ -160,11 +178,13 @@ The first block in the parameter file is
   <darkMatterProfileMinimumConcentration value="4"      />
 ```
 
+Since we want to run a dark matter-only calculation we need to switch off some baryonic physics that is on by default. Specifically we set the distribution of hot gas in halos to "```null```".
 ```
   <!-- Switch off baryonic physics -->
   <hotHaloMassDistributionMethod value="null"/>
 ```
 
+We've chosen how to build our merger trees, next we need to choose how to evolve them. We're just going to choose the standard evolvers for trees and nodes, and choose some reasonable values for the numerical precision parameters:
 ```
   <!-- Tree evolution -->
   <mergerTreeNodeEvolverMethod value="standard">
@@ -177,6 +197,7 @@ The first block in the parameter file is
   </mergerTreeEvolverMethod>
 ```
 
+Finally we specify what we want to be output. We'll choose a file name for the output, specify the redshifts at which we want to output the properties of nodes in the merger tree, and finally choose the outputter itself - we'll use the standard outputter which just writes lists of node properties to the file:
 ```
   <!-- Output options -->
   <galacticusOutputFileName value="darkMatterOnlyMergerTrees.hdf5"/>
