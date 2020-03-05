@@ -94,16 +94,21 @@ The following libraries are optional. Galacticus will detect them at build time 
 
 Galacticus uses Perl during compilation to preprocess the source code. The following Perl modules are required:
 
+* Clone:triangular_flag_on_post:
 * Cwd:triangular_flag_on_post:
 * Data::Dumper:triangular_flag_on_post:
 * DateTime:triangular_flag_on_post:
 * File::Copy:triangular_flag_on_post:
 * File::Slurp:triangular_flag_on_post:
+* IO::Scalar:triangular_flag_on_post:
 * LaTeX::Encode:triangular_flag_on_post:
+* List::Uniq:triangular_flag_on_post:
 * NestedMap:triangular_flag_on_post:
 * Scalar::Util:triangular_flag_on_post:
+* Sort::Topological:triangular_flag_on_post:
 * Term::ANSIColor:triangular_flag_on_post:
 * Text::Table:triangular_flag_on_post:
+* Text::Template:triangular_flag_on_post:
 * XML::SAX::ParserFactory:triangular_flag_on_post:
 * XML::Simple:triangular_flag_on_post:
 * XML::Validator::Schema:triangular_flag_on_post:
