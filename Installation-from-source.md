@@ -69,7 +69,7 @@ make install
 wget https://github.com/andreww/fox/archive/4.1.0.tar.gz -O fox-4.1.0.tar.gz
 tar -vxzf fox-4.1.0.tar.gz
 cd fox-4.1.0
-FC=gfortran ./configure
+FC=gfortran ./configure --prefix=$INSTALL_PATH 
 make
 make install
 ```
