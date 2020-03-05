@@ -104,6 +104,7 @@ Galacticus uses Perl during compilation to preprocess the source code. The follo
 * LaTeX::Encode:triangular_flag_on_post:
 * List::Uniq:triangular_flag_on_post:
 * NestedMap:triangular_flag_on_post:
+* Regexp::Common:triangular_flag_on_post:
 * Scalar::Util:triangular_flag_on_post:
 * Sort::Topological:triangular_flag_on_post:
 * Term::ANSIColor:triangular_flag_on_post:
