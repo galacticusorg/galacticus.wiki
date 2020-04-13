@@ -28,6 +28,14 @@ Basic compilation instructions can be found [here](https://github.com/galacticus
 
 # Debugging Options
 
+## Thread Analyzing
+
+Before running Galacticus inside a thread analyzer (such as [DRD](https://valgrind.org/docs/manual/drd-manual.html) or [Helgrind](https://valgrind.org/docs/manual/hg-manual.html)) you should:
+
+1. Configure GCC with with `--disable-linux-futex` option and recompile it - this is necessary since those thread analyzers don't correctly handle Linux futexes.
+
+2. Compile Galacticus with the `-DTHREADSAFEIO` option, which forces I/O operations to be compiled inside OpenMP `critical` sections - this is necessary because thread analyzers ([rightly](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=92836) or [wrongly](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=50175)) claim that `gfortran` I/O operations are not thread safe.
+
 ## "functionClass" Object Management
 
 ...
