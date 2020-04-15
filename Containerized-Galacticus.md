@@ -33,14 +33,23 @@ The following instructions show how to run Galacticus using a Singularity contai
   * `singularity pull shub://galacticusorg/galacticus`
   
 * Start a container from the image:
-  * `shell galacticusorg-galacticus-master-latest.simg`
+  * `singularity shell galacticus-latest.simg`
 
 * Once inside the container, you can find Galacticus in `/opt/galacticus`
 
+* Since Singularity doesn't allow you to write to the container you'll need to make a path for dynamically generated datasets. For example, to place this in your home directory do:
+```
+mkdir $HOME/datasets
+cd $HOME/datasets
+mkdir dynamic
+ln -sf /opt/datasets/static
+export GALACTICUS_DATA_PATH=$HOME/datasets
+```
+
 * Try running a simple model to check everything works:
 ```
-cd /opt/galacticus
-./Galacticus.exe parameters/quickTest.xml
+cd $HOME
+/opt/galacticus/Galacticus.exe /opt/galacticus/parameters/quickTest.xml
 ```
 
 * You can exit the container, but note that this will lose all of your work.
