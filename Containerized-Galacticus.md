@@ -37,12 +37,17 @@ The following instructions show how to run Galacticus using a Singularity contai
 
 * Once inside the container, you can find Galacticus in `/opt/galacticus`
 
-* Since Singularity doesn't allow you to write to the container you'll need to make a path for dynamically generated datasets. For example, to place this in your home directory do:
+* Since Singularity doesn't allow you to write to the container you'll need to make a path for dynamically generated datasets. For example, to place this in your home directory, and link to some of the pre-built tools, do:
 ```
 mkdir $HOME/datasets
 cd $HOME/datasets
 mkdir dynamic
 ln -sf /opt/datasets/static
+cd dynamic
+ln -sf /opt/datasets/dynamic/CAMB
+ln -sf /opt/datasets/dynamic/FSPS_v2.5 
+ln -sf /opt/datasets/dynamic/RecFast  
+ln -sf /opt/datasets/dynamic/c17.01
 export GALACTICUS_DATA_PATH=$HOME/datasets
 ```
 
