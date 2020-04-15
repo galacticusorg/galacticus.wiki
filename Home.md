@@ -20,7 +20,7 @@ Snapshots of the entire source, along with statically-linked executables are cre
 
 ## How do I install and use Galacticus?
 
-Galacticus is designed to run on Linux systems - we currently do not support installation on Mac OS. 
+Galacticus is designed to run on Linux systems. If you want to run Galacticus on Mac OS we recommend using a containerized version using Docker or Singularity (see these [instructions](https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus)).
 
 ### Installing using a pre-compiled binary
 
@@ -57,6 +57,10 @@ You can then run a quick test model using:
 ```
 ./galacticus.exe parameters/quickTest.xml
 ```
+
+### Using a container
+
+We provide Galacticus in containerized form using both Docker and Singularity. These create virtual environments in which Galacticus is already installed and ready for use - all you have to do is download them. Instructions for how to do this are available [here](https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus).
 
 ### Installing from source
 
