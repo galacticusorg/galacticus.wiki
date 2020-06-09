@@ -13,7 +13,7 @@ different luminosities.
 Typical uses of stellar spectra postprocessors include accounting for
 absorption of galaxy light by the intervening , or capturing only the
 light from recent star formation[<sup>1</sup>](#footnote1). A full list of the available
-postprocessors can be found in §\[sec:StellarSpectraPostprocessing\].
+postprocessors can be found in [here](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#stellarSpectraPostprocessing.anchor).
 
 If you don’t specify a postprocessing set, the “default” set (consisting
 of the `inoue2014` postprocessor; see
