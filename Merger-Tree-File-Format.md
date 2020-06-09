@@ -490,7 +490,7 @@ Forest Halos Group
 The `forestHalos` group contains the data describing the
 actual merger tree forests. Nodes from each forest must be stored
 contiguously. An example of this group is given below. In this example,
-`&lt;nodeCount&gt;` is the total number of nodes in all merger
+`<nodeCount>` is the total number of nodes in all merger
 tree forests.
 
     GROUP "forestHalos" {
@@ -776,7 +776,7 @@ Forests Group
 The `forests` group is optional and provides a convenience
 method for accessing the properties of individual forests. If present,
 it contains one group for each tree in the file, named
-`forest&lt;forestID&gt;` where `&lt;forestID&gt;` is
+`forest<forestID>` where `<forestID>` is
 the ID of the forest. Each of these groups should contain a set of
 scalar references to the sections of the datasets in the
 `forestHalos` group to which this forest corresponds. For
@@ -802,7 +802,7 @@ from N-body simulations for which it is often useful to track the
 location of, for example, the most bound particle associated with a
 subhalo even after that subhalo can no longer be tracked in the
 simulation. An example of this group is given below. In this example,
-`&lt;particleCount&gt;` is the total number of particles included
+`<particleCount>` is the total number of particles included
 in the group.
 
     GROUP "particles" {
