@@ -802,7 +802,7 @@ ID number 89 would be as follows:
        }
     }
 
-Particles Group {#sec:MergerTreeFormatDescription:Particles}
+Particles Group
 ===============
 
 The <span>particles</span> group is optional and contains information on
