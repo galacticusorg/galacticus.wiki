@@ -322,60 +322,51 @@ group (others may be added as desired).
 
 `startRedshift`: The redshift at which the simulation was begun.
 
-### <span style="font-variant:small-caps;">Gadget</span>-specific Standard Attributes
+### Gadget-specific Standard Attributes
 
 The following are standard attributes in the `simulation`
-group specifically relevant to simulations run with the [`<span
-style="font-variant:small-caps;">Gadget``](http://www.mpa-garching.mpg.de/gadget/)
+group specifically relevant to simulations run with the [Gadget](http://www.mpa-garching.mpg.de/gadget/)
 code. They typically reflect the values of parameters used by that code.
 
-`ErrTolIntAccuracy`: The integration accuracy used by `<span
-    style="font-variant:small-caps;">Gadget``;
+`ErrTolIntAccuracy`: The integration accuracy used by Gadget;
 
-`TypeOfTimestepCriterion`: The type of timestepping criterion used by `<span
-    style="font-variant:small-caps;">Gadget``;
+`TypeOfTimestepCriterion`: The type of timestepping criterion used by Gadget;
 
 `SofteningGas`: Specifies the (comoving) softening of the first particle group in
-    <span style="font-variant:small-caps;">Gadget</span>;
+    Gadget;
 
 `SofteningHalo`: Specifies the (comoving) softening of the second particle group in
-    <span style="font-variant:small-caps;">Gadget</span>;
+  Gadget;
 
 `SofteningDisk`: Specifies the (comoving) softening of the third particle group in
-    <span style="font-variant:small-caps;">Gadget</span>;
+   Gadget;
 
 `SofteningBulge`: Specifies the (comoving) softening of the fourth particle group in
-    <span style="font-variant:small-caps;">Gadget</span>;
+    Gadget;
 
 `SofteningStars`: Specifies the (comoving) softening of the fifth particle group in
-    <span style="font-variant:small-caps;">Gadget</span>;
+    Gadget;
 
 `SofteningBndry`: Specifies the (comoving) softening of the sixth particle group in
-    <span style="font-variant:small-caps;">Gadget</span>;
+    Gadget;
 
 `SofteningGasMaxPhys`: Specifies the maximum physical softening of the first particle group
-    in `<span
-    style="font-variant:small-caps;">Gadget``;
+    in Gadget;
 
 `SofteningHaloMaxPhys`: Specifies the maximum physical softening of the second particle
-    group in `<span
-    style="font-variant:small-caps;">Gadget``;
+    group in Gadget;
 
 `SofteningDiskMaxPhys`: Specifies the maximum physical softening of the third particle group
-    in `<span
-    style="font-variant:small-caps;">Gadget``;
+    in Gadget;
 
 `SofteningBulgeMaxPhys`: Specifies the maximum physical softening of the fourth particle
-    group in `<span
-    style="font-variant:small-caps;">Gadget``;
+    group in Gadget;
 
 `SofteningStarsMaxPhys`: Specifies the maximum physical softening of the fifth particle group
-    in `<span
-    style="font-variant:small-caps;">Gadget``;
+    in Gadget;
 
 `SofteningBndryMaxPhys`: Specifies the maximum physical softening of the sixth particle group
-    in `<span
-    style="font-variant:small-caps;">Gadget``.
+    in Gadget.
 
 Units Group
 ===========
