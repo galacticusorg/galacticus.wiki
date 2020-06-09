@@ -30,27 +30,26 @@ luminosities.
 The chain of postprocessors to apply for each set is then specified as
 follows:
 ```
-     <stellarPopulationSpectraPostprocessRecentMethods           value="inoue2014 recent"/>
-     <stellarPopulationSpectraPostprocessUnabsorbedMethods       value="identity"        />
-     <stellarPopulationSpectraPostprocessRecentUnabsorbedMethods value="recent"          />
+     <stellarPopulationSpectraPostprocessorBuilderMethod value="lookup">
+       <names value="default recent unabsorbed recentUnabsorbed"/>
+       <stellarPopulationSpectraPostprocessorMethod      value="inoue2014"/>
+       <stellarPopulationSpectraPostprocessorMethod      value="sequence"  >
+         <stellarPopulationSpectraPostprocessorMethod    value="inoue2014"/>
+         <stellarPopulationSpectraPostprocessorMethod    value="recent"    >
+     	   <timeLimit value="1.0e-2"/>
+         </stellarPopulationSpectraPostprocessorMethod>
+       </stellarPopulationSpectraPostprocessorMethod>
+       <stellarPopulationSpectraPostprocessorMethod      value="identity" />
+       <stellarPopulationSpectraPostprocessorMethod      value="recent"    >
+         <timeLimit value="1.0e-2"/>
+       </stellarPopulationSpectraPostprocessorMethod>
+     </stellarPopulationSpectraPostprocessorBuilderMethod>
 ```
-In this case we’ve constructed three new sets, in addition to the
-default set (which applies just the `inoue2014`
-postprocessor). The `recent` set applies both the
-`inoue2014` absorption postprocessor, followed by the
-`recent` postprocessor to retain only recently emitted light.
-The `unabsorbed` set ignores absorption entirely—it does this
-by using the `identity` postprocessor which leaves the
-spectrum unaffected. Finally, the `recentUnabsorbed` set
-applies only the `recent` filter while ignoring absorption.
+In this case we’ve constructed four postprocessor sets using the `lookup` `stellarPopulationSpectraPostprocessorBuilder`. This builder is responsible for constructing a suitable postprocessor from the names in the `luminosityPostprocessSet` parameter. The `lookup` implementation simply takes a list of postprocessor set names, and a corresponding list of `stellarPopulationSpectraPostprocessor`s and select the relevant one based on the name.
 
-In this way it is relatively easy to extract multiple different measures
-of luminosity from a Galacticus model. For example, you could construct four
-postprocessor sets, each corresponding to one of the four different
-absorption models (`lycSuppress`, `madau1995`,
-`meiksin2006`, and `inoue2014`) and apply these to
-the same luminosity filter to assess how luminosity depends on the model
-used.
+In the above the `default` set applies the `inoue2014` absorption postprocessor, while the `recent` set applies both the `inoue2014` absorption postprocessor, followed by the `recent` postprocessor to retain only recently emitted light. The `unabsorbed` set ignores absorption entirely—it does this by using the `identity` postprocessor which leaves the spectrum unaffected. Finally, the `recentUnabsorbed` set applies only the `recent` filter while ignoring absorption.
 
-<a name="footnote1">[1]</a>: Perhaps so that additional dust extinction can be applied to the
-    light of recently formed stars.
+In this way it is relatively easy to extract multiple different measures of luminosity from a Galacticus model. For example, you could construct four postprocessor sets, each corresponding to one of the four different
+absorption models (`lycSuppress`, `madau1995`, `meiksin2006`, and `inoue2014`) and apply these to the same luminosity filter to assess how luminosity depends on the model used.
+
+<a name="footnote1">[1]</a>: Perhaps so that additional dust extinction can be applied to the light of recently formed stars.
