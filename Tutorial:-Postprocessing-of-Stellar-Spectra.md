@@ -53,5 +53,5 @@ absorption models (`lycSuppress`, `madau1995`,
 the same luminosity filter to assess how luminosity depends on the model
 used.
 
-<a target="footnote1">[1]</a>: Perhaps so that additional dust extinction can be applied to the
+<a name="footnote1">[1]</a>: Perhaps so that additional dust extinction can be applied to the
     light of recently formed stars.
