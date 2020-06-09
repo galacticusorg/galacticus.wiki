@@ -1,6 +1,31 @@
 This page contains guidance on solving various problems that you
 might encounter when running .
 
+# Unrecognized parameter names
+
+## Migrating parameter files to new versions
+
+**Versioning of Galacticus is currently being revised - parameter migration may not work successfully until this is resolved**
+
+The names and allowed values of parameters often change between versions
+of Galacticus. To permit easy and error-free migration between versions a script
+is provided to translate parameter files from earlier to later versions.
+To migrate a parameter file simply use:
+```
+    ./scripts/aux/parametersMigrate.pl parameters.xml newParameters.xml
+```
+By default, this script will translate from the previous to the current
+version of Galacticus. If your parameter file contains a `version`
+element then this will be used to determine which version of Galacticus the
+parameter file was constructed for. The migration script will then
+migrate the parameter file through all intermediate versions to bring it
+into compliance with the current version. You can also specify input and
+output versions directly:
+```
+    ,.scripts/aux/parametersMigrate.pl parameters.xml newParameters.xml --inputVersion 0.9.0 --outputVersion 0.9.3
+```
+will convert `parameters.xml` from version 0.9.0 syntax to version 0.9.3 syntax.
+
 # Low CPU utilization with large numbers of output redshifts
 
 If a  model is failing to make use of the majority of the available CPU cycles, and you are running a model with a large number of output redshifts the problem may be that I/O to disk is limiting the rate at which merger trees can be processed. I/O occurs through the HDF5 library which provides caching functionality. Therefore, this problem can often
