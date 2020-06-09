@@ -310,7 +310,7 @@ group (others may be added as desired).
 
 <span>boxSize</span>: Relevant for cubic volumes typical of cosmological simulations, this
     attributes gives the length of the box in whatever unit system the
-    file used (see [Units Group](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format#UnitsGroup));
+    file used (see [Units Group](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format#units-group));
 
 <span>code</span>: The name of the code used to run the simulation;
 
