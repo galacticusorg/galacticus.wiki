@@ -614,6 +614,3 @@ For non-subhalos this property is equal to the usual
 
 <a href="#footnote1">[5]</a>: Note that these are not the ID numbers of the trees, just a
     sequential count of all trees retrieved.
-
-<a href="#footnote1">[6]</a>: Perhaps so that additional dust extinction can be applied to the
-    light of recently formed stars.
