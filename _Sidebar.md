@@ -5,4 +5,5 @@
 * [Tutorials](https://github.com/galacticusorg/galacticus/wiki/Tutorials)
    * [Dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function)
    * [Dark matter only merger trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-only-merger-trees)
+* [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
 * [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
