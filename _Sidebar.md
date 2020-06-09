@@ -7,5 +7,6 @@
    * [Dark matter only merger trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-only-merger-trees)
    * [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-Calculations)
    * [Instantaneous & Non-instantaneous recycling](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Instanteous-and-Non-Instantaneous-Recycling)
+   * [Postprocessing of stellar spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Postprocessing-of-Stellar-Spectra)
 * [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
 * [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
