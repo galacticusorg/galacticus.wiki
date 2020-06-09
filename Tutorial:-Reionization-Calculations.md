@@ -3,24 +3,26 @@ photoionized by light emitted by stars and AGN. To activate this
 calculation, include the following in your parameters file:
 ```
       <!-- IGM evolver -->
-      <intergalacticMediumStateMethod  value="internal"/>
-      <igmPropertiesCompute            value="true"    />
-      <igmPropertiesTimeCountPerDecade value="10"      />
-      
+      <intergalacticMediumStateMethod value="internal"/>
+      <universeOperatorMethod value="intergalacticMediumStateEvolve">
+        <timeCountPerDecade value=" 10"/>
+        <redshiftMaximum    value="150"/>
+      </universeOperatorMethod>    
+
       <!-- Background radiation -->
-      <backgroundRadiationCompute                  value="true"    />
-      <radiationIntergalacticBackgroundMethod      value="internal"/>
-      <backgroundRadiationWavelengthCountPerDecade value="50"      />
-      <backgroundRadiationTimeCountPerDecade       value="10"      />
+      <radiationFieldIntergalacticBackgroundMethod value="intergalacticBackgroundInternal">
+        <wavelengthCountPerDecade value="50"/>
+        <timeCountPerDecade       value="10"/>
+      </radiationFieldIntergalacticBackgroundMethod>
 
       <!-- Halo accretion options -->
       <accretionHaloMethod value="naozBarkana2007"/>
 ```
 The first block of parameters switches Galacticus to using an internal calculation
-for the state of the , instructs it to solve for properties as a
+for the state of the IGM, instructs it to solve for properties as a
 function of time, and specifies that properties should be updated 10
 times per decade of cosmic time. Specifically, at each of these time
-intervals, solving of galaxy evolution is halted and the evolved up to
+intervals, solving of galaxy evolution is halted and the IGM evolved up to
 this time using the currently computed photoionizing background
 spectrum.
 
@@ -31,15 +33,15 @@ which to tabulate the background per decade of wavelength and cosmic
 time are specified.
 
 Finally, the third block of parameters tells Galacticus to use the
-[`naozBarkana2007`](https://ui.adsabs.harvard.edu/abs/2007MNRAS.377..667N) prescription for computing gas accretion into halos
+[Naoz & Barkana (2007](https://ui.adsabs.harvard.edu/abs/2007MNRAS.377..667N); [`naozBarkana2007`](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#phys:accretionHalo:accretionHaloNaozBarkana2007)) prescription for computing gas accretion into halos
 from the IGM. This prescription uses the filtering mass to determine
 accretion rates, and will take the filtering mass from the internal
 evolution calculation.
 
 With these three sets of configurations, Galacticus will perform a self-consistent
-evolution of the —in the sense that the is ionized by photons emitted by
+evolution of the IGM—in the sense that the is ionized by photons emitted by
 model galaxies and AGN, while galaxy evolution is affected by the
-computed state of the model . Note that, when run in this way, Galacticus needs to
+computed state of the model IGM. Note that, when run in this way, Galacticus needs to
 keep all merger trees in memory simultaneously (as they are run
 synchronously to allow the properties to evolved alongside galaxy
 properties).
