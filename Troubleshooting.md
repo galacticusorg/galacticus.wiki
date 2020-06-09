@@ -5,7 +5,7 @@ might encounter when running .
 
 ## Migrating parameter files to new versions
 
-**Versioning of Galacticus is currently being revised - parameter migration may not work successfully until this is resolved**
+**_Versioning of Galacticus is currently being revised - parameter migration may not work successfully until this is resolved_**
 
 The names and allowed values of parameters often change between versions
 of Galacticus. To permit easy and error-free migration between versions a script
@@ -22,7 +22,7 @@ migrate the parameter file through all intermediate versions to bring it
 into compliance with the current version. You can also specify input and
 output versions directly:
 ```
-    ,.scripts/aux/parametersMigrate.pl parameters.xml newParameters.xml --inputVersion 0.9.0 --outputVersion 0.9.3
+    ./scripts/aux/parametersMigrate.pl parameters.xml newParameters.xml --inputVersion 0.9.0 --outputVersion 0.9.3
 ```
 will convert `parameters.xml` from version 0.9.0 syntax to version 0.9.3 syntax.
 
