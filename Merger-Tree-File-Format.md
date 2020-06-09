@@ -322,7 +322,7 @@ group (others may be added as desired).
 
 `startRedshift`: The redshift at which the simulation was begun.
 
-### `<span style="font-variant:small-caps;">Gadget``-specific Standard Attributes
+### `<span style="font-variant:small-caps;">Gadget</span>`-specific Standard Attributes
 
 The following are standard attributes in the `simulation`
 group specifically relevant to simulations run with the [`<span
@@ -336,22 +336,22 @@ code. They typically reflect the values of parameters used by that code.
     style="font-variant:small-caps;">Gadget``;
 
 `SofteningGas`: Specifies the (comoving) softening of the first particle group in
-    `<span style="font-variant:small-caps;">Gadget``;
+    `<span style="font-variant:small-caps;">Gadget</span>`;
 
 `SofteningHalo`: Specifies the (comoving) softening of the second particle group in
-    `<span style="font-variant:small-caps;">Gadget``;
+    `<span style="font-variant:small-caps;">Gadget</span>`;
 
 `SofteningDisk`: Specifies the (comoving) softening of the third particle group in
-    `<span style="font-variant:small-caps;">Gadget``;
+    `<span style="font-variant:small-caps;">Gadget</span>`;
 
 `SofteningBulge`: Specifies the (comoving) softening of the fourth particle group in
-    `<span style="font-variant:small-caps;">Gadget``;
+    `<span style="font-variant:small-caps;">Gadget</span>`;
 
 `SofteningStars`: Specifies the (comoving) softening of the fifth particle group in
-    `<span style="font-variant:small-caps;">Gadget``;
+    `<span style="font-variant:small-caps;">Gadget</span>`;
 
 `SofteningBndry`: Specifies the (comoving) softening of the sixth particle group in
-    `<span style="font-variant:small-caps;">Gadget``;
+    `<span style="font-variant:small-caps;">Gadget</span>`;
 
 `SofteningGasMaxPhys`: Specifies the maximum physical softening of the first particle group
     in `<span
@@ -846,7 +846,6 @@ in the group.
           DATASPACE  SIMPLE { ( <particleCount>, 3 ) / ( <particleCount>, 3 ) }
        }
     }
-
 Each particle should be stored contiguously (i.e. entries with the same
 `particleID` should be consecutive) and it is frequently
 convenient (although not required) that entries for each particle be
