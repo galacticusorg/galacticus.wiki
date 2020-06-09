@@ -12,7 +12,7 @@ different luminosities.
 
 Typical uses of stellar spectra postprocessors include accounting for
 absorption of galaxy light by the intervening , or capturing only the
-light from recent star formation[<sup>6</sup>](#footnote6). A full list of the available
+light from recent star formation[<sup>1</sup>](#footnote1). A full list of the available
 postprocessors can be found in §\[sec:StellarSpectraPostprocessing\].
 
 If you don’t specify a postprocessing set, the “default” set (consisting
@@ -52,3 +52,6 @@ absorption models (`lycSuppress`, `madau1995`,
 `meiksin2006`, and `inoue2014`) and apply these to
 the same luminosity filter to assess how luminosity depends on the model
 used.
+
+<a href="#footnote1">[1]</a>: Perhaps so that additional dust extinction can be applied to the
+    light of recently formed stars.
