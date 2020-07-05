@@ -8,18 +8,32 @@ following section provides guidance on the best choice of parameters.
 # Setting Input Parameters
 
 To utilize merger trees from the file[<sup>1</sup>](#footnote1) that you created in a Galacticus run
-it’s necessary to set two parameters in the input parameter file that
+it’s necessary to set two blocks of parameters in the input parameter file that
 you will use for the run:
 ```
-      <!-- Specify that merger trees are to be read from file, and give the name of the file to read -->
-      <mergerTreeConstructMethod value="read"             />
-      <mergerTreeReadFileName    value="myNBodyTrees.hdf5"/>
+      <!-- Specify that merger trees are to be read from file, give the name of the file to read, and the type of importer to use. -->
+  <mergerTreeConstructorMethod value="read">
+    <fileNames value="treeFile.hdf5"/>
+    <treeIndexToRootNodeIndex value="false"/>
+    <outputTimeSnapTolerance value="0.001"/>
+    <presetMergerTimes value="true"/>
+    <presetOrbits value="true"/>
+    <presetSpins value="false"/>
+    <presetPositions value="true"/>
+    <presetSubhaloMasses value="false"/>
+    <presetScaleRadii value="false"/>
+    <presetMergerNodes value="true"/>
+  </mergerTreeConstructorMethod>
+  <mergerTreeImporterMethod value="galacticus">
+    <fatalMismatches value="true"/>
+    <reweightTrees value="false"/>
+    <validate value="false"/>
+  </mergerTreeImporterMethod>
 ```
 The first of these `mergerTreeConstructMethod=read` tells Galacticus that merger trees will be
-constructed by reading them from a file. The second, `mergerTreeReadFileName`, gives the name of
-the file from which to read the trees.
+constructed by reading them from a file. The second, `mergerTreeImporterMethod`, gives the type of importer to use - in this case we use the `galacticus` importer which knows how to import data from the standard Galacticus merger to file format.
 
-In order to choose sensible settings for the various parameters that
+There are many sub-parameters which can be set to change the behavior of merger tree reading. In order to choose sensible settings for the various parameters that
 control merger trees read from file, it is recommended that you read
 through each of the items below and follow the guidance given.
 
