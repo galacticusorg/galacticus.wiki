@@ -9,6 +9,7 @@
    * [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-Calculations)
    * [Instantaneous & Non-instantaneous recycling](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Instanteous-and-Non-Instantaneous-Recycling)
    * [Postprocessing of stellar spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Postprocessing-of-Stellar-Spectra)
-   * [Generating-Mock-Catalogs-with-Lightcones](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones)
+   * [Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)
+   * [Generating Mock Catalogs with Lightcones](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones)
 * [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
 * [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
