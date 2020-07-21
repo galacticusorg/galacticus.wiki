@@ -31,7 +31,7 @@ make install
 
 ## Libraries ##
 
-There are several required (and some optional) libraries needed for Galacticus. The lists below give the preferred version for each library. The FGSL, HDF5, and FoX libraries should be compiled using the same version of GCC as used to compile Galacticus to ensure module file compatibility - instructions are given for these libraries, and ```$INSTALL_PATH``` should be added to the start of your ```PATH``` environment variable to ensure that the correct GCC is used.
+There are several required (and some optional) libraries needed for Galacticus. The lists below give the preferred version for each library. The HDF5, and FoX libraries should be compiled using the same version of GCC as used to compile Galacticus to ensure module file compatibility - instructions are given for these libraries, and ```$INSTALL_PATH``` should be added to the start of your ```PATH``` environment variable to ensure that the correct GCC is used.
 
 ### Required ###
 
@@ -43,16 +43,6 @@ cd  gsl-1.15
 ./configure --prefix=$INSTALL_PATH
 make
 make check
-make install
-```
-* FGSL [v0.9.4](https://www.lrz.de/services/software/mathematik/gsl/fortran/download/fgsl-0.9.4.tar.gz)
-
-```
-wget https://www.lrz.de/services/software/mathematik/gsl/fortran/download/fgsl-0.9.4.tar.gz
-tar -vxzf fgsl-0.9.4.tar.gz
-cd fgsl-0.9.4
-./configure --gsl $INSTALL_PATH --f90 gfortran --prefix $INSTALL_PATH
-make
 make install
 ```
 * HDF5 [v1.8.20](https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.20/src/hdf5-1.8.20.tar.gz)
