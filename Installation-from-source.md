@@ -35,11 +35,11 @@ There are several required (and some optional) libraries needed for Galacticus. 
 
 ### Required ###
 
-* GSL:triangular_flag_on_post: [v1.15](http://mirror.rit.edu/gnu/gsl/gsl-1.15.tar.gz)
+* GSL:triangular_flag_on_post: [v2.6](http://mirror.rit.edu/gnu/gsl/gsl-2.6.tar.gz)
 ```
-wget "http://mirror.rit.edu/gnu/gsl/gsl-1.15.tar.gz"
-tar xvfz gsl-1.15.tar.gz
-cd  gsl-1.15
+wget "http://mirror.rit.edu/gnu/gsl/gsl-2.6.tar.gz"
+tar xvfz gsl-2.6.tar.gz
+cd  gsl-2.6
 ./configure --prefix=$INSTALL_PATH
 make
 make check
