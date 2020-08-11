@@ -7,4 +7,17 @@ Note that the later tutorials build on the ideas presented in the earlier ones, 
 * [Computing the halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function)
 * [Computing dark matter only merger trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-only-merger-trees)
 
- 
+# Working with stellar populations
+
+* [Instantaneous & Non-instantaneous recycling](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Instanteous-and-Non-Instantaneous-Recycling)
+* [Postprocessing of stellar spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Postprocessing-of-stellar-spectra)
+
+# Working with N-body Merger Trees
+
+* [Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)
+* [Generating Mock Catalogs with Lightcones](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones)
+
+# Miscellaneous
+
+* [Computing power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-spectra)
+* [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-calculations)
