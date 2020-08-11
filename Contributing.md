@@ -106,3 +106,29 @@ In the “head fork” drop-down menu, select your fork, then use the
 changes in. Add a title and description for your pull request. Finally,
 click the “Create Pull Request” button. Assuming your code looks good
 and works, it can then be pulled into the  project.
+
+Making Bigger Changes
+---------------------
+
+For bigger changes, particularly those where you're adding a new feature, we recommend using Git's "branch" functionality. Using branches is straightforward. Begin with `master` and create a new branch:
+```
+git checkout -b myNewFeature
+```
+where `myNewFeature` is a name for your branch. Then begin working, make changes, add new files etc. You can make commits when necessary (and it's good to make several small commits rather than one big one). You should merge `master` into your branch as often as possible to avoid them getting out of sync (which makes for difficulty later when you want to merge your feature branch back into `master`):
+```
+git merge master
+git commit -m "merged master into myFeatureBranch"
+```
+Once the new branch is stable, you can merge it back into `master`:
+```
+git checkout master
+git merge myFeatureBranch
+git commit -m "merged myFeatureBranch"
+```
+Note that you can always go back and work on a branch later. Just do:
+```
+git checkout myFeatureBranch
+git merge master
+git commit -m "merged default into myFeatureBranch"
+```
+then continue to work with your branch as normal.
