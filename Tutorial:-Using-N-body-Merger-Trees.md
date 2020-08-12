@@ -1,6 +1,4 @@
-{#sec:nBodyRun}
-
-See §\[sec:MergerTreeBuilder\] for details of how to build merger tree
+See [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:MergerTreeBuilder) for details of how to build merger tree
 files suitable for input into Galacticus. There are many options which control
 precisely how merger trees read from file should be handled. The
 following section provides guidance on the best choice of parameters.
@@ -78,7 +76,7 @@ often built from “snapshots” of the simulation, i.e. all of the nodes
 exist at a set of discrete times. Often we want to output nodes at
 precisely these output times. In such cases it is useful to set the subparameter in the `mergerTreeConstructorMethod` block:
 ```
-     <outputTimeSnapTolerance  value="0.001"        />
+     <outputTimeSnapTolerance  value="0.001"/>
 ```
 which ensures that the times of nodes are adjusted to lie at precisely
 the output time if that time is within the specified relative tolerance
@@ -181,7 +179,7 @@ immediately prior to the merger and the time of virial radius crossing.
 If the computed orbit does not cross the virial radius of the larger
 halo or if the computed orbit is unbound, the above options cause an
 orbit to be preset by drawing orbital parameters at random from the
-chosen cosmological distribution (see §\[sec:SatelliteVirialOrbits\]).
+chosen cosmological distribution (see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:SatelliteVirialOrbits)).
 
 **Subhalo Merging:** If your merger trees contain subhalo
 information, that information can be used to specify when, and with
@@ -202,8 +200,7 @@ possibility that the subhalo should not actually merge immediately at
 this time. For example, in N-body simulations, the subhalo may have
 simply been lost due to limitations of resolution or halo finder
 algorithms. The final option specifies that some additional time until
-merging be added based on the subhalo merging timescale algorithm of [Boylan-Kolchin et al. (2008](https://ui.adsabs.harvard.edu/abs/2008MNRAS.383...93B); see
-§\[phys:satelliteMergingTimescales:satelliteMergingTimescalesBoylanKolchin2008\]),
+merging be added based on the subhalo merging timescale algorithm of [Boylan-Kolchin et al. (2008](https://ui.adsabs.harvard.edu/abs/2008MNRAS.383...93B); [`boylanKolchin2008`](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#phys:satelliteMergingTimescales:satelliteMergingTimescalesBoylanKolchin2008)),
 and computed using the last known orbital properties of the subhalo.
 
 **Halo Scale Radii:** If your merger trees contain
@@ -230,7 +227,7 @@ Finally, you can set a minimum halo mass via the parameter below which
 the scale radii or half-mass radii in your file should be considered not
 reliable. For halos below this mass, scale radii will instead be
 assigned via the selected dark matter halo concentration method (see
-§\[sec:DarkMatterProfileConcentration\]).
+[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:DarkMatterProfileConcentration)).
 
 **Halo Angular Momenta:** If your merger trees contain spin
 or angular momentum information these can be preset for each node.
@@ -245,7 +242,7 @@ Recommended settings are:
 The last of these options causes any halos for which the spin given in
 the merger tree file is non-positive to be assigned a spin at random
 instead, drawn from the specified cosmological distribution (see
-§\[sec:SpinParameterDistribution\]).
+[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:SpinParameterDistribution)).
 
 If subhalo masses are not included in their host halo masses in your
 merger tree file, you should specify how the angular momenta of subhalos
@@ -287,7 +284,7 @@ The Galacticus output file will then contain `satelliteNodeIndex`
 datasets which list the index (as given in the merger tree file) for all
 subhalos and halos. Without specifying this presetting, the index of
 subhalos is frozen at the index of the halo immediately prior to it
-becomming a subhalo.
+becoming a subhalo.
 
 The remainder of this section gives more detail about many of the
 parameters described above and how they affect handling of merger trees
@@ -370,8 +367,8 @@ that file. Merging is assumed to occur when the subhalo no longer has a
 distinct descendent (i.e. it descends into a non-subhalo). If merging
 times are to be computed in this way set
 ```
-  <treeNodeMethodSatellite         value="preset"/>
-  <mergerTreeConstructorMethod value="read">
+  <treeNodeMethodSatellite     value="preset"/>
+  <mergerTreeConstructorMethod value="read"   >
    <presetMergerTimes value="true"  />
   </mergerTreeConstructorMethod>
 ```
@@ -383,7 +380,7 @@ this way then instead set, for example,
   <treeNodeMethodSatellite         value="standard" />
   <satelliteMergingMethod          value="jiang2008"/>
   <mergerTreeConstructorMethod value="read">
-   <presetMergerNodes value="false"    />
+   <presetMergerNodes value="false"/>
   </mergerTreeConstructorMethod>
 ```
 which selects a standard satellite orbit method, prevents attempts to
@@ -410,7 +407,7 @@ merge. This functionality is motivated by the consideration that a
 subhalo vanishing from a simulation may be simply due to it dropping
 below resolution rather than it actually having undergone a merger. The
 parameter can be used to select a satellite merging timescale method
-(see §\[sec:SatelliteMergingTimescales\]) to use in this case. (It is
+(see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:SatelliteMergingTimescales)) to use in this case. (It is
 set by default to “`null`” such that no delay before merging
 occurs.) The orbit of the subhalo around its parent at the last time it
 is present in the merger tree is passed to this method and used to
@@ -477,7 +474,7 @@ If spins could not be determined for some halos the spin (or angular
 momentum) should be set to zero in the merger tree file, and the
 parameter set to `true`. Galacticus will then assign a spin to such
 halos by sampling from the selected spin distribution (see
-§\[sec:SpinParameterDistribution\]).
+[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:SpinParameterDistribution)).
 
 # Node Scale Radii
 
@@ -496,7 +493,7 @@ accuracy of the measured half-mass or scale radius. In such cases, use
 the parameter to specify the lowest mass halos for which the scale radii
 should be preset—lower mass halos will be assigned a scale radius using
 the method specified by the parameter (which will default to the value
-of ; see §\[sec:DarkMatterProfileConcentration\]). It is also possible
+of ; see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:DarkMatterProfileConcentration)). It is also possible
 to specify minimum and maximum allowed concentrations when computing the
 scale radius from the half mass radius using the and parameters. If
 matching the half mass radius would require a concentration outside of
@@ -526,7 +523,7 @@ trees can also be preset by setting the following subparameters of the `mergerTr
     `velocityDispersion` dataset to be present in the merger
     tree file).
 
-# Subhalo Promotion {#sec:Tutorial:NbodyTrees:SubhaloPromotion}
+# Subhalo Promotion
 
 A subhalo may, at a later time, become an isolated halo once again.
 Galacticus allows you to control whether such behavior is allowed, or should be
@@ -543,7 +540,7 @@ promoted will still exist, and may therefore form its own galaxy. This
 can result in double counting of mass, and so inhibiting subhalo
 promotion is not recommended.
 
-# “Fly-by” Halos {#sec:Tutorial:NbodyTrees:BranchJump}
+# “Fly-by” Halos
 
 In some cases, a halo that is part of one tree can later become part of
 another tree. This can happen in so-called “fly-by” encounters where a
@@ -589,7 +586,7 @@ To add particle tracking data to a merger tree file, follow these steps:
     in the last timestep in which it was identified;
 
 3.  For each subhalo, extract the redshift, position, and velocity of
-    that particle (which is usally trivial to do once its index
+    that particle (which is usually trivial to do once its index
     is known) at each subsequent timestep in the simulation;
 
 4.  Write these data (along with the particle index) to the
@@ -611,8 +608,8 @@ To add particle tracking data to a merger tree file, follow these steps:
 # Handling of Extremely Large Merger Tree Forests
 
 Halos can move between merger trees (see
-§\[sec:Tutorial:NbodyTrees:SubhaloPromotion\] and
-§\[sec:Tutorial:NbodyTrees:BranchJump\]), leading to the necessity of
+"[Subhalo Promotion](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Using-N-body-Merger-Trees/#subhalo-promotion)" and
+"[Fly-by Halos](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Using-N-body-Merger-Trees/#fly-by-halos)"), leading to the necessity of
 merger tree forests—interconnected groups of merger trees that
 Galacticus typically processes as a whole. These forests can become very large—in
 some cases so large that they do not fit within the available memory.
@@ -659,13 +656,13 @@ split forests at present, although it should be soon).
 Components of the position of each node are output as
 `positionX`, `positionY` and
 `positionZ` and can be accessed in the same way as other
-output properties from Galacticus (see §\[sec:nodeDataGroup\]).
+output properties from Galacticus (see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:nodeDataGroup)).
 
 # Subhalo Masses
 
 The current mass of subhalos is available via the
 `nodeBoundMass` output dataset and can be accessed in the
-same way as other output properties from Galacticus (see §\[sec:nodeDataGroup\]).
+same way as other output properties from Galacticus (see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:nodeDataGroup)).
 For non-subhalos this property is equal to the usual
 `nodeMass` property.
 
