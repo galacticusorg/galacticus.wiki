@@ -12,7 +12,7 @@ database](http://gavo.mpa-garching.mpg.de/MyMillennium3/MyDB) to provide
 the merger trees, but the same principles apply to any N-body
 simulation.
 
-The script, `scripts/aux/Millennium_Lightcone\_Grab.pl` can
+The script, `scripts/aux/Millennium_Lightcone_Grab.pl` can
 be used to retrieve merger trees that intersect a given lightcone from
 the Millennium Database and to store them in ’s format (see
 [here](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)).
@@ -26,10 +26,10 @@ Here, `<lightconeDirectory>` is the name of a
 `<fieldSize>` is the length (in degrees) of one side of
 the square field of view of the lightcone,
 `<maximumRedshift>` is the highist redshift for which
-halos should be included in the catalog. The `–user` and
-`–password` options allow you to specify your username and
+halos should be included in the catalog. The `--user` and
+`--password` options allow you to specify your username and
 password for accessing the Millennium Simulation database. Finally, the
-`–treesPerFile` specifies how many merger trees should be
+`--treesPerFile` specifies how many merger trees should be
 stored in each file (the script will split the lightcone between many
 files—this is primarily so that each request sent to the Millennium
 Database server is not too large). If no value is specified a default of
@@ -45,7 +45,7 @@ files named `Lightcone_Trees_AAA:BBB.hdf5` in the given
 file[<sup>5</sup>](#footnote5).
 
 Each of the merger tree files created can then be run through Galacticus in the
-usual way (see §\[sec:nBodyRun\]). Outputs should be requested at every
+usual way (see the tutorial on "[Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)"). Outputs should be requested at every
 Millennium snapshot (up to the largest redshift to be considered), and
 the `lightcone` filter should be used to cause only those
 galaxies which intersect the lightcone to be output—for example:
@@ -93,10 +93,9 @@ galaxies which intersect the lightcone to be output—for example:
 In the above causes lightcone coordinate information (i.e. the position
 and velocity of each galaxy in a coordinate system with axes aligned
 along the line of sight of the lightcone and parallel to the two edges
-of the square field of view, along with the redshift) to be output (see
-§\[sec:OutputLightcone\]), and is set to `pruneLightcone` to
+of the square field of view, along with the redshift) to be output (see the documentation on [lightcone output](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:OutputLightcone)), and is set to `pruneLightcone` to
 cause any merger trees which have no nodes within the lightcone volume
 to be pruned away (as there is no need to process them). Finally, the
 `geometryLightconeMethod` parameter describes the geometry of
-the lightcone to be used—see §\[sec:methodsGeometryLightcone\] for
+the lightcone to be used—see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:AutoMethodsGeometryLightconeClass) for
 details.
