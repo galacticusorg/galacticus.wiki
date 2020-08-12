@@ -674,7 +674,7 @@ For non-subhalos this property is equal to the usual
     occur in merger trees created using Press-Schechter-based algorithms
     for example.
 
-<a href="#footnote1">[3]</a>: That is, the subhalo’s descendented is hosted by a other than the
+<a href="#footnote1">[3]</a>: That is, the subhalo’s descendent is hosted by a other than the
     descendent of the subhalo’s host.
 
 <a href="#footnote1">[4]</a>: Before doing this, it is important to be sure that the angular
