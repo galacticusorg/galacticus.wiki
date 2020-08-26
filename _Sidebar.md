@@ -4,6 +4,7 @@
    * [Advanced compilation options](https://github.com/galacticusorg/galacticus/wiki/Advanced-Compilation-Options)
 * [Tutorials](https://github.com/galacticusorg/galacticus/wiki/Tutorials)
    * [Dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function)
+   * [Warm dark matter halo mass function](   * [Dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function))
    * [Power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-Spectra)
    * [Dark matter only merger trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-only-merger-trees)
    * [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-Calculations)
