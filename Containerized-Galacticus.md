@@ -33,7 +33,7 @@ The following instructions show how to run Galacticus using a Singularity contai
   * `singularity pull shub://galacticusorg/galacticus`
   
 * Start a container from the image:
-  * `singularity shell galacticus_latest.sif`
+  * `singularity shell galacticusorg-galacticus-master-latest.simg`
 
 * Once inside the container, you can find Galacticus in `/opt/galacticus`
 
