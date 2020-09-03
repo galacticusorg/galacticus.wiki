@@ -6,6 +6,7 @@ Note that the later tutorials build on the ideas presented in the earlier ones, 
 
 * [Computing the halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function)
 * [Computing dark matter only merger trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-only-merger-trees)
+* [Computing the warm dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-halo-mass-function)
 
 # Working with stellar populations
 
@@ -20,4 +21,5 @@ Note that the later tutorials build on the ideas presented in the earlier ones, 
 # Miscellaneous
 
 * [Computing power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-spectra)
+* [Computing the warm dark matter power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-power-spectra)
 * [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-calculations)
