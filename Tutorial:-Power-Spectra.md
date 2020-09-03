@@ -202,3 +202,10 @@ HDF5 "haloMassFunction.hdf5" {
 ```
 
 For example, you can see that the output group contains some "attributes" such as the redshift and time of the output, and that each dataset has a description and a "```unitsInSI```" attribute which is the value you would multiply this dataset by to convert to SI units (and from there you can convert it to whatever units you want).
+
+The full list of output datasets is:
+* `alpha`: The logarithmic slope of &#963;(_M_): &#945; = d ln &#963; / d ln _M_;
+* `mass`: The mass scale, _M_, corresponding to the given wavenumber, _k_, defined such that _M_=4 &#960; &#937;<sub>M</sub> &#961;<sub>crit</sub> / 3 k<sup>3</sup> (in units of M<sub>&#9737;</sub>);
+* `powerSpectrum`: The linear theory power spectrum at _z_=0: P(_k_) in units of Mpc<sup>3</sup>;
+* `sigma`: The dimensionless linear theory mass fluctuation at _z_=0: &#963;(_M_);
+* `wavenumber`: The wavenumber in units of Mpc<sup>-1</sup>.
