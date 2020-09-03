@@ -106,6 +106,22 @@ We next specify how dark matter halo density profiles should be computed. We cho
 
 Finally we specify an file to output the results to, and a set of redshifts at which we want the halo mass function to be computed and output.
 
+## Controlling the range of masses
+
+The range and resolution of the mass tabulation can be controlled by three optional parameters, passed to the `haloMassFunction` task, e.g.
+```
+  <taskMethod value="haloMassFunction">
+   <haloMassMinimum value="1.0e06"/>
+   <haloMassMaximum value="1.0e15"/>
+   <pointsPerDecade value="30"    />
+  </taskMethod>
+```
+
+The parameters have the following meanings:
+* `haloMassMinimum`: The lowest mass halo (in units of _M_<sub>&#9737;</sub>) at which to tabulate;
+* `haloMassMaximum`: The highest mass halo (in units of _M_<sub>&#9737;</sub>) at which to tabulate;
+* `pointsPerDecade`: The number of points per decade of halo mass at which to tabulate.
+
 # Understanding the output
 
 The output file ```haloMassFunction.hdf5``` is an [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) file - it contains datasets organized into a hierarchical tree of "groups" (like files in a directories in a filesystem). Most programming languages have tools to interact with HDF5 files. Here we'll explore the output file using the command-line tools [```h5ls```](https://portal.hdfgroup.org/display/HDF5/h5ls) and [```h5dump```](https://portal.hdfgroup.org/display/HDF5/h5dump). 
@@ -152,7 +168,7 @@ haloVirialTemperature    Dataset {51}
 haloVirialVelocity       Dataset {51}
 ```
 
-Finally we find the halo mass function information! We'll ignore most of these datasets in this short tutorial and just focus on ```haloMass``` and ```haloMassFunctionLnM```. You can see the content of these datasets using:
+Finally we find the halo mass function information! We'll ignore most of these datasets for now (more on them below) and just focus on ```haloMass``` and ```haloMassFunctionLnM```. You can see the content of these datasets using:
 
 ```
 $ h5ls -d haloMassFunction.hdf5/Outputs/Output2/haloMass
@@ -225,3 +241,36 @@ GROUP "Outputs/Output2" {
 ```
 
 For example, you can see that the output group contains some "attributes" such as the critical linear theory overdensity for collapse at this epoch, and that each dataset has a description and a "```unitsInSI```" attribute which is the value you would multiply this dataset by to convert to SI units (and from there you can convert it to whatever units you want).
+
+## More details on the output
+
+The `Outputs/OutputN` groups contain atrributes and datasets which give properties at the corresponding output time as follows:
+
+* `massHaloCharacteristic`: The characteristic mass scale (in units of M<sub>&#9737;</sub>), _M_<sub>*</sub>, at which &#963;(_M_)=&#948;<sub>c</sub>(_z_);
+* `criticalOverdensity`: The critical overdensity for collapse of halos, &#948;<sub>c</sub>;
+* `outputExpansionFactor`: The expansion factor;
+* `growthFactor`: The linear growth factor;
+* `outputRedshift`: The redshift;
+* `outputTime`: The cosmic time (in units of Gyr);
+* `virialDensityContrast`: The virial density contrast of halos.
+* `haloMass`: The mass of the halo, _M_<sub>halo</sub> (in M<sub>&#9737;</sub>);
+* `haloSigma`: The root-variance of the mass field smoothed in top-hat spheres, &#963;(_M_);
+* `haloAlpha`: The loagrithmic gradient of the root-variance of the mass field smoothed in top-hat spheres with mass, d log&#963;(_M_)/d log _M_<sub>halo</sub>;
+* `haloPeakHeightNu`: The peak height of the halo, &#957; = &#948;<sub>c</sub>/&#963;(_M_);
+* `haloMassFunctionM`: The halo mass function per halo mass, d_n_/d_M_<sub>halo</sub> (in units of Mpc<sup>-3</sup> M<sub>&#9737;</sub><sup>-1</sup>);
+* `haloMassFunctionLnM`: The halo mass function per logarithmic halo mass, d_n_/d log _M_<sub>halo</sub> (in units of Mpc<sup>-3}</sup>);
+* `haloMassFunctionLnMBinAveraged`: The halo mass function per logarithmic halo mass averaged over the finite width of the bin (in units of Mpc<sup>-3}</sup>);
+* `haloMassFunctionNuFNu`: The halo mass function defined in terms of the peak-height parameter, &#957; F(&#957;);
+* `haloMassFractionCumulative`: The mass fraction in halos above the current halo mass;
+* `haloMassFunctionCumulative`: The cumulative number of halos per unit volume above the current halo mass (in units of Mpc<sup>-3</sup>);
+* `subhaloMassFunctionCumulative`: The cumulative number of sub-halos per unit volume above the current halo mass (in units of Mpc<sup>-3</sup>);
+* `haloBias`: The large scale linear theory bias of the halo;
+* `haloVirialRadius`: The virial radius (in units of Mpc) of the current halo mass;
+* `haloVirialTemperature`: The virial temperature (in units of Kelvin) of the current halo mass;
+* `haloVirialVelocity`: The virial velocity (in units of km/s) of the current halo mass;
+* `haloScaleRadius`: The scale radius (in units of Mpc) of the current halo mass;
+* `haloVelocityMaximum`: The peak of the rotation curve (in units of km/s) of the current halo mass;
+
+Dimensionful datasets have a `unitsInSI` attribute that gives their units in the SI system.
+
+Additionally, an attribute giving the critical density of the universe (in units of M<sub>&#9737;</sub> Mpc<sup>-3</sup>) is written to the `cosmology` group and, if such a scale is well-defined, an attribute given the mass corresponding to the scale at which the power spectrum is reduce by half relative to a CDM power spectrum in units of M<sub>&#9737;</sub> is written as `massHalfMode` to the `powerSpectrum` group.
