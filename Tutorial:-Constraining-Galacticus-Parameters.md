@@ -161,11 +161,9 @@ which reports how much CPU time was spent on each process vs. how much was estim
 ```
 which reports which chain was computed on which node and how much time total was used by each node.
 
-
-
 # Understanding the input parameter file
 
-You can view the complete input parameter file for this tutorial here. Here we'll focus on each section of the parameter file and understand what it does:
+You can view the complete input parameter [file](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/mcmcConfig.xml) for this tutorial here. Here we'll focus on each section of the parameter file and understand what it does:
 ```
   <taskMethod value="posteriorSample">
     <initializeNodeClassHierarchy value="false"/>
@@ -282,7 +280,7 @@ One last thing - since the MCMC algorithm is a Monte Carlo algorithm it needs to
 
 ## The "Base" Parameter File
 
-In addition to the `mcmcConfig.xml` parameter file that we examined above, a second parameter file is used in this tutorial. As explained above when discussing the `posteriorSampleLikelihoodMethod` section, we supply a parameter file which defines the "base" model, which will then have its parameters varied to attempt to find a good fit to the target dataset. In this example that base parameter file is `parameters/tutorials/mcmcBase.xml`. This is just a normal Galacticus parameter file, using the `evolveForests` task, that you could run directly to generate a model if you wanted to. The only important feature of it is that it contains each parameter which will be varied as specified in the `mcmcConfig.xml` file. In this case it contains a section:
+In addition to the `mcmcConfig.xml` parameter file that we examined above, a second parameter file is used in this tutorial. As explained above when discussing the `posteriorSampleLikelihoodMethod` section, we supply a parameter file which defines the "base" model, which will then have its parameters varied to attempt to find a good fit to the target dataset. In this example that base parameter file is `[parameters/tutorials/mcmcBase.xml](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/mcmcBase.xml)`. This is just a normal Galacticus parameter file, using the `evolveForests` task, that you could run directly to generate a model if you wanted to. The only important feature of it is that it contains each parameter which will be varied as specified in the `mcmcConfig.xml` file. In this case it contains a section:
 ```
   <!-- Node evolution and physics -->
   <nodeOperatorMethod value="multi">
