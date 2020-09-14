@@ -18,10 +18,119 @@ mpirun -np 4 Galacticus.exe parameters/tutorials/mcmcConfig.xml
 ```
 The `export OMP_NUM_THREADS=1` effectively switches off [OpenMP](https://en.wikipedia.org/wiki/OpenMP) parallelism (which we don't want to use for this tutorial). The `mpirun -np 4` prefix command launches 4 parallel Galacticus processes which will communicate via MPI. 
 
-Expect this example to run for around - it should output something like this:
+Expect this example to run for around 15 minutes - it should output something like this:
 ```
+              ##                                     
+   ####        #                  #                  
+  #   #        #             #                       
+ #       ###   #  ###   ### ###  ##   ### ## ##   ## 
+ #       #  #  #  #  # #  #  #    #  #  #  #  #  #   
+ #   ###  ###  #   ### #     #    #  #     #  #   #  
+  #   #  #  #  #  #  # #     #    #  #     #  #    # 
+   ####  #### ### ####  ###   ## ###  ###   #### ##  
 
+ © 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016,
+   2017, 2018, 2019, 2020
+   - Andrew Benson
+
+1:M: -> Begin task: posterior sampling
+1:M:     Process 0001 [PID: 13486] is running on host 'node081'
+2:M: -> Begin task: posterior sampling
+2:M:     Process 0002 [PID: 13487] is running on host 'node081'
+3:M: -> Begin task: posterior sampling
+3:M:     Process 0003 [PID: 13488] is running on host 'node081'
+0:M: -> Begin task: posterior sampling
+0:M:     Process 0000 [PID: 13485] is running on host 'node081'
+0:M:     -> Load balancing report
+0:M:         Not performing load balancing - missing work cost data
+0:M:     <- done
+0:M:     Chain 0 has logℒ= -0.8306E+00
+1:M:     Chain 1 has logℒ= -0.4578E+01
+2:M:     Chain 2 has logℒ= -0.3024E+02
+3:M:     Chain 3 has logℒ= -0.1131E+01
+0:M:     -> Node work done vs. expected:
+0:M:         Node 0000: work (actual/estimated) =     10.65 /     -1.00
+0:M:         Node 0001: work (actual/estimated) =      8.99 /     -1.00
+0:M:         Node 0002: work (actual/estimated) =      8.70 /     -1.00
+0:M:         Node 0003: work (actual/estimated) =      8.07 /     -1.00
+0:M:     <- done
+0:M:     -> Load balancing report
+0:M:         -> Chain redistribution:
+0:M:             Chain 0000 -> process/node 0000/0001 (work =     10.65)
+0:M:             Chain 0001 -> process/node 0001/0001 (work =      8.99)
+0:M:             Chain 0002 -> process/node 0002/0001 (work =      8.70)
+0:M:             Chain 0003 -> process/node 0003/0001 (work =      8.07)
+0:M:         <- done
+0:M:         -> Node work loads:
+0:M:             Node 0001: work =     36.40
+0:M:         <- done
+0:M:     <- done
+0:M:     Chain 0 has logℒ= -0.1154E+01
+1:M:     Chain 1 has logℒ= -0.3044E+02
+2:M:     Chain 2 has logℒ= -0.4176E+01
+3:M:     Chain 3 has logℒ= -0.3042E+02
+0:M:     -> Node work done vs. expected:
+0:M:         Node 0000: work (actual/estimated) =      8.01 /     10.65
+0:M:         Node 0001: work (actual/estimated) =      7.93 /      8.99
+0:M:         Node 0002: work (actual/estimated) =      8.71 /      8.70
+0:M:         Node 0003: work (actual/estimated) =      7.70 /      8.07
+0:M:     <- done
+
+.
+.
+.
+0:M:     Converged after 10 steps
+0:M:     -> Load balancing report
+0:M:         -> Chain redistribution:
+0:M:             Chain 0000 -> process/node 0002/0001 (work =      7.84)
+0:M:             Chain 0001 -> process/node 0003/0001 (work =      7.81)
+0:M:             Chain 0002 -> process/node 0001/0001 (work =      8.14)
+0:M:             Chain 0003 -> process/node 0000/0001 (work =      9.10)
+0:M:         <- done
+0:M:         -> Node work loads:
+0:M:             Node 0001: work =     32.87
+0:M:         <- done
+0:M:     <- done
+0:M:     Chain 3 has logℒ= -0.8918E+00
+1:M:     Chain 2 has logℒ= -0.3917E+00
+2:M:     Chain 0 has logℒ= -0.9008E+00
+3:M:     Chain 1 has logℒ= -0.2899E+01
+0:M:     -> Node work done vs. expected:
+0:M:         Node 0000: work (actual/estimated) =      8.41 /      7.84
+0:M:         Node 0001: work (actual/estimated) =      8.42 /      7.81
+0:M:         Node 0002: work (actual/estimated) =      8.53 /      8.14
+0:M:         Node 0003: work (actual/estimated) =      8.55 /      9.10
+0:M:     <- done
+.
+.
+.
+0:M:     -> Load balancing report
+0:M:         -> Chain redistribution:
+0:M:             Chain 0000 -> process/node 0001/0001 (work =      8.85)
+0:M:             Chain 0001 -> process/node 0000/0001 (work =     13.86)
+0:M:             Chain 0002 -> process/node 0002/0001 (work =      8.22)
+0:M:             Chain 0003 -> process/node 0003/0001 (work =      8.06)
+0:M:         <- done
+0:M:         -> Node work loads:
+0:M:             Node 0001: work =     39.00
+0:M:         <- done
+0:M:     <- done
+0:M:     Chain 1 has logℒ= -0.3850E+01
+1:M:     Chain 0 has logℒ= -0.1265E+02
+2:M:     Chain 2 has logℒ= -0.1516E-01
+3:M:     Chain 3 has logℒ= -0.3263E+02
+0:M:     -> Node work done vs. expected:
+0:M:         Node 0000: work (actual/estimated) =      7.64 /      8.85
+0:M:         Node 0001: work (actual/estimated) =      9.02 /     13.86
+0:M:         Node 0002: work (actual/estimated) =      9.03 /      8.22
+0:M:         Node 0003: work (actual/estimated) =      8.44 /      8.06
+0:M:     <- done
+0:M: <- Done task: posterior sampling
+2:M: <- Done task: posterior sampling
+1:M: <- Done task: posterior sampling
+3:M: <- Done task: posterior sampling
 ```
+where we have cut out some of the output of chain likelihoods for brevity.
 
 # Understanding the input parameter file
 
@@ -41,6 +150,7 @@ We begin by specifying the "task" to perform - we choose `posteriorSample` which
     <evolveForestsVerbosity   value="0"                                        />
   </posteriorSampleLikelihoodMethod>
 ```
+In this section we specify how the likelihood function for the model should be computed. Many different likelihood functions can be used, but here we use the `galaxyPopulation` likelihood function - which causes Galacticus to run a model generating a population of galaxies, computed some observables from that population, and then find the likelihood of that model given some target datasets. We specify a `baseParametersFileName` which gives the path to a parameter file describing the galaxy population model to run - this will be described in more detail below. We also specify a path for the output of failed parameter sets - sometimes while exploring the model parameter space a model will fail to complete - its parameters will be output to this file for further exploration. The `randomize` option specifies whether or not to change the random number seed for the model on each evaluation. Finally, we set `evolveForestsVerbosity` to 0 to switch off output of logging messages while running the galaxy population calculation (this just keeps the amount of output reasonable).
 
 ```
   <!-- MCMC -->
