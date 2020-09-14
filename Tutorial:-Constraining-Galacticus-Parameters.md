@@ -31,7 +31,7 @@ You can view the complete input parameter file for this tutorial here. Here we'l
     <initializeNodeClassHierarchy value="false"/>
   </taskMethod>
 ```
-
+We begin by specifying the "task" to perform - we choose `posteriorSample` which causes Galacticus to run a posterior sampling simulation, which will generate a set of parameters sampled from the posterior distribution given some constraining datasets.
 
 ```
   <posteriorSampleLikelihoodMethod value="galaxyPopulation">
@@ -165,6 +165,20 @@ In addition to the `mcmcConfig.xml` parameter file that we examined above, a sec
 ```
 
 In the `mcmcConfig.xml` file we referred to a parameter "`nodeOperatorMethod::nodeOperatorMethod[2]::stellarFeedbackOutflowsMethod::stellarFeedbackOutflowsMethod::velocityCharacteristic`". This refers to the parameter indicated (by a comment) in the above - we first find the `nodeOperatorMethod` element in `mcmcBase.xml`. Next we look for the third `nodeOperatorMethod` element within that element (remember that `nodeOperatorMethod[2]` indexes the third `nodeOperatorMethod` element as our indexing starts at 0). Next we find the `stellarFeedbackOutflowsMethod` element inside that element, then the `stellarFeedbackOutflowsMethod` inside that element, and finally locate the `velocityCharacteristic` element inside that element. It is the value of this parameter which will be varied.
+
+Of course, you can specify any other parameters in the base parameter file also - their values will be fixed throughout the MCMC simulation.
+
+The other key part of the base parameter file is in defining the target datasets to be used to constrain the model. These make use of Galacticus' ability to compute predictions for observables as it runs. The base parameter file contains a section:
+```
+  <!-- Analyses -->
+  <outputAnalysisMethod value="stellarVsHaloMassRelationLeauthaud2012" >
+    <redshiftInterval                     value="1"      />
+    <computeScatter                       value="false"  />
+    <systematicErrorPolynomialCoefficient value="0.0 0.0"/>
+    <likelihoodBin                        value="11"     />
+  </outputAnalysisMethod>
+```
+This tells Galacticus to compute its prediction for the stellar mass-halo mass relation of [Leauthaud et al. (2012)](http://adsabs.harvard.edu/abs/2012ApJ...744..159L) - specifically in the first redshift interval ([Leauthaud et al. (2012)](http://adsabs.harvard.edu/abs/2012ApJ...744..159L) compute the relation in three redshift intervals), and to compute the likelihood of the model given this dataset using only halo mass bin number 11 (since for this simple tutorial we only compute halos falling within that bin). The `computeScatter` option is set to `false` such that we compute the mean of the relation - if it were instead set to `true` the scatter in the relation would be computed instead. The `systematicErrorPolynomialCoefficient` parameter allows for the possibility of including and constraining a model of observational systematic errors here, but we ignore it for now (setting the values of this parameter to zero).
 
 # Understanding the output
 
