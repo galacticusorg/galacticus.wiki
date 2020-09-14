@@ -24,3 +24,5 @@ Note that the later tutorials build on the ideas presented in the earlier ones, 
 * [Computing power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-spectra)
 * [Computing the warm dark matter power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-power-spectra)
 * [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-calculations)
+* [Constraining Galacticus parameters](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters)
+
