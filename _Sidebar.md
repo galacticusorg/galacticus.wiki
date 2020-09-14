@@ -14,6 +14,7 @@
    * [Postprocessing of stellar spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Postprocessing-of-Stellar-Spectra)
    * [Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)
    * [Generating Mock Catalogs with Lightcones](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones)
+   * [Constraining Galacticus parameters](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters)
 * [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
 * [Contributing](https://github.com/galacticusorg/galacticus/wiki/Contributing)
 * [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
