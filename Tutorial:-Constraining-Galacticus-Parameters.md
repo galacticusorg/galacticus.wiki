@@ -132,6 +132,37 @@ Expect this example to run for around 15 minutes - it should output something li
 ```
 where we have cut out some of the output of chain likelihoods for brevity.
 
+The output starts by reporting on where each MPI process is running and lists the PID for that process (which can be useful for debugging). Since we're running four MPI processes we get 4 MCMC chains, which begin to evaluate our model for different combinations of parameters. After each evaluation you'll see a report on the likelihood of the model for that chain:
+```
+0:M:     Chain 0 has logℒ= -0.8306E+00
+```
+The simulation will continue evaluating models until it completes. In between this chain output you'll see various reports, for example a report on run time for each chain:
+```
+0:M:     -> Node work done vs. expected:
+0:M:         Node 0000: work (actual/estimated) =      8.41 /      7.84
+0:M:         Node 0001: work (actual/estimated) =      8.42 /      7.81
+0:M:         Node 0002: work (actual/estimated) =      8.53 /      8.14
+0:M:         Node 0003: work (actual/estimated) =      8.55 /      9.10
+0:M:     <- done
+```
+which reports how much CPU time was spent on each process vs. how much was estimated would be used. This is used in load balancing, which is also reported:
+```
+0:M:     -> Load balancing report
+0:M:         -> Chain redistribution:
+0:M:             Chain 0000 -> process/node 0002/0001 (work =      7.84)
+0:M:             Chain 0001 -> process/node 0003/0001 (work =      7.81)
+0:M:             Chain 0002 -> process/node 0001/0001 (work =      8.14)
+0:M:             Chain 0003 -> process/node 0000/0001 (work =      9.10)
+0:M:         <- done
+0:M:         -> Node work loads:
+0:M:             Node 0001: work =     32.87
+0:M:         <- done
+0:M:     <- done
+```
+which reports which chain was computed on which node and how much time total was used by each node.
+
+
+
 # Understanding the input parameter file
 
 You can view the complete input parameter file for this tutorial here. Here we'll focus on each section of the parameter file and understand what it does:
@@ -155,26 +186,29 @@ In this section we specify how the likelihood function for the model should be c
 ```
   <!-- MCMC -->
   <posteriorSampleSimulationMethod value="differentialEvolution">
-    <stepsMaximum           value="1000"/>
-    <acceptanceAverageCount value="    10"/>
-    <stateSwapCount         value="     100"/>
+    <stepsMaximum           value="1000"      />
+    <acceptanceAverageCount value="  10"      />
+    <stateSwapCount         value=" 100"      />
     <logFileRoot            value="mcmcChains"/>
-    <reportCount            value="10"/>
-    <sampleOutliers         value="false"/>
-    <logFlushCount          value="      1"/>
+    <reportCount            value="  10"      />
+    <sampleOutliers         value="false"     />
+    <logFlushCount          value="   1"      />
 ```
+This next section controls the type of posterior sampling simulation that we want to perform. Here we choose to use the differential evolution MCMC algorithm (which runs multiple MCMC chains in parallel). Note that this section is not closed at this point - the sections below are all therefore subsections of this section.
 
 ```
     <posteriorSampleStateMethod value="correlation">
       <acceptedStateCount value="100"/>
     </posteriorSampleStateMethod>
 ```
+Next we specify the type of object used to store the state of each chain - here we choose a type which can store and compute the correlation structure of each chain's state.
 
 ```
     <posteriorSampleStateInitializeMethod value="latinHypercube">
       <maximinTrialCount value="100"/>
     </posteriorSampleStateInitializeMethod>
 ```
+Each MCMC chain must be assigned some initial position in the model parameter space. He we choose to assign those positions using a Latin hypercube design, in which we generate 100 trial Latin hypercubes and keep the hypercube with the maximum minimum distance between chains - this ensures a good coverage of the parameter space.
 
 ```    
     <posteriorSampleConvergenceMethod value="gelmanRubin">
@@ -188,16 +222,19 @@ In this section we specify how the likelihood function for the model should be c
       <logFileName                value="mcmcConvergence.log"/>
     </posteriorSampleConvergenceMethod>
 ```
+To judge the convergence of our simulation we choose here to use the Gelman-Rubin statistic - specifying the threshold value for convergence to be declared, how many steps to burn before checking convergence, and how often to test convergence. There are also options to control detection of outlier chains.
 
 ```    
     <posteriorSampleStoppingCriterionMethod value="stepCount">
       <stopAfterCount value="10"/>
     </posteriorSampleStoppingCriterionMethod>
 ```
+This option controls when the simulation will be stopped. Here we choose a simple example which stops the simulation after a specified number of steps post-convergence.
 
 ```
     <posteriorSampleDffrntlEvltnRandomJumpMethod   value="adaptive"/>
 ```
+In generating proposed new states in the differential evolution MCMC method a random component is added to each chain to ensure that the parameter space is fully converged. This option choose to use the `adaptive` method for this random component, which scales the size of the random proportion based on the current chain distribution.
 
 ```
     <posteriorSampleDffrntlEvltnProposalSizeMethod value="adaptive" >
