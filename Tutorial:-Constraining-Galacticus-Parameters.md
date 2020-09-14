@@ -147,7 +147,7 @@ In addition to the `mcmcConfig.xml` parameter file that we examined above, a sec
       <stellarFeedbackOutflowsMethod value="rateLimit">
         <timescaleOutflowFractionalMinimum value="0.001"/>
         <stellarFeedbackOutflowsMethod value="powerLaw">
-          <velocityCharacteristic value="175.0"/>
+          <velocityCharacteristic value="175.0"/>  <!-- This is the parameter being varied -->
           <exponent               value="  3.5"/>
         </stellarFeedbackOutflowsMethod>
       </stellarFeedbackOutflowsMethod>
@@ -163,6 +163,8 @@ In addition to the `mcmcConfig.xml` parameter file that we examined above, a sec
     </nodeOperatorMethod>
   </nodeOperatorMethod>
 ```
+
+In the `mcmcConfig.xml` file we referred to a parameter "`nodeOperatorMethod::nodeOperatorMethod[2]::stellarFeedbackOutflowsMethod::stellarFeedbackOutflowsMethod::velocityCharacteristic`". This refers to the parameter indicated (by a comment) in the above - we first find the `nodeOperatorMethod` element in `mcmcBase.xml`. Next we look for the third `nodeOperatorMethod` element within that element (remember that `nodeOperatorMethod[2]` indexes the third `nodeOperatorMethod` element as our indexing starts at 0). Next we find the `stellarFeedbackOutflowsMethod` element inside that element, then the `stellarFeedbackOutflowsMethod` inside that element, and finally locate the `velocityCharacteristic` element inside that element. It is the value of this parameter which will be varied.
 
 # Understanding the output
 
