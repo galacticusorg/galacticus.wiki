@@ -360,8 +360,8 @@ The results of the MCMC simulation are output to files named `mcmcChains_????.lo
 Each line corresponds to one step in the MCMC chain. The columns are as follows:
 1. The step number;
 2. The chain number;
-3: The CPU time taken to evaluate this model;
-4: T/F to indicate whether the simulation is converged or not;
-5: The logarithm of the posterior probability of this state;
-6: The logarithm of the likelihood of this state'
-7: (and any further columns) The values of the model parameters in this state.
+3. The CPU time taken to evaluate this model;
+4. T/F to indicate whether the simulation is converged or not;
+5. The logarithm of the posterior probability of this state;
+6. The logarithm of the likelihood of this state;
+7. (and any further columns) The values of the model parameters in this state.
