@@ -1,10 +1,10 @@
-This tutorial guides you through constraining the parameters of a Galacticus model to achieve a good fit to an observational dataset. Galacticus has built-in MCMC functionality which can be used for this purpose. 
+This tutorial guides you through constraining the parameters of a Galacticus model to achieve a good fit to an observational dataset. Galacticus has built-in [MCMC](https://en.wikipedia.org/wiki/Markov_chain_Monte_Carlo) functionality which can be used for this purpose. 
 
 Here we will use a very simple example - we'll constrain a single parameter of a Galacticus model to obtain a match to a single point in the stellar mass-halo mass relation of [Leauthaud et al. (2012)](http://adsabs.harvard.edu/abs/2012ApJ...744..159L). Much more complex cases are possible (multiple parameters, coupled parameters, multiple target datasets etc.), but this simple example will illustrate the key features.
 
 # Running the simulation
 
-For this tutorial we require Galacticus to be compiled with MPI parallelism. To do this:
+For this tutorial we require Galacticus to be compiled with [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) parallelism. To do this:
 ```
 make -j8 GALACTICUS_BUILD_OPTION=MPI Galacticus.exe
 ```
@@ -16,7 +16,7 @@ Once compilation is completed, to run the tutorial model:
 export OMP_NUM_THREADS=1
 mpirun -np 4 Galacticus.exe parameters/tutorials/mcmcConfig.xml
 ```
-The `export OMP_NUM_THREADS=1` effectively switches off OpenMP parallelism (which we don't want to use for this tutorial). The `mpirun -np 4` prefix command launches 4 parallel Galacticus processes which will communicate via MPI. 
+The `export OMP_NUM_THREADS=1` effectively switches off [OpenMP](https://en.wikipedia.org/wiki/OpenMP) parallelism (which we don't want to use for this tutorial). The `mpirun -np 4` prefix command launches 4 parallel Galacticus processes which will communicate via MPI. 
 
 Expect this example to run for around - it should output something like this:
 ```
