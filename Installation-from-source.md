@@ -1,8 +1,8 @@
 # Notes #
 
-These instructions are intended for installation of Galacticus from source on a Linux machine. You can find instructions for installation on Mac OS [here](https://bitbucket.org/galacticusdev/galacticus/wiki/Install%20from%20source%20on%20Mac%20OS).
+These instructions are intended for installation of Galacticus from source on a Linux machine.
 
-Before you begin, you might want to consider using the [installation script](https://bitbucket.org/galacticusdev/installationscripts/wiki/Home) instead which attempts to automate the process of installing all dependencies and compiling Galacticus for you.
+Before you begin, you might want to consider using the [installation script](https://github.com/galacticusorg/installationscripts/wiki) instead which attempts to automate the process of installing all dependencies and compiling Galacticus for you.
 
 If you have root access (or if your sysadmin is friendly) some of Galacticus dependencies (those marked with :triangular_flag_on_post:) might be available through your distro's package manager. Where possible, installation via the package manager is a good option. Packages not marked in this way typically must be compiled with the specific compiler installed in the first step below, so should not be installed via your distro's package manager.
 
