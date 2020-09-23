@@ -1,7 +1,7 @@
 # Welcome to Galacticus
 [![hostedOnDockerHub](https://img.shields.io/docker/cloud/automated/galacticusorg/galacticus)](https://hub.docker.com/repository/docker/galacticusorg/galacticus) [![hostedOnDockerHub](https://img.shields.io/docker/cloud/build/galacticusorg/galacticus)](https://hub.docker.com/repository/docker/galacticusorg/galacticus) [![hostedOnSingularityHub](https://www.singularity-hub.org/static/img/hosted-singularity--hub-%23e32929.svg)](https://singularity-hub.org/collections/4251)
 
-[![binaryBuild](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusBinaryBuild.json)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe) [![documentation](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusDocumentation.json)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf) ![testSuite](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusTestSuite.json)
+[![binaryBuild](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusBinaryBuild.json)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe) [![documentation](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusDocumentation.json)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Usage.pdf) ![testSuite](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusTestSuite.json)
 
 Welcome to the Galacticus project. Galacticus is a semi-analytic model of galaxy formation - a powerful toolkit for modeling the physics of how galaxies form. For a scientific description of the model see the [New Astronomy article](http://arxiv.org/abs/1008.1786) on Galacticus.
 
@@ -19,7 +19,7 @@ Snapshots of the entire source, along with statically-linked executables are cre
 * [Statically-linked binary (Linux x86_64)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe)
 * [Bundled datasets](https://github.com/galacticusorg/datasets/archive/master.zip)
 * [Bundled external tools](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/tools.tar.bz2)
-* [Documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf)
+* [Documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Usage.pdf)
 
 ## How do I install and use Galacticus?
 

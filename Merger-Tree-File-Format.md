@@ -638,7 +638,7 @@ group (others may be added as desired).
 
 `velocitiesIncludeHubbleFlow`: Indicates whether or not velocities include the Hubble flow. A value
     of 0 indicates that they do not, while a value of 1 indicates that
-    they do. See [here](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec.peculiarVelocities) for important
+    they do. See [here](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.peculiarVelocities) for important
     notes on velocity definitions in .
 
 `positionsArePeriodic`: Indicates whether or not positions are periodic (as in a
@@ -698,7 +698,7 @@ group.
     related, but multiple *can* be present);
 
 `velocity`: The three dimensional velocity of the node. See
-    [here](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#peculiarVelocities.anchor) for important notes on
+    [here](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.peculiarVelocities) for important notes on
     velocity definitions in ;
 
 `particleIndexStart`: If the `particles` group is included, this dataset should
@@ -860,7 +860,7 @@ Standard Datasets
 `position`: The spatial position of the particle;
 
 `velocity`: The velocity of the particle. See
-    [here](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec.peculiarVelocities) for important notes on
+    [here](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.peculiarVelocities) for important notes on
     velocity definitions in .
 
 Note that only one of the `expansionFactor`,

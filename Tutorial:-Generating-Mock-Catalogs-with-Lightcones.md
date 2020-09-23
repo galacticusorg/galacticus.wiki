@@ -93,9 +93,9 @@ galaxies which intersect the lightcone to be output—for example:
 In the above causes lightcone coordinate information (i.e. the position
 and velocity of each galaxy in a coordinate system with axes aligned
 along the line of sight of the lightcone and parallel to the two edges
-of the square field of view, along with the redshift) to be output (see the documentation on [lightcone output](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:OutputLightcone)), and is set to `pruneLightcone` to
+of the square field of view, along with the redshift) to be output (see the documentation on [lightcone output](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Usage.pdf#sec.OutputLightcone)), and is set to `pruneLightcone` to
 cause any merger trees which have no nodes within the lightcone volume
 to be pruned away (as there is no need to process them). Finally, the
 `geometryLightconeMethod` parameter describes the geometry of
-the lightcone to be used—see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus.pdf#sec:AutoMethodsGeometryLightconeClass) for
+the lightcone to be used—see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Development.pdf#methods.geometryLightcone) for
 details.
