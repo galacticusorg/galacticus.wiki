@@ -1,4 +1,4 @@
-See [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Development.pdf#methods.mergerTreeBuilder) for details of how to build merger tree
+See [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Development.pdf#class.mergerTreeBuilderClass) for details of how to build merger tree
 files suitable for input into Galacticus. There are many options which control
 precisely how merger trees read from file should be handled. The
 following section provides guidance on the best choice of parameters.
@@ -179,7 +179,7 @@ immediately prior to the merger and the time of virial radius crossing.
 If the computed orbit does not cross the virial radius of the larger
 halo or if the computed orbit is unbound, the above options cause an
 orbit to be preset by drawing orbital parameters at random from the
-chosen cosmological distribution (see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.SatelliteVirialOrbits)).
+chosen cosmological distribution (see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#physics.virialOrbit)).
 
 **Subhalo Merging:** If your merger trees contain subhalo
 information, that information can be used to specify when, and with
@@ -200,7 +200,7 @@ possibility that the subhalo should not actually merge immediately at
 this time. For example, in N-body simulations, the subhalo may have
 simply been lost due to limitations of resolution or halo finder
 algorithms. The final option specifies that some additional time until
-merging be added based on the subhalo merging timescale algorithm of [Boylan-Kolchin et al. (2008](https://ui.adsabs.harvard.edu/abs/2008MNRAS.383...93B); [`boylanKolchin2008`](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#phys.satelliteMergingTimescales:satelliteMergingTimescalesBoylanKolchin2008)),
+merging be added based on the subhalo merging timescale algorithm of [Boylan-Kolchin et al. (2008](https://ui.adsabs.harvard.edu/abs/2008MNRAS.383...93B); [`boylanKolchin2008`](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#physics.satelliteMergingTimescalesBoylanKolchin2008)),
 and computed using the last known orbital properties of the subhalo.
 
 **Halo Scale Radii:** If your merger trees contain
@@ -227,7 +227,7 @@ Finally, you can set a minimum halo mass via the parameter below which
 the scale radii or half-mass radii in your file should be considered not
 reliable. For halos below this mass, scale radii will instead be
 assigned via the selected dark matter halo concentration method (see
-[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.DarkMatterProfileConcentration)).
+[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#physics.darkMatterProfileConcentration)).
 
 **Halo Angular Momenta:** If your merger trees contain spin
 or angular momentum information these can be preset for each node.
@@ -242,7 +242,7 @@ Recommended settings are:
 The last of these options causes any halos for which the spin given in
 the merger tree file is non-positive to be assigned a spin at random
 instead, drawn from the specified cosmological distribution (see
-[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.SpinParameterDistribution)).
+[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#physics.haloSpinDistribution)).
 
 If subhalo masses are not included in their host halo masses in your
 merger tree file, you should specify how the angular momenta of subhalos
@@ -407,7 +407,7 @@ merge. This functionality is motivated by the consideration that a
 subhalo vanishing from a simulation may be simply due to it dropping
 below resolution rather than it actually having undergone a merger. The
 parameter can be used to select a satellite merging timescale method
-(see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.SatelliteMergingTimescales)) to use in this case. (It is
+(see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#physics.satelliteMergingTimescales)) to use in this case. (It is
 set by default to “`null`” such that no delay before merging
 occurs.) The orbit of the subhalo around its parent at the last time it
 is present in the merger tree is passed to this method and used to
@@ -474,7 +474,7 @@ If spins could not be determined for some halos the spin (or angular
 momentum) should be set to zero in the merger tree file, and the
 parameter set to `true`. Galacticus will then assign a spin to such
 halos by sampling from the selected spin distribution (see
-[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.SpinParameterDistribution)).
+[the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#physics.haloSpinDistribution)).
 
 # Node Scale Radii
 
@@ -493,7 +493,7 @@ accuracy of the measured half-mass or scale radius. In such cases, use
 the parameter to specify the lowest mass halos for which the scale radii
 should be preset—lower mass halos will be assigned a scale radius using
 the method specified by the parameter (which will default to the value
-of ; see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#sec.DarkMatterProfileConcentration)). It is also possible
+of ; see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#physics.darkMatterProfileConcentration)). It is also possible
 to specify minimum and maximum allowed concentrations when computing the
 scale radius from the half mass radius using the and parameters. If
 matching the half mass radius would require a concentration outside of
