@@ -15,6 +15,8 @@
    * [Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)
    * [Generating Mock Catalogs with Lightcones](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones)
    * [Constraining Galacticus parameters](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters)
+* [Constraints](https://github.com/galacticusorg/galacticus/wiki/Constraints)
+   * [Dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-halo-mass-function)
 * [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
 * [Contributing](https://github.com/galacticusorg/galacticus/wiki/Contributing)
 * [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
