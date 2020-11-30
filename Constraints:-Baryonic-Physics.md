@@ -12,3 +12,12 @@ The resulting best-fit model parameters are given in this file, while the parame
 Plots of the datasets used to constrain Galacticus, along with the results from the best-fit model are shown below.
 
 [[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/stellarHaloMassRelationLeauthaud2012z1.png|alt=stellarHaloMassRelation]]
+
+[[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/stellarHaloMassRelationLeauthaud2012z3.png|alt=stellarHaloMassRelation]]
+
+[[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/stellarHaloMassRelationScatterLeauthaud2012z1.png|alt=stellarHaloMassRelationScatter]]
+
+[[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/stellarHaloMassRelationScatterLeauthaud2012z3.png|alt=stellarHaloMassRelationScatter]]
+
+[[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/massFunctionStellarBaldry2012GAMA.png|alt=massFunctionStellarGAMA]]
+
