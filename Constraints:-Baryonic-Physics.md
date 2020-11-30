@@ -10,3 +10,5 @@ We allow 39 model parameters (of which 11 which model systematic errors in the o
 The resulting best-fit model parameters are given in this file, while the parameter file to perform the PSO can be found here.
 
 Plots of the datasets used to constrain Galacticus, along with the results from the best-fit model are shown below.
+
+[[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/stellarHaloMassRelationLeauthaud2012z1.png|alt=stellarHaloMassRelation]]
