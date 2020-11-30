@@ -7,7 +7,7 @@ Currently, the datasets used to constrain the parameters of baryonic physics in 
 
 We allow 39 model parameters (of which 11 which model systematic errors in the observational data, with the remaining 28 describing the baryonic physics of Galacticus) to vary, and optimize their values using a particle swarm optimization (PSO) algorithm.
 
-The resulting best-fit model parameters are given in this file, while the parameter file to perform the PSO can be found here.
+The resulting best-fit model parameters are given in this [file](https://github.com/galacticusorg/galacticus/blob/master/parameters/baryonicPhysicsConstrained.xml), while the parameter file to perform the PSO can be found [here](https://github.com/galacticusorg/galacticus/blob/master/parameters/baryonicPhysicsConfig.xml).
 
 Plots of the datasets used to constrain Galacticus, along with the results from the best-fit model are shown below.
 
