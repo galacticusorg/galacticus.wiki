@@ -286,3 +286,20 @@ Finally we specify the outputs that we want. Here we request a number of additio
 The main output follows the general form described in the tutorial on dark matter only merger trees, but with some additional properties (subhalo orbital positions, tidal radii, etc.)
 
 In addition, there is now an `analyses` group:
+```
+$ h5ls galacticus.hdf5/analyses
+subhaloMassFunction      Group
+subhaloRadialDistribution Group
+subhaloVelocityMaximumMean Group
+```
+
+Each group contains the results of one summary analysis. For example:
+```
+$ h5ls darkMatterOnlySubHalos.hdf5/analyses/subhaloMassFunction
+massFunction             Dataset {20}
+massFunctionCovariance   Dataset {20, 20}
+massFunctionCovarianceTarget Dataset {20, 20}
+massFunctionTarget       Dataset {20}
+massRatio                Dataset {20}
+```
+gives the results of a subhalo mass function analysis. The mass function is given by the `massFunction` dataset in bins of subhalo-to-host-halo mass ratio as given by the `massRatio` dataset. Additionally the covariance of the mass function is given in the `massFunctionCovariance` dataset. For comparison the subhalo mass function and its covariance from a target dataset (in this case the [Caterpillar simulations](https://ui.adsabs.harvard.edu/abs/2016ApJ...818...10G)) are included also.
