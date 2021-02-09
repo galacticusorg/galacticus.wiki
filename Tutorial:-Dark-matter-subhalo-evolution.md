@@ -58,9 +58,7 @@ You can look at the entire parameter file for this tutorial [here](https://raw.g
   <evolveForestsWorkShareMethod value="cyclic"/>
 ```
 
-This block tells Galacticus what task we want it to perform - here we're just asking it to compute a halo mass function.
-
-Next we set up the linear theory power spectrum. We choose to use the [Eisenstein & Hu (1999)](http://adsabs.harvard.edu/abs/1999ApJ...511....5E) CDM transfer function, a power-law primordial power spectrum (with no running of the index). The "```powerSpectrumPrimordialTransferredMethod```" options specifies how to combine these into the linear theory power spectrum. The "```simple```" option just multiplies the primordial power spectrum by the transfer function squared. Finally, we specify a normalization for the power spectrum by choosing an option for computing the variance of the mas density field ("```filteredPower```" just means that we integrate the power spectrum under some window function - a top-hat function by default - to compute the variance), and then giving a value for the sigma_8 parameter.
+This block tells Galacticus what task we want it to perform - here we're just asking it to compute the power spectrum, the halo mass function, and then to evolve merger tree forests.
 
 ```
   <!-- Structure formation options -->
@@ -91,6 +89,8 @@ Next we set up the linear theory power spectrum. We choose to use the [Eisenstei
   <excursionSetFirstCrossingMethod value="linearBarrier"/>
 ```
 
+This block specifies various options related to large scale structure growth. The linear growth function is set to the `baryonsDarkMatter` model of BENSON, in which the suppression of growth of large wavenumber modes due to baryon pressure is accounted for. Options for solving the excursion set problem (see XXXX) are also included here, even though it is not used with the Sheth & Tormen mass function which we select. It is included since it is required if the mass function is switched to the Press-Schechter form used for some non-CDM dark matter models.
+
 ```
   <intergalacticMediumStateMethod value="instantReionization">
     <reionizationRedshift           value="8.0e0"  />
@@ -99,6 +99,8 @@ Next we set up the linear theory power spectrum. We choose to use the [Eisenstei
     <intergalacticMediumStateMethod value="recFast"/>
   </intergalacticMediumStateMethod>
 ```
+
+Here we select a simple model of the evolution of the IGM. The thermal history of the IGM is needed to solve for the growth of large wavenumber modes where baryon pressure delays the growth of structure. This IGM model assumes instant reionization at z=8, heating to a temperature of 15,000K, and cooling to 1,000K by the present day. Prior to reionization the IGM state is computed using the RecFast code.
 
 ```
 
@@ -135,10 +137,7 @@ Next we set up the linear theory power spectrum. We choose to use the [Eisenstei
   <darkMatterProfileScaleVirialTheoremEnergyBoost      value="0.6773"/>
 ```
 
-
-
-
-This section deals with structure growth. We choose to model linear growth assuming collisionless matter, specify that critical overdensities for collapse of halos (as used in [Press-Schechter](http://adsabs.harvard.edu/abs/1974ApJ...187..425P)-type models) and virial density contrasts of halos are computed using the spherical collapse model, and that the halo mass function should be computed using the fitting function of [Tinker et al. (2008)](http://adsabs.harvard.edu/abs/2008ApJ...688..709T).
+Here we select our model for dark matter halo profiles - we use an NFW profile but allowing for "heating" of the profile as described in PULLEN. We also define parameters of the concentration model. In this model scale radii of halos are computed using the random walk approach of TURNER. The parameters of that model are given here, along with the parameters of the "fallback" model used for nodes in the merger tree for which the random walk model can not be applied.
 
 ```
   <!-- Dark matter halo spin -->
@@ -149,10 +148,7 @@ This section deals with structure growth. We choose to model linear growth assum
   <spinVitvitskaMassExponent value="0.10475"/> <!-- Best fit value from Benson, Behrens, & Lu (2020) -->
 ```
 
-
-
-
-
+Halo spin parameters are also modeled using a random walk approach (BENSON) - here we specify the parameters of that random walk model and a "fallback" spin distribution to be used for halos for which the random walk model can not be applied.
 
 ```
   <!-- Halo accretion options -->
@@ -168,7 +164,7 @@ This section deals with structure growth. We choose to model linear growth assum
   <!-- Galaxy mergers -->
   <mergerRemnantSizeMethod value="null"/>
 ```
-
+The preceeding block acts to switch off various baryonic physics which we want to exclude from this model.
 
 ```
   <!-- Satellite orbit options -->
@@ -192,6 +188,7 @@ This section deals with structure growth. We choose to model linear growth assum
   </virialOrbitMethod>
   <satelliteOrbitStoreOrbitalParameters value="true"/>
 ```
+When halos first become subhalos they are assigned orbital parameters. The above defines the distribution of those parameters, using the Jiang2014 model for the distribution of radial and tangenial velocities, plus the model of BENSON for the anisotropy of the distribution of orbits.
 
 ```
   <!-- Orbiting model of satellites -->
@@ -207,6 +204,8 @@ This section deals with structure growth. We choose to model linear growth assum
     <efficiency       value="2.86"/>
   </satelliteTidalStrippingMethod>
 ```
+
+Here we define parameters of the various physics models applied to the evolution of subhalos, as outlined in YANG.
 
 ```
   <!-- Node evolution and physics -->
@@ -227,7 +226,8 @@ This section deals with structure growth. We choose to model linear growth assum
     </nodeOperatorMethod>
   </nodeOperatorMethod>
 ```
- 
+This block applies various physical processes to subhalos.
+
 ```
 
   <!-- Output options -->
@@ -280,173 +280,10 @@ This section deals with structure growth. We choose to model linear growth assum
     </outputAnalysisMethod>
   </outputAnalysisMethod>
 ```
-
-
-## Controlling the range of masses
-
-The range and resolution of the mass tabulation can be controlled by three optional parameters, passed to the `haloMassFunction` task, e.g.
-```
-  <taskMethod value="haloMassFunction">
-   <haloMassMinimum value="1.0e06"/>
-   <haloMassMaximum value="1.0e15"/>
-   <pointsPerDecade value="30"    />
-  </taskMethod>
-```
-
-The parameters have the following meanings:
-* `haloMassMinimum`: The lowest mass halo (in units of _M_<sub>&#9737;</sub>) at which to tabulate;
-* `haloMassMaximum`: The highest mass halo (in units of _M_<sub>&#9737;</sub>) at which to tabulate;
-* `pointsPerDecade`: The number of points per decade of halo mass at which to tabulate.
+Finally we specify the outputs that we want. Here we request a number of additional properties to be output, and also request thee summary analyses (subhalo mass function, Vmax function, and radial distribution - each compared to results from the Caterpillar simulations) to be computed and output.
 
 # Understanding the output
 
-The output file ```haloMassFunction.hdf5``` is an [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) file - it contains datasets organized into a hierarchical tree of "groups" (like files in a directories in a filesystem). Most programming languages have tools to interact with HDF5 files. Here we'll explore the output file using the command-line tools [```h5ls```](https://portal.hdfgroup.org/display/HDF5/h5ls) and [```h5dump```](https://portal.hdfgroup.org/display/HDF5/h5dump). 
+The main output follows the general form described in the tutorial on dark matter only merger trees, but with some additional properties (subhalo orbital positions, tidal radii, etc.)
 
-To see the content of the file use:
-```
-$ h5ls haloMassFunction.hdf5
-Build                    Group
-Outputs                  Group
-Parameters               Group
-Version                  Group
-cosmology                Group
-```
-
-The ```h5ls``` command shows the content of the top-level group of the output file. We'll ignore most of the groups in this tutorial, and focus just on ```Outputs``` which contains the main output quantities. We can look inside this group using:
-
-```
-$ h5ls haloMassFunction.hdf5/Outputs
-Output1                  Group
-Output2                  Group
-```
-
-There are two output groups - corresponding to the two output redshifts specified in our parameter file. Output groups are numbered from the earliest to latest times, so in this case ```Output1``` is the earliest time (_z_=1) and ```Output2``` is the latest time (_z_=0). 
-
-Let's look at the output for _z_=0:
-
-```
-$ h5ls haloMassFunction.hdf5/Outputs/Output2
-haloAlpha                Dataset {51}
-haloBias                 Dataset {51}
-haloMass                 Dataset {51}
-haloMassFractionCumulative Dataset {51}
-haloMassFunctionCumulative Dataset {51}
-haloMassFunctionLnM      Dataset {51}
-haloMassFunctionLnMBinAveraged Dataset {51}
-haloMassFunctionM        Dataset {51}
-haloMassFunctionNuFNu    Dataset {51}
-haloPeakHeightNu         Dataset {51}
-haloScaleRadius          Dataset {51}
-haloSigma                Dataset {51}
-haloVelocityMaximum      Dataset {51}
-haloVirialRadius         Dataset {51}
-haloVirialTemperature    Dataset {51}
-haloVirialVelocity       Dataset {51}
-```
-
-Finally we find the halo mass function information! We'll ignore most of these datasets for now (more on them below) and just focus on ```haloMass``` and ```haloMassFunctionLnM```. You can see the content of these datasets using:
-
-```
-$ h5ls -d haloMassFunction.hdf5/Outputs/Output2/haloMass
-haloMass                 Dataset {51}
-    Data:
-        (0) 10000000000, 12589254117.9417, 15848931924.6112, 19952623149.6888, 25118864315.0958, 31622776601.6838,
-        (6) 39810717055.3498, 50118723362.7273, 63095734448.0193, 79432823472.4281, 100000000000, 125892541179.417,
-        (12) 158489319246.111, 199526231496.888, 251188643150.958, 316227766016.838, 398107170553.497, 501187233627.273,
-        (18) 630957344480.194, 794328234724.281, 999999999999.999, 1258925411794.16, 1584893192461.11, 1995262314968.88,
-        (24) 2511886431509.59, 3162277660168.38, 3981071705534.97, 5011872336272.72, 6309573444801.92, 7943282347242.82,
-        (30) 10000000000000, 12589254117941.7, 15848931924611.1, 19952623149688.8, 25118864315095.8, 31622776601683.8,
-        (36) 39810717055349.6, 50118723362727.1, 63095734448019.3, 79432823472427.8, 99999999999999.4, 125892541179417,
-        (42) 158489319246111, 199526231496888, 251188643150957, 316227766016837, 398107170553498, 501187233627273,
-        (48) 630957344480194, 794328234724281, 999999999999999
-```
-and
-```
-$ h5ls -d haloMassFunction.hdf5/Outputs/Output2/haloMassFunctionLnM
-haloMassFunctionLnM      Dataset {51}
-    Data:
-        (0) 0.102089448017817, 0.0828171612887022, 0.0672008803636811, 0.0545437280552853, 0.0442819649125888,
-        (5) 0.0359599258177283, 0.0292090625629812, 0.0237311702401966, 0.01928494203462, 0.0156750547925035,
-        (10) 0.0127433541026886, 0.0103617588580126, 0.00842650559954858, 0.00685351336731697, 0.00557462703726862,
-        (15) 0.00453458700517561, 0.00368857537608279, 0.00300023229695999, 0.00244005052208817, 0.00198407691243919,
-        (20) 0.00161286097807425, 0.00131060349717597, 0.00106446708551513, 0.000864017697775054, 0.000700771988079618,
-        (25) 0.000567830431014216, 0.000459579860410537, 0.000371452186163999, 0.000299728655123172, 0.000241380985979144,
-        (30) 0.000193942397008319, 0.000155402865211002, 0.000124124033905483, 9.87700567388156e-05, 7.82513690942053e-05,
-        (35) 6.16789544141317e-05, 4.83271231039452e-05, 3.76032088600067e-05, 2.90228844294305e-05, 2.21900393502974e-05,
-        (40) 1.6780375318062e-05, 1.25280265154478e-05, 9.21465310325886e-06, 6.66056119352857e-06, 4.71749332015699e-06,
-        (45) 3.26280662152348e-06, 2.19481196482058e-06, 1.42909146602241e-06, 8.95638243190209e-07, 5.3668178845726e-07,
-        (50) 3.05048538970939e-07
-```
-The "```-d```" option to ```h5ls``` tells it to actually output the content of the dataset. 
-
-As you'd expect, ```haloMass``` contains a list of halo masses (in units of Solar masses) at which the halo mass function was tabulated, while ```haloMassFunctionLnM``` contains the halo mass function (specifically the number of halos per unit mass, per natural logarithm of halo mass; in units of Mpc<sup>-3</sup>).
-
-You can also explore the content of the HDF5 file using the ```h5dump``` tool, which shows some extra, useful information (I'll cut out much of the very long output for brevity):
-```
-$ h5dump -A -g Outputs/Output2 haloMassFunction.hdf5
-HDF5 "haloMassFunction.hdf5" {
-GROUP "Outputs/Output2" {
-   COMMENT "Data for output number 2"
-   ATTRIBUTE "criticalOverdensity" {
-      DATATYPE  H5T_IEEE_F64LE
-      DATASPACE  SCALAR
-      DATA {
-      (0): 1.67463
-      }
-   }
-   .
-   .
-   .
-   DATASET "haloMass" {
-   COMMENT "The mass of the halo."
-      DATATYPE  H5T_IEEE_F64LE
-      DATASPACE  SIMPLE { ( 51 ) / ( 51 ) }
-      ATTRIBUTE "unitsInSI" {
-         DATATYPE  H5T_IEEE_F64LE
-         DATASPACE  SCALAR
-         DATA {
-         (0): 1.98892e+30
-         }
-      }
-   }
-   .
-   .
-   .
-}
-}
-```
-
-For example, you can see that the output group contains some "attributes" such as the critical linear theory overdensity for collapse at this epoch, and that each dataset has a description and a "```unitsInSI```" attribute which is the value you would multiply this dataset by to convert to SI units (and from there you can convert it to whatever units you want).
-
-## More details on the output
-
-The `Outputs/OutputN` groups contain atrributes and datasets which give properties at the corresponding output time as follows:
-
-* `massHaloCharacteristic`: The characteristic mass scale (in units of M<sub>&#9737;</sub>), _M_<sub>*</sub>, at which &#963;(_M_)=&#948;<sub>c</sub>(_z_);
-* `criticalOverdensity`: The critical overdensity for collapse of halos, &#948;<sub>c</sub>;
-* `outputExpansionFactor`: The expansion factor;
-* `growthFactor`: The linear growth factor;
-* `outputRedshift`: The redshift;
-* `outputTime`: The cosmic time (in units of Gyr);
-* `virialDensityContrast`: The virial density contrast of halos.
-* `haloMass`: The mass of the halo, _M_<sub>halo</sub> (in M<sub>&#9737;</sub>);
-* `haloSigma`: The root-variance of the mass field smoothed in top-hat spheres, &#963;(_M_);
-* `haloAlpha`: The loagrithmic gradient of the root-variance of the mass field smoothed in top-hat spheres with mass, d log&#963;(_M_)/d log _M_<sub>halo</sub>;
-* `haloPeakHeightNu`: The peak height of the halo, &#957; = &#948;<sub>c</sub>/&#963;(_M_);
-* `haloMassFunctionM`: The halo mass function per halo mass, d_n_/d_M_<sub>halo</sub> (in units of Mpc<sup>-3</sup> M<sub>&#9737;</sub><sup>-1</sup>);
-* `haloMassFunctionLnM`: The halo mass function per logarithmic halo mass, d_n_/d log _M_<sub>halo</sub> (in units of Mpc<sup>-3}</sup>);
-* `haloMassFunctionLnMBinAveraged`: The halo mass function per logarithmic halo mass averaged over the finite width of the bin (in units of Mpc<sup>-3}</sup>);
-* `haloMassFunctionNuFNu`: The halo mass function defined in terms of the peak-height parameter, &#957; F(&#957;);
-* `haloMassFractionCumulative`: The mass fraction in halos above the current halo mass;
-* `haloMassFunctionCumulative`: The cumulative number of halos per unit volume above the current halo mass (in units of Mpc<sup>-3</sup>);
-* `subhaloMassFunctionCumulative`: The cumulative number of sub-halos per unit volume above the current halo mass (in units of Mpc<sup>-3</sup>);
-* `haloBias`: The large scale linear theory bias of the halo;
-* `haloVirialRadius`: The virial radius (in units of Mpc) of the current halo mass;
-* `haloVirialTemperature`: The virial temperature (in units of Kelvin) of the current halo mass;
-* `haloVirialVelocity`: The virial velocity (in units of km/s) of the current halo mass;
-* `haloScaleRadius`: The scale radius (in units of Mpc) of the current halo mass;
-* `haloVelocityMaximum`: The peak of the rotation curve (in units of km/s) of the current halo mass;
-
-Dimensionful datasets have a `unitsInSI` attribute that gives their units in the SI system.
-
-Additionally, an attribute giving the critical density of the universe (in units of M<sub>&#9737;</sub> Mpc<sup>-3</sup>) is written to the `cosmology` group and, if such a scale is well-defined, an attribute given the mass corresponding to the scale at which the power spectrum is reduce by half relative to a CDM power spectrum in units of M<sub>&#9737;</sub> is written as `massHalfMode` to the `powerSpectrum` group.
+In addition, there is now an `analyses` group:
