@@ -89,7 +89,7 @@ This block tells Galacticus what task we want it to perform - here we're just as
   <excursionSetFirstCrossingMethod value="linearBarrier"/>
 ```
 
-This block specifies various options related to large scale structure growth. The linear growth function is set to the `baryonsDarkMatter` model of BENSON, in which the suppression of growth of large wavenumber modes due to baryon pressure is accounted for. Options for solving the excursion set problem (see XXXX) are also included here, even though it is not used with the Sheth & Tormen mass function which we select. It is included since it is required if the mass function is switched to the Press-Schechter form used for some non-CDM dark matter models.
+This block specifies various options related to large scale structure growth. The linear growth function is set to the `baryonsDarkMatter` model of [Benson (2020)](https://ui.adsabs.harvard.edu/abs/2020MNRAS.493.1268B), in which the suppression of growth of large wavenumber modes due to baryon pressure is accounted for. Options for [solving the excursion set problem](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Solving-the-excursion-set-problem) are also included here, even though it is not used with the [Sheth & Tormen (2002)](http://adsabs.harvard.edu/abs/2002MNRAS.329...61S) mass function which we select. It is included since it is required if the mass function is switched to the [Press & Schechter (1974)[http://adsabs.harvard.edu/abs/1974ApJ...187..425P] form used for some non-CDM dark matter models.
 
 ```
   <intergalacticMediumStateMethod value="instantReionization">
@@ -100,10 +100,9 @@ This block specifies various options related to large scale structure growth. Th
   </intergalacticMediumStateMethod>
 ```
 
-Here we select a simple model of the evolution of the IGM. The thermal history of the IGM is needed to solve for the growth of large wavenumber modes where baryon pressure delays the growth of structure. This IGM model assumes instant reionization at z=8, heating to a temperature of 15,000K, and cooling to 1,000K by the present day. Prior to reionization the IGM state is computed using the RecFast code.
+Here we select a simple model of the evolution of the IGM. The thermal history of the IGM is needed to solve for the growth of large wavenumber modes where baryon pressure delays the growth of structure. This IGM model assumes instant reionization at _z_=8, heating to a temperature of 15,000K, and cooling to 1,000K by the present day. Prior to reionization the IGM state is computed using the [RecFast](https://www.astro.ubc.ca/people/scott/recfast.html) code.
 
 ```
-
   <!-- Dark matter halo structure options -->
   <darkMatterProfileDMOMethod         value="heated"              >
     <darkMatterProfileDMOMethod value="NFW"      />
@@ -137,7 +136,7 @@ Here we select a simple model of the evolution of the IGM. The thermal history o
   <darkMatterProfileScaleVirialTheoremEnergyBoost      value="0.6773"/>
 ```
 
-Here we select our model for dark matter halo profiles - we use an NFW profile but allowing for "heating" of the profile as described in PULLEN. We also define parameters of the concentration model. In this model scale radii of halos are computed using the random walk approach of TURNER. The parameters of that model are given here, along with the parameters of the "fallback" model used for nodes in the merger tree for which the random walk model can not be applied.
+Here we select our model for dark matter halo profiles - we use an NFW profile but allowing for "heating" of the profile as described in [Pullen et al. (2016)](http://adsabs.harvard.edu/abs/2014ApJ...792...24P). We also define parameters of the concentration model. In this model scale radii of halos are computed using the random walk approach of [Johnson, Benson & Grin (2021)](https://ui.adsabs.harvard.edu/abs/2020arXiv200615231J). The parameters of that model are given here, along with the parameters of the "fallback" model used for nodes in the merger tree for which the random walk model can not be applied.
 
 ```
   <!-- Dark matter halo spin -->
