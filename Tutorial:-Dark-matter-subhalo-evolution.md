@@ -34,11 +34,11 @@ M: -> Begin multiple tasks
 .
 ```
 
-and a file ```darkMatterOnlySubHalos.hdf5``` will have been created. Typically this model will take around XXXX to run, but it may be slower the first time you run it as various power spectra are computed and stored.
+and a file ```darkMatterOnlySubHalos.hdf5``` will have been created. Typically this model will take around 30s to run, but it may be (much) slower the first time you run it as various power spectra and linear growth tables are computed and stored.
 
 # Understanding the input
 
-You can look at the entire parameter file for this tutorial [here](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/darkMatterOnlySubHalos.xml). Below we'll explore sections of the file to understand what they do. (Sections that have been explored in previous tutorials, e.g. cosmological parameters, will not be reexamined here.)
+You can look at the entire parameter file for this tutorial [here](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/darkMatterOnlySubHalos.xml). Below we'll explore sections of the file to understand what they do. (Sections that have been explored in previous tutorials, e.g. cosmological parameters, will not be re-examined here.)
 
 ```
   <!-- Task -->
