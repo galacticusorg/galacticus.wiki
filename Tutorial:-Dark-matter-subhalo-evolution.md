@@ -147,7 +147,7 @@ Here we select our model for dark matter halo profiles - we use an NFW profile b
   <spinVitvitskaMassExponent value="0.10475"/> <!-- Best fit value from Benson, Behrens, & Lu (2020) -->
 ```
 
-Halo spin parameters are also modeled using a random walk approach (BENSON) - here we specify the parameters of that random walk model and a "fallback" spin distribution to be used for halos for which the random walk model can not be applied.
+Halo spin parameters are also modeled using a random walk approach [Benson, Behrens & Lu (2020)](http://adsabs.harvard.edu/abs/2020MNRAS.496.3371B) - here we specify the parameters of that random walk model and a "fallback" spin distribution to be used for halos for which the random walk model can not be applied.
 
 ```
   <!-- Halo accretion options -->
@@ -187,7 +187,7 @@ The preceeding block acts to switch off various baryonic physics which we want t
   </virialOrbitMethod>
   <satelliteOrbitStoreOrbitalParameters value="true"/>
 ```
-When halos first become subhalos they are assigned orbital parameters. The above defines the distribution of those parameters, using the Jiang2014 model for the distribution of radial and tangenial velocities, plus the model of BENSON for the anisotropy of the distribution of orbits.
+When halos first become subhalos they are assigned orbital parameters. The above defines the distribution of those parameters, using the [Jiang et al. (2015)](https://ui.adsabs.harvard.edu/abs/2015MNRAS.448.1674J/abstract) model for the distribution of radial and tangential velocities, plus the model of [Benson, Behrens & Lu (2020)](http://adsabs.harvard.edu/abs/2020MNRAS.496.3371B) for the anisotropy of the distribution of orbits.
 
 ```
   <!-- Orbiting model of satellites -->
@@ -204,7 +204,7 @@ When halos first become subhalos they are assigned orbital parameters. The above
   </satelliteTidalStrippingMethod>
 ```
 
-Here we define parameters of the various physics models applied to the evolution of subhalos, as outlined in YANG.
+Here we define parameters of the various physics models applied to the evolution of subhalos, as outlined in [Yang et al. (2020)](https://ui.adsabs.harvard.edu/abs/2020MNRAS.498.3902Y).
 
 ```
   <!-- Node evolution and physics -->
@@ -279,7 +279,7 @@ This block applies various physical processes to subhalos.
     </outputAnalysisMethod>
   </outputAnalysisMethod>
 ```
-Finally we specify the outputs that we want. Here we request a number of additional properties to be output, and also request thee summary analyses (subhalo mass function, Vmax function, and radial distribution - each compared to results from the Caterpillar simulations) to be computed and output.
+Finally we specify the outputs that we want. Here we request a number of additional properties to be output, and also request thee summary analyses (subhalo mass function, _V_<sub>max</sub> function, and radial distribution - each compared to results from the Caterpillar simulations) to be computed and output.
 
 # Understanding the output
 
