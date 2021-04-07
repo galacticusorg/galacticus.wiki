@@ -7,10 +7,10 @@ We use the [PCH+](https://github.com/galacticusorg/galacticus/releases/download/
 
 The resulting optimized parameters for the [PCH+](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Development.pdf#class.mergerTreeBranchingProbabilityPCHPlus) algorithm are:
 ```
-G0    =0.638
-gamma1=0.344
-gamma2=0.142
-gamma3=0.342
+G0    =+1.136
+gamma1=-0.319
+gamma2=+0.041
+gamma3=+0.650
 ```
 
 The following figures show the resulting progenitor halo mass functions. Open circles correspond to individual [MultiDark](https://www.cosmosim.org/cms/documentation/projects/multidark-bolshoi-project/) Planck N-body or Caterpillar simulations. Yellow circles with red outlines and error bars show the results from the [PCH+](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Development.pdf#class.mergerTreeBranchingProbabilityPCHPlus) algorithm with the best-fit parameters given above, while small purple points with error bars show results from the original [PCH](http://adsabs.harvard.edu/abs/2008MNRAS.383..557P) algorithm. Gray shading shows regions excluded from the fitting procedure. 
