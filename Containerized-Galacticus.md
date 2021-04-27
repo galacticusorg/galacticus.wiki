@@ -25,6 +25,8 @@ cd /opt/galacticus
 
 # Singularity
 
+**SingularityHub no longer exists - currently no Singularity images for Galacticus are available**
+
 The following instructions show how to run Galacticus using a Singularity container.
 
 * Pre-requisite: you must have a [Singularity](https://sylabs.io/singularity/) engine installed and running on your system
