@@ -42,80 +42,80 @@ You can look at the entire parameter file for this tutorial [here](https://raw.g
 
 ```
   <!-- Task -->
-  <taskMethod                   value="multi"  >
-    <taskMethod value="powerSpectra"      >
+  <task                   value="multi"  >
+    <task value="powerSpectra"      >
       <wavenumberMinimum value="1.0e-3"/>
       <wavenumberMaximum value="1.0e+2"/>
       <pointsPerDecade   value="10"    />
-    </taskMethod>
-    <taskMethod value="haloMassFunction"  >
+    </task>
+    <task value="haloMassFunction"  >
       <haloMassMinimum value="1.0e06"/>
       <haloMassMaximum value="1.0e15"/>
       <pointsPerDecade value="10"    />
-    </taskMethod>
-    <taskMethod value="evolveForests"    />
-  </taskMethod>
-  <evolveForestsWorkShareMethod value="cyclic"/>
+    </task>
+    <task value="evolveForests"    />
+  </task>
+  <evolveForestsWorkShare value="cyclic"/>
 ```
 
 This block tells Galacticus what task we want it to perform - here we're just asking it to compute the power spectrum, the halo mass function, and then to evolve merger tree forests.
 
 ```
   <!-- Structure formation options -->
-  <linearGrowthMethod          value="baryonsDarkMatter"                    />
-  <criticalOverdensityMethod   value="sphericalCollapseBrynsDrkMttrDrkEnrgy"/>
-  <virialDensityContrastMethod value="sphericalCollapseBrynsDrkMttrDrkEnrgy"/>
-  <haloMassFunctionMethod      value="shethTormen"                           >
+  <linearGrowth          value="baryonsDarkMatter"                    />
+  <criticalOverdensity   value="sphericalCollapseBrynsDrkMttrDrkEnrgy"/>
+  <virialDensityContrast value="sphericalCollapseBrynsDrkMttrDrkEnrgy"/>
+  <haloMassFunction      value="shethTormen"                           >
     <a             value="0.791"/> <!-- Best fit values from Benson, Ludlow, & Cole (2019). -->
     <normalization value="0.302"/>
     <p             value="0.218"/>
-  </haloMassFunctionMethod>
-  <excursionSetBarrierMethod value="remapScale"     >
+  </haloMassFunction>
+  <excursionSetBarrier value="remapScale"     >
     <!-- Remap the barrier height by a constant factor to account for the difference in sigma(M) on large scales introduced by our
          choice of using a sharp-in-k-space filter on the power spectrum. -->
     <factor                    value="1.1965"            />
     <applyTo                   value="nonRates"          />
     <!-- Remap the barrier height according to the parameterization of Sheth, Mo, & Tormen (2001) to account for ellipsoidal
          collapse. -->
-    <excursionSetBarrierMethod value="remapShethMoTormen" >
+    <excursionSetBarrier value="remapShethMoTormen" >
       <a                         value="0.707"              />
       <b                         value="0.500"              />
       <c                         value="0.600"              />
       <applyTo                   value="nonRates"           />
       <!-- Use the critical overdensity as the barrier height in the excursion set problem. -->
-      <excursionSetBarrierMethod value="criticalOverdensity"/>
-    </excursionSetBarrierMethod>
-  </excursionSetBarrierMethod>
-  <excursionSetFirstCrossingMethod value="linearBarrier"/>
+      <excursionSetBarrier value="criticalOverdensity"/>
+    </excursionSetBarrier>
+  </excursionSetBarrier>
+  <excursionSetFirstCrossing value="linearBarrier"/>
 ```
 
 This block specifies various options related to large scale structure growth. The linear growth function is set to the `baryonsDarkMatter` model of [Benson (2020)](https://ui.adsabs.harvard.edu/abs/2020MNRAS.493.1268B), in which the suppression of growth of large wavenumber modes due to baryon pressure is accounted for. Options for [solving the excursion set problem](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Solving-the-excursion-set-problem) are also included here, even though it is not used with the [Sheth & Tormen (2002)](http://adsabs.harvard.edu/abs/2002MNRAS.329...61S) mass function which we select. It is included since it is required if the mass function is switched to the [Press & Schechter (1974)[http://adsabs.harvard.edu/abs/1974ApJ...187..425P] form used for some non-CDM dark matter models.
 
 ```
-  <intergalacticMediumStateMethod value="instantReionization">
+  <intergalacticMediumState value="instantReionization">
     <reionizationRedshift           value="8.0e0"  />
     <reionizationTemperature        value="1.5e4"  />
     <presentDayTemperature          value="1.0e3"  />
-    <intergalacticMediumStateMethod value="recFast"/>
-  </intergalacticMediumStateMethod>
+    <intergalacticMediumState value="recFast"/>
+  </intergalacticMediumState>
 ```
 
 Here we select a simple model of the evolution of the IGM. The thermal history of the IGM is needed to solve for the growth of large wavenumber modes where baryon pressure delays the growth of structure. This IGM model assumes instant reionization at _z_=8, heating to a temperature of 15,000K, and cooling to 1,000K by the present day. Prior to reionization the IGM state is computed using the [RecFast](https://www.astro.ubc.ca/people/scott/recfast.html) code.
 
 ```
   <!-- Dark matter halo structure options -->
-  <darkMatterProfileDMOMethod         value="heated"              >
-    <darkMatterProfileDMOMethod value="NFW"      />
+  <darkMatterProfileDMO         value="heated"              >
+    <darkMatterProfileDMO value="NFW"      />
     <nonAnalyticSolver          value="numerical"/>
-  </darkMatterProfileDMOMethod>
-  <darkMatterProfileHeatingMethod     value="tidal"              />
-  <darkMatterProfileScaleRadiusMethod value="ludlow2016"          >
+  </darkMatterProfileDMO>
+  <darkMatterProfileHeating     value="tidal"              />
+  <darkMatterProfileScaleRadius value="ludlow2016"          >
     <C                                  value="700.27000"    /> <!-- Best fit values from Johnson, Benson, & Grin (2020). -->
     <f                                  value="  0.07534"    />
     <timeFormationSeekDelta             value="  0.00000"    />
-    <darkMatterProfileScaleRadiusMethod value="concentration" >
+    <darkMatterProfileScaleRadius value="concentration" >
       <correctForConcentrationDefinition    value="true"              />
-      <darkMatterProfileConcentrationMethod value="diemerKravtsov2014" >
+      <darkMatterProfileConcentration value="diemerKravtsov2014" >
 	<alpha   value="1.12"/>
 	<beta    value="1.69"/>
 	<eta0    value="6.82"/>
@@ -124,9 +124,9 @@ Here we select a simple model of the evolution of the IGM. The thermal history o
 	<phi0    value="6.58"/>
 	<phi1    value="1.37"/>
 	<scatter value="0.00"/>
-      </darkMatterProfileConcentrationMethod>
-    </darkMatterProfileScaleRadiusMethod>
-  </darkMatterProfileScaleRadiusMethod>
+      </darkMatterProfileConcentration>
+    </darkMatterProfileScaleRadius>
+  </darkMatterProfileScaleRadius>
   <darkMatterProfileMinimumConcentration value="  4.0"/>
   <darkMatterProfileMaximumConcentration value="100.0"/>
 
@@ -140,10 +140,10 @@ Here we select our model for dark matter halo profiles - we use an NFW profile b
 
 ```
   <!-- Dark matter halo spin -->
-  <haloSpinDistributionMethod value="bett2007"> <!-- Values from Benson (2017) -->
+  <haloSpinDistribution value="bett2007"> <!-- Values from Benson (2017) -->
     <alpha   value="1.7091800"/>
     <lambda0 value="0.0420190"/>
-  </haloSpinDistributionMethod>
+  </haloSpinDistribution>
   <spinVitvitskaMassExponent value="0.10475"/> <!-- Best fit value from Benson, Behrens, & Lu (2020) -->
 ```
 
@@ -151,25 +151,25 @@ Halo spin parameters are also modeled using a random walk approach [Benson, Behr
 
 ```
   <!-- Halo accretion options -->
-  <accretionHaloMethod value="zero"/>
+  <accretionHalo value="zero"/>
 
   <!-- Hot halo gas model options -->
-  <hotHaloMassDistributionMethod value="null"          />
+  <hotHaloMassDistribution value="null"          />
 
   <!-- Galactic structure solver options -->
-  <galacticStructureSolverMethod value="null"          />
-  <darkMatterProfileMethod       value="darkMatterOnly"/>
+  <galacticStructureSolver value="null"          />
+  <darkMatterProfile       value="darkMatterOnly"/>
 
   <!-- Galaxy mergers -->
-  <mergerRemnantSizeMethod value="null"/>
+  <mergerRemnantSize value="null"/>
 ```
 The preceeding block acts to switch off various baryonic physics which we want to exclude from this model.
 
 ```
   <!-- Satellite orbit options -->
-  <virialOrbitMethod value="spinCorrelated">
+  <virialOrbit value="spinCorrelated">
     <alpha             value="0.47263"  /> <!-- Best fit value from Benson, Behrens, & Lu (2020) -->
-    <virialOrbitMethod value="jiang2014" >
+    <virialOrbit value="jiang2014" >
       <!-- Best fit value from Benson, Behrens, & Lu (2020) -->
       <bRatioHigh             value="+2.88333 +4.06371 +3.86726"/>
       <bRatioIntermediate     value="+1.05361 +1.56868 +2.89027"/>
@@ -183,8 +183,8 @@ The preceeding block acts to switch off various baryonic physics which we want t
       <sigmaRatioHigh         value="+0.09244 +0.14335 +0.21079"/>
       <sigmaRatioIntermediate value="+0.07397 +0.09590 +0.10941"/>
       <sigmaRatioLow          value="+0.07458 +0.09040 +0.06981"/>
-    </virialOrbitMethod>
-  </virialOrbitMethod>
+    </virialOrbit>
+  </virialOrbit>
   <satelliteOrbitStoreOrbitalParameters value="true"/>
 ```
 When halos first become subhalos they are assigned orbital parameters. The above defines the distribution of those parameters, using the [Jiang et al. (2015)](https://ui.adsabs.harvard.edu/abs/2015MNRAS.448.1674J/abstract) model for the distribution of radial and tangential velocities, plus the model of [Benson, Behrens & Lu (2020)](http://adsabs.harvard.edu/abs/2020MNRAS.496.3371B) for the anisotropy of the distribution of orbits.
@@ -192,38 +192,38 @@ When halos first become subhalos they are assigned orbital parameters. The above
 ```
   <!-- Orbiting model of satellites -->
   <!-- Values taken from Yang et al. (2020) for their gamma=0 case using the Caterpillar simulations as calibration target -->
-  <satelliteDynamicalFrictionMethod value="chandrasekhar1943">
+  <satelliteDynamicalFriction value="chandrasekhar1943">
     <logarithmCoulomb value="1.53"/>
-  </satelliteDynamicalFrictionMethod>
-  <satelliteTidalHeatingRateMethod  value="gnedin1999"       >
+  </satelliteDynamicalFriction>
+  <satelliteTidalHeatingRate  value="gnedin1999"       >
     <epsilon          value="0.33"/>
     <gamma            value="0.00"/>
-  </satelliteTidalHeatingRateMethod>
-  <satelliteTidalStrippingMethod    value="zentner2005"      >
+  </satelliteTidalHeatingRate>
+  <satelliteTidalStripping    value="zentner2005"      >
     <efficiency       value="2.86"/>
-  </satelliteTidalStrippingMethod>
+  </satelliteTidalStripping>
 ```
 
 Here we define parameters of the various physics models applied to the evolution of subhalos, as outlined in [Yang et al. (2020)](https://ui.adsabs.harvard.edu/abs/2020MNRAS.498.3902Y).
 
 ```
   <!-- Node evolution and physics -->
-  <nodeOperatorMethod value="multi">
+  <nodeOperator value="multi">
     <!-- Subhalo hierarchy -->
-    <nodeOperatorMethod value="subsubhaloPromotion"   />
+    <nodeOperator value="subsubhaloPromotion"   />
     <!-- Subhalo orbits -->
-    <nodeOperatorMethod value="satelliteOrbit"                   />
-    <nodeOperatorMethod value="satelliteDynamicalFriction"       />
-    <nodeOperatorMethod value="satelliteTidalMassLoss"           />
-    <nodeOperatorMethod value="satelliteTidalHeating"            />
-    <nodeOperatorMethod value="satelliteMergingRadiusTrigger"     >
+    <nodeOperator value="satelliteOrbit"                   />
+    <nodeOperator value="satelliteDynamicalFriction"       />
+    <nodeOperator value="satelliteTidalMassLoss"           />
+    <nodeOperator value="satelliteTidalHeating"            />
+    <nodeOperator value="satelliteMergingRadiusTrigger"     >
       <radiusVirialFraction      value="0.01"/>
-    </nodeOperatorMethod>
-    <nodeOperatorMethod value="satelliteDestructionMassThreshold" >
-      <massDestruction           value="=[mergerTreeMassResolutionMethod::massResolution]"/>
+    </nodeOperator>
+    <nodeOperator value="satelliteDestructionMassThreshold" >
+      <massDestruction           value="=[mergerTreeMassResolution::massResolution]"/>
       <massDestructionFractional value="0.0e0"/>
-    </nodeOperatorMethod>
-  </nodeOperatorMethod>
+    </nodeOperator>
+  </nodeOperator>
 ```
 This block applies various physical processes to subhalos.
 
@@ -231,53 +231,53 @@ This block applies various physical processes to subhalos.
 
   <!-- Output options -->
   <galacticusOutputFileName value="darkMatterOnlySubHalos.hdf5"/>
-  <mergerTreeOutputterMethod value="multi">
-    <mergerTreeOutputterMethod value="standard">
+  <mergerTreeOutputter value="multi">
+    <mergerTreeOutputter value="standard">
       <outputReferences value="false"/>
-    </mergerTreeOutputterMethod>
-    <mergerTreeOutputterMethod value="analyzer"/>
-  </mergerTreeOutputterMethod>
-  <outputTimesMethod value="list">
+    </mergerTreeOutputter>
+    <mergerTreeOutputter value="analyzer"/>
+  </mergerTreeOutputter>
+  <outputTimes value="list">
     <redshifts value="0.5"/>
-  </outputTimesMethod>
-  <nodePropertyExtractorMethod value="multi">
-    <nodePropertyExtractorMethod value="nodeIndices"          />
-    <nodePropertyExtractorMethod value="indicesTree"          />
-    <nodePropertyExtractorMethod value="redshiftLastIsolated" />
-    <nodePropertyExtractorMethod value="radiusTidal"          />
-    <nodePropertyExtractorMethod value="radiusBoundMass"      />
-    <nodePropertyExtractorMethod value="virialProperties"     />
-    <nodePropertyExtractorMethod value="radiusVelocityMaximum"/>
-    <nodePropertyExtractorMethod value="velocityMaximum"      />
-    <nodePropertyExtractorMethod value="positionOrbital"      />
-    <nodePropertyExtractorMethod value="densityProfile"        >
+  </outputTimes>
+  <nodePropertyExtractor value="multi">
+    <nodePropertyExtractor value="nodeIndices"          />
+    <nodePropertyExtractor value="indicesTree"          />
+    <nodePropertyExtractor value="redshiftLastIsolated" />
+    <nodePropertyExtractor value="radiusTidal"          />
+    <nodePropertyExtractor value="radiusBoundMass"      />
+    <nodePropertyExtractor value="virialProperties"     />
+    <nodePropertyExtractor value="radiusVelocityMaximum"/>
+    <nodePropertyExtractor value="velocityMaximum"      />
+    <nodePropertyExtractor value="positionOrbital"      />
+    <nodePropertyExtractor value="densityProfile"        >
       <includeRadii     value="true"                                                                                                                                                                            />
       <radiusSpecifiers value="darkMatterScaleRadius:all:all:0.3 darkMatterScaleRadius:all:all:1.0 darkMatterScaleRadius:all:all:3.0 virialRadius:all:all:0.1 virialRadius:all:all:0.3 virialRadius:all:all:1.0"/>
-    </nodePropertyExtractorMethod>
-    <nodePropertyExtractorMethod value="projectedDensity"     >
+    </nodePropertyExtractor>
+    <nodePropertyExtractor value="projectedDensity"     >
       <includeRadii     value="true"                                                                                                                                                                            />
       <radiusSpecifiers value="darkMatterScaleRadius:all:all:0.3 darkMatterScaleRadius:all:all:1.0 darkMatterScaleRadius:all:all:3.0 virialRadius:all:all:0.1 virialRadius:all:all:0.3 virialRadius:all:all:1.0"/>
-    </nodePropertyExtractorMethod>
-  </nodePropertyExtractorMethod>
-  <outputAnalysisMethod value="multi">
-    <outputAnalysisMethod value="subhaloMassFunction">
+    </nodePropertyExtractor>
+  </nodePropertyExtractor>
+  <outputAnalysis value="multi">
+    <outputAnalysis value="subhaloMassFunction">
       <fileName                          value="%DATASTATICPATH%/darkMatter/subhaloDistributionsCaterpillar.hdf5"/>
       <negativeBinomialScatterFractional value="0.18"                                                            /> <!-- Boylan-Kolchin et al. (2010) -->
-      <virialDensityContrastMethod       value="bryanNorman1998"                                                 />
+      <virialDensityContrast       value="bryanNorman1998"                                                 />
       <redshift                          value="0.0"                                                             />
-    </outputAnalysisMethod>
-    <outputAnalysisMethod value="subhaloRadialDistribution">
+    </outputAnalysis>
+    <outputAnalysis value="subhaloRadialDistribution">
       <fileName                          value="%DATASTATICPATH%/darkMatter/subhaloDistributionsCaterpillar.hdf5"/>
       <negativeBinomialScatterFractional value="0.18"                                                            /> <!-- Boylan-Kolchin et al. (2010) -->
-      <virialDensityContrastMethod       value="bryanNorman1998"                                                 />
+      <virialDensityContrast       value="bryanNorman1998"                                                 />
       <redshift                          value="0.0"                                                             />
-    </outputAnalysisMethod>
-    <outputAnalysisMethod value="subhaloVMaxVsMass">
+    </outputAnalysis>
+    <outputAnalysis value="subhaloVMaxVsMass">
       <fileName                          value="%DATASTATICPATH%/darkMatter/subhaloDistributionsCaterpillar.hdf5"/>
-      <virialDensityContrastMethod       value="bryanNorman1998"                                                 />
+      <virialDensityContrast       value="bryanNorman1998"                                                 />
       <redshift                          value="0.0"                                                             />
-    </outputAnalysisMethod>
-  </outputAnalysisMethod>
+    </outputAnalysis>
+  </outputAnalysis>
 ```
 Finally we specify the outputs that we want. Here we request a number of additional properties to be output, and also request thee summary analyses (subhalo mass function, _V_<sub>max</sub> function, and radial distribution - each compared to results from the Caterpillar simulations) to be computed and output.
 

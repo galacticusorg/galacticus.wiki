@@ -30,20 +30,20 @@ luminosities.
 The chain of postprocessors to apply for each set is then specified as
 follows:
 ```
-     <stellarPopulationSpectraPostprocessorBuilderMethod value="lookup">
+     <stellarPopulationSpectraPostprocessorBuilder value="lookup">
        <names value="default recent unabsorbed recentUnabsorbed"/>
-       <stellarPopulationSpectraPostprocessorMethod      value="inoue2014"/>
-       <stellarPopulationSpectraPostprocessorMethod      value="sequence"  >
-         <stellarPopulationSpectraPostprocessorMethod    value="inoue2014"/>
-         <stellarPopulationSpectraPostprocessorMethod    value="recent"    >
+       <stellarPopulationSpectraPostprocessor      value="inoue2014"/>
+       <stellarPopulationSpectraPostprocessor      value="sequence"  >
+         <stellarPopulationSpectraPostprocessor    value="inoue2014"/>
+         <stellarPopulationSpectraPostprocessor    value="recent"    >
      	   <timeLimit value="1.0e-2"/>
-         </stellarPopulationSpectraPostprocessorMethod>
-       </stellarPopulationSpectraPostprocessorMethod>
-       <stellarPopulationSpectraPostprocessorMethod      value="identity" />
-       <stellarPopulationSpectraPostprocessorMethod      value="recent"    >
+         </stellarPopulationSpectraPostprocessor>
+       </stellarPopulationSpectraPostprocessor>
+       <stellarPopulationSpectraPostprocessor      value="identity" />
+       <stellarPopulationSpectraPostprocessor      value="recent"    >
          <timeLimit value="1.0e-2"/>
-       </stellarPopulationSpectraPostprocessorMethod>
-     </stellarPopulationSpectraPostprocessorBuilderMethod>
+       </stellarPopulationSpectraPostprocessor>
+     </stellarPopulationSpectraPostprocessorBuilder>
 ```
 In this case we’ve constructed four postprocessor sets using the `lookup` `stellarPopulationSpectraPostprocessorBuilder`. This builder is responsible for constructing a suitable postprocessor from the names in the `luminosityPostprocessSet` parameter. The `lookup` implementation simply takes a list of postprocessor set names, and a corresponding list of `stellarPopulationSpectraPostprocessor`s and select the relevant one based on the name.
 

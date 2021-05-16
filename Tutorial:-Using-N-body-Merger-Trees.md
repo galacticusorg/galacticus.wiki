@@ -10,7 +10,7 @@ it’s necessary to set two blocks of parameters in the input parameter file tha
 you will use for the run:
 ```
   <!-- Specify that merger trees are to be read from file, give the name of the file to read, and the type of importer to use. -->
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
     <fileNames                value="treeFile.hdf5"/>
     <treeIndexToRootNodeIndex value="false"        />
     <outputTimeSnapTolerance  value="0.001"        />
@@ -21,15 +21,15 @@ you will use for the run:
     <presetSubhaloMasses      value="false"        />
     <presetScaleRadii         value="false"        />
     <presetMergerNodes        value="true"         />
-  </mergerTreeConstructorMethod>
-  <mergerTreeImporterMethod value="galacticus">
+  </mergerTreeConstructor>
+  <mergerTreeImporter value="galacticus">
     <fatalMismatches          value="true" />
     <reweightTrees            value="false"/>
     <validate                 value="false"/>
-  </mergerTreeImporterMethod>
+  </mergerTreeImporter>
 ```
-The first of these `mergerTreeConstructMethod=read` tells Galacticus that merger trees will be
-constructed by reading them from a file. The second, `mergerTreeImporterMethod`, gives the type of importer to use - in this case we use the `galacticus` importer which knows how to import data from the standard Galacticus merger to file format.
+The first of these `mergerTreeConstruct=read` tells Galacticus that merger trees will be
+constructed by reading them from a file. The second, `mergerTreeImporter`, gives the type of importer to use - in this case we use the `galacticus` importer which knows how to import data from the standard Galacticus merger to file format.
 
 There are many sub-parameters which can be set to change the behavior of merger tree reading. In order to choose sensible settings for the various parameters that
 control merger trees read from file, it is recommended that you read
@@ -45,36 +45,36 @@ Simulation, the correct cosmological parameter values can be set as
 follows:
 ```
   <!-- Use Millennium Simulation cosmology. -->
-  <cosmologyParametersMethod value="simple"/>
+  <cosmologyParameters value="simple"/>
    <HubbleConstant  value="73.0"  />
    <OmegaMatter     value="0.25"  />
    <OmegaDarkEnergy value="0.75"  />
    <OmegaBaryon     value="0.0455"/>
-   </cosmologyParametersMethod>
-  <cosmologicalMassVarianceMethod value="filteredPower">
+   </cosmologyParameters>
+  <cosmologicalMassVariance value="filteredPower">
    <sigma_8 value="0.900"/>
-   </cosmologicalMassVarianceMethod>
-  <powerSpectrumPrimordialMethod value="powerLaw">
+   </cosmologicalMassVariance>
+  <powerSpectrumPrimordial value="powerLaw">
     <index               value="1.000"/>
     <wavenumberReference value="1.000"/>
     <running             value="0.000"/>
-  </powerSpectrumPrimordialMethod>
+  </powerSpectrumPrimordial>
 ```
 
 **Existance at Final Time:** Normally, Galacticus assumes that all
 merger trees will exist (i.e. have at least one node present) at the
 final output time. This may not be true of trees extracted from an
-N-body simulation—in this case Galacticus can be informed of this fact by setting the subparameter `allTreesExistAtFinalTime=false` in the `mergerTreeEvolverMethod` block:
+N-body simulation—in this case Galacticus can be informed of this fact by setting the subparameter `allTreesExistAtFinalTime=false` in the `mergerTreeEvolver` block:
 ```
-  <mergerTreeEvolverMethod value="standard">
+  <mergerTreeEvolver value="standard">
     <allTreesExistAtFinalTime value="false"/>
-  </mergerTreeEvolverMethod>
+  </mergerTreeEvolver>
 ```
 
 **Snapping Nodes to Snapshots:** N-body merger trees are
 often built from “snapshots” of the simulation, i.e. all of the nodes
 exist at a set of discrete times. Often we want to output nodes at
-precisely these output times. In such cases it is useful to set the subparameter in the `mergerTreeConstructorMethod` block:
+precisely these output times. In such cases it is useful to set the subparameter in the `mergerTreeConstructor` block:
 ```
      <outputTimeSnapTolerance  value="0.001"/>
 ```
@@ -88,7 +88,7 @@ times and vice-versa).
 a merger tree file. If a node’s host is not found this is cause for a fatal
 error to be issued, since it is impossible to correctly construct and
 evolve the corresponding tree. If you absolutely want to run a tree for which one
-or more hosts are missing, you can allow this by setting the subparameter in the `mergerTreeConstructorMethod` block
+or more hosts are missing, you can allow this by setting the subparameter in the `mergerTreeConstructor` block
 `missingHostsAreFatal=false`—in this case missing hosts trigger a warning only
 and nodes without a host are forced to become isolated nodes. This will lead to
 incorrect tree evolution however, so the recommended setting is:
@@ -103,7 +103,7 @@ non-subhalos (isolated halos) in a subsequent timestep (“subhalo
 promotion”), and ii) which are subhalos in one branch of the tree may
 “jump” to another branch[<sup>3</sup>](#footnote3) of the tree becoming a subhalo there
 (“branch jumping”). These behaviors are fully supported by Galacticus and so we
-recommend the following settings for subparameters in the `mergerTreeConstructorMethod` block:
+recommend the following settings for subparameters in the `mergerTreeConstructor` block:
 ```
     <allowSubhaloPromotions value="true"/>
     <allowBranchJumps       value="true"/>
@@ -125,17 +125,17 @@ specified by the merger tree file. This requires the use of a satellite
 component which allows presetting of subhalo masses. Recommended
 settings are therefore:
 ```
-  <treeNodeMethodSatellite     value="preset"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentSatellite     value="preset"/>
+  <mergerTreeConstructor value="read">
     <presetSubhaloMasses value="true"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 If your trees do not contain subhalos, recommended settings are instead:
 ```
-  <treeNodeMethodSatellite     value="standard"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentSatellite     value="standard"/>
+  <mergerTreeConstructor value="read">
     <presetSubhaloMasses value="false" />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 
 **Halo Positions/Velocities:** If your trees contain
@@ -144,18 +144,18 @@ velocities can be preset in the position component of each . This
 requires the use of a position component which allows presetting of
 positions and velocities. Recommended settings are therefore:
 ```
-  <treeNodeMethodPosition      value="preset"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentPosition      value="preset"/>
+  <mergerTreeConstructor value="read">
     <presetPositions value="true"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 If your trees do not contain position information recommended settings
 are:
 ```
-  <treeNodeMethodPosition      value="null"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentPosition      value="null"/>
+  <mergerTreeConstructor value="read">
     <presetPositions value="false" />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 
 **Subhalo Orbits:** If your trees contain position and
@@ -165,12 +165,12 @@ contain subhalos for this orbit presetting to be performed—Galacticus can foll
 subhalo orbits even if subhalos are not included in the trees
 themselves. The following settings are recommended:
 ```
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
     <presetOrbits             value="true"/>
     <presetOrbitsSetAll       value="true"/>
     <presetOrbitsAssertAllSet value="true"/>
     <presetOrbitsBoundOnly    value="true"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 These options will cause an orbit to be preset for each subhalo based on
 the relative position and velocity of merging halos and assuming that
@@ -188,11 +188,11 @@ assumed to merge at the time at which it is not the primary progenitor
 of its descendent halo—possibly with some other delay to be described
 below. Recommended settings are:
 ```
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
     <presetMergerTimes                             value="true"             />
     <presetMergerNodes                             value="true"             />
-    <satelliteMergingTimescalesSubresolutionMethod value="boylanKolchin2008"/>
-  </mergerTreeConstructorMethod>
+    <satelliteMergingTimescalesSubresolution value="boylanKolchin2008"/>
+  </mergerTreeConstructor>
 ```
 The first two options cause subhalos to merge at the time described
 above, and with their descendent node. The final option accounts for the
@@ -209,13 +209,13 @@ preset the scale radius of each . This requires the use of a dark matter
 profile component which allows presetting of scale length. Recommended
 settings are therefore:
 ```
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
     <presetScaleRadii                     value="true"     />
     <presetScaleRadiiFailureIsFatal       value="true"     />
     <presetScaleRadiiConcentrationMinimum value="3"        />
     <presetScaleRadiiConcentrationMaximum value="60"       />
     <presetScaleRadiiMinimumMass          value="see below"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 Minimum and maximum concentrations are specified—these are used to
 restrict the range of scale radii that are allowed for a given halo. If
@@ -233,11 +233,11 @@ assigned via the selected dark matter halo concentration method (see
 or angular momentum information these can be preset for each node.
 Recommended settings are:
 ```
-  <treeNodeMethodSpin          value="preset"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentSpin          value="preset"/>
+  <mergerTreeConstructor value="read">
     <presetSpins           value="true"  />
     <presetUnphysicalSpins value="true"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 The last of these options causes any halos for which the spin given in
 the merger tree file is non-positive to be assigned a spin at random
@@ -250,15 +250,15 @@ should be accounted for when adding their mass to their host halo. If
 positions and 3D angular momenta are available in your merger tree file,
 the recommended setting is:
 ```
-  <mergerTreeConstructorMethod value="read">
-    <subhaloAngularMomentaMethod value="summation"/>
-  </mergerTreeConstructorMethod>
+  <mergerTreeConstructor value="read">
+    <subhaloAngularMomenta value="summation"/>
+  </mergerTreeConstructor>
 ```
 If this information is not present
 ```
-  <mergerTreeConstructorMethod value="read">
-    <subhaloAngularMomentaMethod value="scale"    />
-  </mergerTreeConstructorMethod>
+  <mergerTreeConstructor value="read">
+    <subhaloAngularMomenta value="scale"    />
+  </mergerTreeConstructor>
 ```
 should be used instead.
 
@@ -266,19 +266,19 @@ If your merger tree file contains 3D spin or angular momentum
 information, you can choose to make that information available within
 Galacticus be using the settings:
 ```
-  <treeNodeMethodSpin          value="preset3D"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentSpin          value="preset3D"/>
+  <mergerTreeConstructor value="read">
     <presetSpins3D value="true"    />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 
 **Subhalo Indices:** If your merger trees contain subhalos,
 you can tell Galacticus to keep track of the indices of subhalos by setting:
 ```
-  <treeNodeMethodSatellite     value="preset"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentSatellite     value="preset"/>
+  <mergerTreeConstructor value="read">
     <presetSubhaloIndices value="true"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 The Galacticus output file will then contain `satelliteNodeIndex`
 datasets which list the index (as given in the merger tree file) for all
@@ -305,20 +305,20 @@ using the “preset” method for tree node positions and telling the merger
 tree construction method to preset node positions as follows:
 ```
   <!-- Use merger tree node positions -->
-  <treeNodeMethodPosition      value="preset"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentPosition      value="preset"/>
+  <mergerTreeConstructor value="read">
     <presetPositions value="true"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 If position information is unavailable, the “null” position method can
 be selected and the merger tree construction method instructed not to
 preset positions as follows:
 ```
       <!-- Do not use merger tree node positions -->
-  <treeNodeMethodPosition      value="null"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentPosition      value="null"/>
+  <mergerTreeConstructor value="read">
     <presetPositions value="false"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 
 # Virial Orbits
@@ -330,12 +330,12 @@ virial radius of its host halo. This “virial orbit” may then be used by,
 for example, calculations of merging timescales.
 ```
   <!-- Use merger tree node positions to compute orbits at the virial radius -->
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
     <presetOrbits             value="true"/>
     <presetOrbitsBoundOnly    value="true"/>
     <presetOrbitsSetAll       value="true"/>
     <presetOrbitsAssertAllSet value="true"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 Typically, a merging halo is not seen at precisely the time at which it
 crosses the virial radius of its host (due to the fact that N-body
@@ -367,21 +367,21 @@ that file. Merging is assumed to occur when the subhalo no longer has a
 distinct descendent (i.e. it descends into a non-subhalo). If merging
 times are to be computed in this way set
 ```
-  <treeNodeMethodSatellite     value="preset"/>
-  <mergerTreeConstructorMethod value="read"   >
+  <componentSatellite     value="preset"/>
+  <mergerTreeConstructor value="read"   >
    <presetMergerTimes value="true"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 which select a satellite orbit method that allows merger times to be
 present and tell the merger tree construction method to preset those
 merger times respectively. If merger times are not to be computed in
 this way then instead set, for example,
 ```
-  <treeNodeMethodSatellite         value="standard" />
-  <satelliteMergingMethod          value="jiang2008"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentSatellite         value="standard" />
+  <satelliteMerging          value="jiang2008"/>
+  <mergerTreeConstructor value="read">
    <presetMergerNodes value="false"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 which selects a standard satellite orbit method, prevents attempts to
 preset the merger times and selects the `jiang2008` method
@@ -394,9 +394,9 @@ which a subhalo is located. This may not be the desired behavior when
 using N-body merger trees. For example, such trees may indicate that a
 subhalo merges with another subhalo. Setting
 ```
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
    <presetMergerNodes value="true"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 will cause the target node with which each merger should occur to be
 determined from the merger tree structure and preset for use in .
@@ -421,10 +421,10 @@ The indices of subhalos are usually frozen at the index of the halo just
 prior to becoming a subhalo. The index of the corresponding halo in the
 original tree (as read from file) can be tracked as follows:
 ```
-  <treeNodeMethodSatellite     value="preset"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentSatellite     value="preset"/>
+  <mergerTreeConstructor value="read">
       <presetSubhaloIndices value="true"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 to first select the “preset” satellite orbit method (which allows
 subhalo indices to be preset) and, second, to instruct the merger tree
@@ -437,10 +437,10 @@ The masses of subhalos (specifically their time evolution after they
 become subhalos) can be set using the values stored in the merger tree
 file (if available). To set subhalo masses in this way use
 ```
-  <treeNodeMethodSatellite      value="preset"/>
-  <mergerTreeConstructorMethod value="read">
+  <componentSatellite      value="preset"/>
+  <mergerTreeConstructor value="read">
    <presetSubhaloMasses value="true"  />
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 to first select the “preset” satellite orbit method (which allows
 subhalo masses to be preset) and, second, to instruct the merger tree
@@ -452,9 +452,9 @@ If information on the angular momenta of nodes is available in the
 merger tree file, this can be used to preset the value of the spin
 parameter in each node[<sup>4</sup>](#footnote4) by setting:
 ```
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
    <presetSpins value="true"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 The spin parameter is set using the spin of each node if available, or
 otherwise using the angular momentum of each node stored in the merger
@@ -482,9 +482,9 @@ If information on the half-mass or scale radii of nodes is available in
 the merger tree file, it can be used to preset the value of the dark
 matter halo scale radius in each node by setting:
 ```
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
    <presetScaleRadii value="true"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 Before doing this, it is important to be sure that the half-mass or
 scale radii of the nodes are reliable. For example, in low mass nodes
@@ -508,7 +508,7 @@ enclosed within the specified half-mass radius.
 # Miscellaneous N-body Properties
 
 Several miscellaneous properties often available from N-body merger
-trees can also be preset by setting the following subparameters of the `mergerTreeConstructorMethod` block to
+trees can also be preset by setting the following subparameters of the `mergerTreeConstructor` block to
 `true`:
 
 `presetParticleCounts`:   Sets the number of particles in each halo (requires the
@@ -529,9 +529,9 @@ A subhalo may, at a later time, become an isolated halo once again.
 Galacticus allows you to control whether such behavior is allowed, or should be
 prohibited. To allow such “subhalo promotion”, set:
 ```
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
    <allowSubhaloPromotions value="true"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 If you choose to inhibit this behavior by setting the above parameter to
 false, a halo that becomes a subhalo will remain a subhalo forever
@@ -557,9 +557,9 @@ will normally cause Galacticus to complain that the host halo of a node cannot b
 found (since it exists in a different tree). This problem can be avoided
 by setting:
 ```
-  <mergerTreeConstructorMethod value="read">
+  <mergerTreeConstructor value="read">
    <missingHostsAreFatal value="false"/>
-  </mergerTreeConstructorMethod>
+  </mergerTreeConstructor>
 ```
 In this case, nodes with missing hosts are simply treated as being
 isolated halos. This will avoid an error condition, but is not a
@@ -624,14 +624,14 @@ disk while they are not being processed).
 To cause forests to be split in this way, the following parameters
 should be set:
 ```
-  <taskMethod value="evolveForests">
+  <task value="evolveForests">
    <suspendToRAM               value="false"            />
    <suspendPath                value="/my/scratch/path/"/>
-  </taskMethod>
-  <mergerTreeConstructorMethod value="read">
+  </task>
+  <mergerTreeConstructor value="read">
    <forestSizeMaximum          value="10000000"         />
-   <subresolutionMergingMethod value="infinite"         />
-  </mergerTreeConstructorMethod>
+   <subresolutionMerging value="infinite"         />
+  </mergerTreeConstructor>
 ```
 Here, `suspendToRAM` specifies that merger trees
 should be suspended to disk (i.e. not to RAM which is the default), and
@@ -645,7 +645,7 @@ number for this depends on the details of the available RAM, the number
 of threads sharing that RAM, and the characteristics of the Galacticus model being
 used (which will affect the memory required per node).
 
-Finally, `subresolutionMergingMethod` is set to
+Finally, `subresolutionMerging` is set to
 `infinite` to prevent any merging (which is not supported for
 split forests at present, although it should be soon).
 

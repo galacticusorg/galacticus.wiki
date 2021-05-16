@@ -40,48 +40,48 @@ You can look at the entire parameter file for this tutorial [here](https://raw.g
 
 ```
   <!-- Specify tasks to perform -->
-  <taskMethod value="powerSpectra"/>
+  <task value="powerSpectra"/>
 ```
 
 This block tells Galacticus what task we want it to perform - here we're just asking it to compute the power spectrum.
 
 ```
   <!-- Cosmological parameters -->
-  <cosmologyFunctionsMethod  value="matterLambda"/>
-  <cosmologyParametersMethod value="simple">
+  <cosmologyFunctions  value="matterLambda"/>
+  <cosmologyParameters value="simple">
     <HubbleConstant  value="70.20000"/>
     <OmegaMatter     value=" 0.27250"/>
     <OmegaDarkEnergy value=" 0.72750"/>
     <OmegaBaryon     value=" 0.04550"/>
     <temperatureCMB  value=" 2.72548"/>
-  </cosmologyParametersMethod>
+  </cosmologyParameters>
 ```
 
 In this block we're setting up a cosmological model. The first option specifies that cosmological functions (e.g. the expansion factor as a function of time) are computed assuming a universe containing matter and a cosmological constant ("lambda"). The next option specifies that we want to use the "simple" cosmological parameters type which just allows us to directly specify the values of all cosmological parameters. Within this option we specify the actual values for the Hubble constant, density parameters, and CMB temperature.
 
 ```
   <!-- Power spectrum options -->
-  <transferFunctionMethod value="eisensteinHu1999">
+  <transferFunction value="eisensteinHu1999">
     <neutrinoNumberEffective value="3.046"/>
     <neutrinoMassSummed      value="0.000"/>
-  </transferFunctionMethod>
-  <powerSpectrumPrimordialMethod value="powerLaw">
+  </transferFunction>
+  <powerSpectrumPrimordial value="powerLaw">
     <index               value="0.961"/>
     <wavenumberReference value="1.000"/>
     <running             value="0.000"/>
-  </powerSpectrumPrimordialMethod>
-  <powerSpectrumPrimordialTransferredMethod value="simple"/>
-  <cosmologicalMassVarianceMethod value="filteredPower">
+  </powerSpectrumPrimordial>
+  <powerSpectrumPrimordialTransferred value="simple"/>
+  <cosmologicalMassVariance value="filteredPower">
     <sigma_8   value="0.807" />
     <tolerance value="1.0e-3"/>
-  </cosmologicalMassVarianceMethod>
+  </cosmologicalMassVariance>
 ```
 
-Next we set up the linear theory power spectrum. We choose to use the [Eisenstein & Hu (1999)](http://adsabs.harvard.edu/abs/1999ApJ...511....5E) CDM transfer function, a power-law primordial power spectrum (with no running of the index). The "```powerSpectrumPrimordialTransferredMethod```" options specifies how to combine these into the linear theory power spectrum. The "```simple```" option just multiplies the primordial power spectrum by the transfer function squared. Finally, we specify a normalization for the power spectrum by choosing an option for computing the variance of the mas density field ("```filteredPower```" just means that we integrate the power spectrum under some window function - a top-hat function by default - to compute the variance), and then giving a value for the sigma_8 parameter. We also specify a tolerance for the integration of the power spectrum here - this determines how accurately the variance of the mass density field will be computed.
+Next we set up the linear theory power spectrum. We choose to use the [Eisenstein & Hu (1999)](http://adsabs.harvard.edu/abs/1999ApJ...511....5E) CDM transfer function, a power-law primordial power spectrum (with no running of the index). The "```powerSpectrumPrimordialTransferred```" options specifies how to combine these into the linear theory power spectrum. The "```simple```" option just multiplies the primordial power spectrum by the transfer function squared. Finally, we specify a normalization for the power spectrum by choosing an option for computing the variance of the mas density field ("```filteredPower```" just means that we integrate the power spectrum under some window function - a top-hat function by default - to compute the variance), and then giving a value for the sigma_8 parameter. We also specify a tolerance for the integration of the power spectrum here - this determines how accurately the variance of the mass density field will be computed.
 
 ```
   <!-- Structure formation options -->
-  <linearGrowthMethod value="collisionlessMatter"/>
+  <linearGrowth value="collisionlessMatter"/>
 ```
 
 This section deals with structure growth. We choose to model linear growth assuming collisionless matter.
@@ -89,9 +89,9 @@ This section deals with structure growth. We choose to model linear growth assum
 ```
   <!-- Output options -->
   <galacticusOutputFileName value="haloMassFunction.hdf5"/>
-  <outputTimesMethod value="list">
+  <outputTimes value="list">
     <redshifts value="0.0 1.0"/>
-  </outputTimesMethod>
+  </outputTimes>
 ```
 
 Finally we specify a file to output the results to, and a set of redshifts at which we want the power spectrum to be computed and output.

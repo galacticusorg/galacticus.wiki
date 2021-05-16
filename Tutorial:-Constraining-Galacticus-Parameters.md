@@ -165,25 +165,25 @@ which reports which chain was computed on which node and how much time total was
 
 You can view the complete input parameter [file](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/mcmcConfig.xml) for this tutorial here. Here we'll focus on each section of the parameter file and understand what it does:
 ```
-  <taskMethod value="posteriorSample">
+  <task value="posteriorSample">
     <initializeNodeClassHierarchy value="false"/>
-  </taskMethod>
+  </task>
 ```
 We begin by specifying the "task" to perform - we choose `posteriorSample` which causes Galacticus to run a posterior sampling simulation, which will generate a set of parameters sampled from the posterior distribution given some constraining datasets.
 
 ```
-  <posteriorSampleLikelihoodMethod value="galaxyPopulation">
+  <posteriorSampleLikelihood value="galaxyPopulation">
     <baseParametersFileName   value="parameters/tutorials/mcmcBase.xml"      />
     <failedParametersFileName value="./failedParameters.xml"/>
     <randomize                value="false"                                    />
     <evolveForestsVerbosity   value="0"                                        />
-  </posteriorSampleLikelihoodMethod>
+  </posteriorSampleLikelihood>
 ```
 In this section we specify how the likelihood function for the model should be computed. Many different likelihood functions can be used, but here we use the `galaxyPopulation` likelihood function - which causes Galacticus to run a model generating a population of galaxies, computed some observables from that population, and then find the likelihood of that model given some target datasets. We specify a `baseParametersFileName` which gives the path to a parameter file describing the galaxy population model to run - this will be described in more detail below. We also specify a path for the output of failed parameter sets - sometimes while exploring the model parameter space a model will fail to complete - its parameters will be output to this file for further exploration. The `randomize` option specifies whether or not to change the random number seed for the model on each evaluation. Finally, we set `evolveForestsVerbosity` to 0 to switch off output of logging messages while running the galaxy population calculation (this just keeps the amount of output reasonable).
 
 ```
   <!-- MCMC -->
-  <posteriorSampleSimulationMethod value="differentialEvolution">
+  <posteriorSampleSimulation value="differentialEvolution">
     <stepsMaximum           value="1000"      />
     <acceptanceAverageCount value="  10"      />
     <stateSwapCount         value=" 100"      />
@@ -195,21 +195,21 @@ In this section we specify how the likelihood function for the model should be c
 This next section controls the type of posterior sampling simulation that we want to perform. Here we choose to use the differential evolution MCMC algorithm (which runs multiple MCMC chains in parallel). Note that this section is not closed at this point - the sections below are all therefore subsections of this section.
 
 ```
-    <posteriorSampleStateMethod value="correlation">
+    <posteriorSampleState value="correlation">
       <acceptedStateCount value="100"/>
-    </posteriorSampleStateMethod>
+    </posteriorSampleState>
 ```
 Next we specify the type of object used to store the state of each chain - here we choose a type which can store and compute the correlation structure of each chain's state.
 
 ```
-    <posteriorSampleStateInitializeMethod value="latinHypercube">
+    <posteriorSampleStateInitialize value="latinHypercube">
       <maximinTrialCount value="100"/>
-    </posteriorSampleStateInitializeMethod>
+    </posteriorSampleStateInitialize>
 ```
 Each MCMC chain must be assigned some initial position in the model parameter space. He we choose to assign those positions using a Latin hypercube design, in which we generate 100 trial Latin hypercubes and keep the hypercube with the maximum minimum distance between chains - this ensures a good coverage of the parameter space.
 
 ```    
-    <posteriorSampleConvergenceMethod value="gelmanRubin">
+    <posteriorSampleConvergence value="gelmanRubin">
       <thresholdHatR              value=" 1.30"/>
       <burnCount                  value="10"   />
       <testCount                  value="10"   />
@@ -218,24 +218,24 @@ Each MCMC chain must be assigned some initial position in the model parameter sp
       <outlierLogLikelihoodOffset value="60"   />
       <reportCount                value=" 1"   />
       <logFileName                value="mcmcConvergence.log"/>
-    </posteriorSampleConvergenceMethod>
+    </posteriorSampleConvergence>
 ```
 To judge the convergence of our simulation we choose here to use the Gelman-Rubin statistic - specifying the threshold value for convergence to be declared, how many steps to burn before checking convergence, and how often to test convergence. There are also options to control detection of outlier chains.
 
 ```    
-    <posteriorSampleStoppingCriterionMethod value="stepCount">
+    <posteriorSampleStoppingCriterion value="stepCount">
       <stopAfterCount value="10"/>
-    </posteriorSampleStoppingCriterionMethod>
+    </posteriorSampleStoppingCriterion>
 ```
 This option controls when the simulation will be stopped. Here we choose a simple example which stops the simulation after a specified number of steps post-convergence.
 
 ```
-    <posteriorSampleDffrntlEvltnRandomJumpMethod   value="adaptive"/>
+    <posteriorSampleDffrntlEvltnRandomJump   value="adaptive"/>
 ```
 In generating proposed new states in the differential evolution MCMC method a random component is added to each chain to ensure that the parameter space is fully converged. This option choose to use the `adaptive` method for this random component, which scales the size of the random proportion based on the current chain distribution.
 
 ```
-    <posteriorSampleDffrntlEvltnProposalSizeMethod value="adaptive" >
+    <posteriorSampleDffrntlEvltnProposalSize value="adaptive" >
       <gammaInitial          value="0.500e+0"/>
       <gammaAdjustFactor     value="1.100e+0"/>
       <gammaMinimum          value="1.000e-4"/>
@@ -243,14 +243,14 @@ In generating proposed new states in the differential evolution MCMC method a ra
       <acceptanceRateMinimum value="0.100e+0"/>
       <acceptanceRateMaximum value="0.900e+0"/>
       <updateCount           value="10"     />
-    </posteriorSampleDffrntlEvltnProposalSizeMethod>
+    </posteriorSampleDffrntlEvltnProposalSize>
 ```
 In the differential evolution MCMC algorithm new proposed states are generated by taking some fraction, &#947;, of the difference of two randomly selected states and adding that to the current state. The choice of &#947; is controlled by the above section. We chose the `adaptive` option which will adjust the size of &#947; to ensure that the acceptance rate of proposed states remains between a given minimum and maximum.
 
 ```
      <!-- Feedback -->
-     <modelParameterMethod value="active">
-       <name value="nodeOperatorMethod::nodeOperatorMethod[2]::stellarFeedbackOutflowsMethod::stellarFeedbackOutflowsMethod::velocityCharacteristic"/>
+     <modelParameter value="active">
+       <name value="nodeOperator::nodeOperator[2]::stellarFeedbackOutflows::stellarFeedbackOutflows::velocityCharacteristic"/>
        <distributionFunction1DPrior value="uniform">
 	 <limitLower value="25.0"/>
 	 <limitUpper value="500.0"/>
@@ -260,72 +260,72 @@ In the differential evolution MCMC algorithm new proposed states are generated b
 	 <median value="0.0"/>
 	 <scale value="1.0e-3"/>
        </distributionFunction1DPerturber>
-     </modelParameterMethod>
+     </modelParameter>
 ```
 Most importantly, we have to specify the model parameters that we wish to constrain. Here we use just one, but any number can be included. We choose an `active` parameter (one which will be adjusted to obtain the best match to the target data). The `name` elements specifies the parameter in the base parameter file to vary, as we will describe below. We must specify a prior for this function - here we choose a uniform prior between given lower and upper limits. We also specify a "mapping" for the parameter - here we use an identity mapping, but we could also use a logarithmic mapping such that the internal calculations would be performed with the log of the parameter value. Finally, we must specify a distribution function for the random perturbation added to each proposal generated for this parameter - here we use a Cauchy distribution which typically produces a small perturbation, but has a tail to arbitrarily large perturbations.
 
 ```
-  </posteriorSampleSimulationMethod>
+  </posteriorSampleSimulation>
 ```
-Finally, we close the `posteriodSampleSimulationMethod` section.
+Finally, we close the `posteriodSampleSimulation` section.
 
 ```
   <!-- Random seed -->
-  <randomNumberGeneratorMethod value="GSL">
+  <randomNumberGenerator value="GSL">
     <seed          value="219" />
     <mpiRankOffset value="true"/>
-  </randomNumberGeneratorMethod>
+  </randomNumberGenerator>
 ```
 One last thing - since the MCMC algorithm is a Monte Carlo algorithm it needs to generate random numbers. Here we choose a random number generator (we use the [GSL](https://www.gnu.org/software/gsl/) standard algorithm), and explicitly request that the random number seeds be offset for each different MPI process rank - this ensures that each of our MPI processes generates a different sequence of random numbers.
 
 ## The "Base" Parameter File
 
-In addition to the `mcmcConfig.xml` parameter file that we examined above, a second parameter file is used in this tutorial. As explained above when discussing the `posteriorSampleLikelihoodMethod` section, we supply a parameter file which defines the "base" model, which will then have its parameters varied to attempt to find a good fit to the target dataset. In this example that base parameter file is [`parameters/tutorials/mcmcBase.xml`](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/mcmcBase.xml). This is just a normal Galacticus parameter file, using the `evolveForests` task, that you could run directly to generate a model if you wanted to. The only important feature of it is that it contains each parameter which will be varied as specified in the `mcmcConfig.xml` file. In this case it contains a section:
+In addition to the `mcmcConfig.xml` parameter file that we examined above, a second parameter file is used in this tutorial. As explained above when discussing the `posteriorSampleLikelihood` section, we supply a parameter file which defines the "base" model, which will then have its parameters varied to attempt to find a good fit to the target dataset. In this example that base parameter file is [`parameters/tutorials/mcmcBase.xml`](https://raw.githubusercontent.com/galacticusorg/galacticus/master/parameters/tutorials/mcmcBase.xml). This is just a normal Galacticus parameter file, using the `evolveForests` task, that you could run directly to generate a model if you wanted to. The only important feature of it is that it contains each parameter which will be varied as specified in the `mcmcConfig.xml` file. In this case it contains a section:
 ```
   <!-- Node evolution and physics -->
-  <nodeOperatorMethod value="multi">
+  <nodeOperator value="multi">
     <!-- Star formation options -->
-    <nodeOperatorMethod value="starFormationDisks"    >
+    <nodeOperator value="starFormationDisks"    >
       <luminositiesStellarInactive value="true"/>
-    </nodeOperatorMethod>
-    <nodeOperatorMethod value="starFormationSpheroids">
+    </nodeOperator>
+    <nodeOperator value="starFormationSpheroids">
       <luminositiesStellarInactive value="true"/>
-    </nodeOperatorMethod>
+    </nodeOperator>
     <!--Stellar feedback outflows-->
-    <nodeOperatorMethod value="stellarFeedbackDisks">
-      <stellarFeedbackOutflowsMethod value="rateLimit">
+    <nodeOperator value="stellarFeedbackDisks">
+      <stellarFeedbackOutflows value="rateLimit">
         <timescaleOutflowFractionalMinimum value="0.001"/>
-        <stellarFeedbackOutflowsMethod value="powerLaw">
+        <stellarFeedbackOutflows value="powerLaw">
           <velocityCharacteristic value="175.0"/>  <!-- This is the parameter being varied -->
           <exponent               value="  3.5"/>
-        </stellarFeedbackOutflowsMethod>
-      </stellarFeedbackOutflowsMethod>
-    </nodeOperatorMethod>
-    <nodeOperatorMethod value="stellarFeedbackSpheroids">
-      <stellarFeedbackOutflowsMethod value="rateLimit">
+        </stellarFeedbackOutflows>
+      </stellarFeedbackOutflows>
+    </nodeOperator>
+    <nodeOperator value="stellarFeedbackSpheroids">
+      <stellarFeedbackOutflows value="rateLimit">
         <timescaleOutflowFractionalMinimum value="0.001"/>
-        <stellarFeedbackOutflowsMethod value="powerLaw">
+        <stellarFeedbackOutflows value="powerLaw">
           <velocityCharacteristic value=" 50.0"/>
           <exponent               value="  3.5"/>
-        </stellarFeedbackOutflowsMethod>
-      </stellarFeedbackOutflowsMethod>
-    </nodeOperatorMethod>
-  </nodeOperatorMethod>
+        </stellarFeedbackOutflows>
+      </stellarFeedbackOutflows>
+    </nodeOperator>
+  </nodeOperator>
 ```
 
-In the `mcmcConfig.xml` file we referred to a parameter "`nodeOperatorMethod::nodeOperatorMethod[2]::stellarFeedbackOutflowsMethod::stellarFeedbackOutflowsMethod::velocityCharacteristic`". This refers to the parameter indicated (by a comment) in the above - we first find the `nodeOperatorMethod` element in `mcmcBase.xml`. Next we look for the third `nodeOperatorMethod` element within that element (remember that `nodeOperatorMethod[2]` indexes the third `nodeOperatorMethod` element as our indexing starts at 0). Next we find the `stellarFeedbackOutflowsMethod` element inside that element, then the `stellarFeedbackOutflowsMethod` inside that element, and finally locate the `velocityCharacteristic` element inside that element. It is the value of this parameter which will be varied.
+In the `mcmcConfig.xml` file we referred to a parameter "`nodeOperator::nodeOperator[2]::stellarFeedbackOutflows::stellarFeedbackOutflows::velocityCharacteristic`". This refers to the parameter indicated (by a comment) in the above - we first find the `nodeOperator` element in `mcmcBase.xml`. Next we look for the third `nodeOperator` element within that element (remember that `nodeOperator[2]` indexes the third `nodeOperator` element as our indexing starts at 0). Next we find the `stellarFeedbackOutflows` element inside that element, then the `stellarFeedbackOutflows` inside that element, and finally locate the `velocityCharacteristic` element inside that element. It is the value of this parameter which will be varied.
 
 Of course, you can specify any other parameters in the base parameter file also - their values will be fixed throughout the MCMC simulation.
 
 The other key part of the base parameter file is in defining the target datasets to be used to constrain the model. These make use of Galacticus' ability to compute predictions for observables as it runs. The base parameter file contains a section:
 ```
   <!-- Analyses -->
-  <outputAnalysisMethod value="stellarVsHaloMassRelationLeauthaud2012" >
+  <outputAnalysis value="stellarVsHaloMassRelationLeauthaud2012" >
     <redshiftInterval                     value="1"      />
     <computeScatter                       value="false"  />
     <systematicErrorPolynomialCoefficient value="0.0 0.0"/>
     <likelihoodBin                        value="11"     />
-  </outputAnalysisMethod>
+  </outputAnalysis>
 ```
 This tells Galacticus to compute its prediction for the stellar mass-halo mass relation of [Leauthaud et al. (2012)](http://adsabs.harvard.edu/abs/2012ApJ...744..159L) - specifically in the first redshift interval ([Leauthaud et al. (2012)](http://adsabs.harvard.edu/abs/2012ApJ...744..159L) compute the relation in three redshift intervals), and to compute the likelihood of the model given this dataset using only halo mass bin number 11 (since for this simple tutorial we only compute halos falling within that bin). The `computeScatter` option is set to `false` such that we compute the mean of the relation - if it were instead set to `true` the scatter in the relation would be computed instead. The `systematicErrorPolynomialCoefficient` parameter allows for the possibility of including and constraining a model of observational systematic errors here, but we ignore it for now (setting the values of this parameter to zero).
 

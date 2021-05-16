@@ -3,20 +3,20 @@ photoionized by light emitted by stars and AGN. To activate this
 calculation, include the following in your parameters file:
 ```
       <!-- IGM evolver -->
-      <intergalacticMediumStateMethod value="internal"/>
-      <universeOperatorMethod value="intergalacticMediumStateEvolve">
+      <intergalacticMediumState value="internal"/>
+      <universeOperator value="intergalacticMediumStateEvolve">
         <timeCountPerDecade value=" 10"/>
         <redshiftMaximum    value="150"/>
-      </universeOperatorMethod>    
+      </universeOperator>    
 
       <!-- Background radiation -->
-      <radiationFieldIntergalacticBackgroundMethod value="intergalacticBackgroundInternal">
+      <radiationFieldIntergalacticBackground value="intergalacticBackgroundInternal">
         <wavelengthCountPerDecade value="50"/>
         <timeCountPerDecade       value="10"/>
-      </radiationFieldIntergalacticBackgroundMethod>
+      </radiationFieldIntergalacticBackground>
 
       <!-- Halo accretion options -->
-      <accretionHaloMethod value="naozBarkana2007"/>
+      <accretionHalo value="naozBarkana2007"/>
 ```
 The first block of parameters switches Galacticus to using an internal calculation
 for the state of the IGM, instructs it to solve for properties as a

@@ -40,58 +40,58 @@ You can look at the entire parameter file for this tutorial [here](https://raw.g
 
 ```
   <!-- Specify tasks to perform -->
-  <taskMethod value="haloMassFunction"/>
+  <task value="haloMassFunction"/>
 ```
 
 This block tells Galacticus what task we want it to perform - here we're just asking it to compute a halo mass function.
 
 ```
   <!-- Cosmological parameters -->
-  <cosmologyFunctionsMethod  value="matterLambda"/>
-  <cosmologyParametersMethod value="simple">
+  <cosmologyFunctions  value="matterLambda"/>
+  <cosmologyParameters value="simple">
     <HubbleConstant  value="70.20000"/>
     <OmegaMatter     value=" 0.27250"/>
     <OmegaDarkEnergy value=" 0.72750"/>
     <OmegaBaryon     value=" 0.04550"/>
     <temperatureCMB  value=" 2.72548"/>
-  </cosmologyParametersMethod>
+  </cosmologyParameters>
 ```
 
 In this block we're setting up a cosmological model. The first option specifies that cosmological functions (e.g. the expansion factor as a function of time) are computed assuming a universe containing matter and a cosmological constant ("lambda"). The next option specifies that we want to use the "simple" cosmological parameters type which just allows us to directly specify the values of all cosmological parameters. Within this option we specify the actual values for the Hubble constant, density parameters, and CMB temperature.
 
 ```
   <!-- Power spectrum options -->
-  <transferFunctionMethod value="eisensteinHu1999">
+  <transferFunction value="eisensteinHu1999">
     <neutrinoNumberEffective value="3.046"/>
     <neutrinoMassSummed      value="0.000"/>
-  </transferFunctionMethod>
-  <powerSpectrumPrimordialMethod value="powerLaw">
+  </transferFunction>
+  <powerSpectrumPrimordial value="powerLaw">
     <index               value="0.961"/>
     <wavenumberReference value="1.000"/>
     <running             value="0.000"/>
-  </powerSpectrumPrimordialMethod>
-  <powerSpectrumPrimordialTransferredMethod value="simple"/>
-  <cosmologicalMassVarianceMethod value="filteredPower">
+  </powerSpectrumPrimordial>
+  <powerSpectrumPrimordialTransferred value="simple"/>
+  <cosmologicalMassVariance value="filteredPower">
     <sigma_8 value="0.807"/>
-  </cosmologicalMassVarianceMethod>
+  </cosmologicalMassVariance>
 ```
 
-Next we set up the linear theory power spectrum. We choose to use the [Eisenstein & Hu (1999)](http://adsabs.harvard.edu/abs/1999ApJ...511....5E) CDM transfer function, a power-law primordial power spectrum (with no running of the index). The "```powerSpectrumPrimordialTransferredMethod```" options specifies how to combine these into the linear theory power spectrum. The "```simple```" option just multiplies the primordial power spectrum by the transfer function squared. Finally, we specify a normalization for the power spectrum by choosing an option for computing the variance of the mas density field ("```filteredPower```" just means that we integrate the power spectrum under some window function - a top-hat function by default - to compute the variance), and then giving a value for the sigma_8 parameter.
+Next we set up the linear theory power spectrum. We choose to use the [Eisenstein & Hu (1999)](http://adsabs.harvard.edu/abs/1999ApJ...511....5E) CDM transfer function, a power-law primordial power spectrum (with no running of the index). The "```powerSpectrumPrimordialTransferred```" options specifies how to combine these into the linear theory power spectrum. The "```simple```" option just multiplies the primordial power spectrum by the transfer function squared. Finally, we specify a normalization for the power spectrum by choosing an option for computing the variance of the mas density field ("```filteredPower```" just means that we integrate the power spectrum under some window function - a top-hat function by default - to compute the variance), and then giving a value for the sigma_8 parameter.
 
 ```
   <!-- Structure formation options -->
-  <linearGrowthMethod          value="collisionlessMatter"                       />
-  <haloMassFunctionMethod      value="tinker2008"                                />
-  <criticalOverdensityMethod   value="sphericalCollapseCllsnlssMttrCsmlgclCnstnt"/>
-  <virialDensityContrastMethod value="sphericalCollapseCllsnlssMttrCsmlgclCnstnt"/>
+  <linearGrowth          value="collisionlessMatter"                       />
+  <haloMassFunction      value="tinker2008"                                />
+  <criticalOverdensity   value="sphericalCollapseCllsnlssMttrCsmlgclCnstnt"/>
+  <virialDensityContrast value="sphericalCollapseCllsnlssMttrCsmlgclCnstnt"/>
 ```
 
 This section deals with structure growth. We choose to model linear growth assuming collisionless matter, specify that critical overdensities for collapse of halos (as used in [Press-Schechter](http://adsabs.harvard.edu/abs/1974ApJ...187..425P)-type models) and virial density contrasts of halos are computed using the spherical collapse model, and that the halo mass function should be computed using the fitting function of [Tinker et al. (2008)](http://adsabs.harvard.edu/abs/2008ApJ...688..709T).
 
 ```
   <!-- Dark matter halo structure options -->
-  <darkMatterProfileDMOMethod           value="NFW"    />
-  <darkMatterProfileConcentrationMethod value="gao2008"/>
+  <darkMatterProfileDMO           value="NFW"    />
+  <darkMatterProfileConcentration value="gao2008"/>
 ```
 
 We next specify how dark matter halo density profiles should be computed. We choose to use [NFW](http://adsabs.harvard.edu/abs/1997ApJ...490..493N) halos, and the [Gao et al. (2008)](http://adsabs.harvard.edu/abs/2008MNRAS.387..536G) fitting function to assign them concentrations.
@@ -99,9 +99,9 @@ We next specify how dark matter halo density profiles should be computed. We cho
 ```
   <!-- Output options -->
   <galacticusOutputFileName value="haloMassFunction.hdf5"/>
-  <outputTimesMethod value="list">
+  <outputTimes value="list">
     <redshifts value="0.0 1.0"/>
-  </outputTimesMethod>
+  </outputTimes>
 ```
 
 Finally we specify an file to output the results to, and a set of redshifts at which we want the halo mass function to be computed and output.
@@ -110,11 +110,11 @@ Finally we specify an file to output the results to, and a set of redshifts at w
 
 The range and resolution of the mass tabulation can be controlled by three optional parameters, passed to the `haloMassFunction` task, e.g.
 ```
-  <taskMethod value="haloMassFunction">
+  <task value="haloMassFunction">
    <haloMassMinimum value="1.0e06"/>
    <haloMassMaximum value="1.0e15"/>
    <pointsPerDecade value="30"    />
-  </taskMethod>
+  </task>
 ```
 
 The parameters have the following meanings:

@@ -61,17 +61,17 @@ galaxies which intersect the lightcone to be output—for example:
 
     <!-- Add a lightcone filter with the required geometry -->
     <mergerTreeOutput>
-      <galacticFilterMethod value="lightcone"/>
+      <galacticFilter value="lightcone"/>
     </mergerTreeOutput>
 
     <!-- Switch on output of lightcone data -->
     <outputLightconeData value="true"/>
 
     <!-- Prune away trees not appearing in the lightcone -->
-    <mergerTreeOperatorMethod value="pruneLightcone"/>
+    <mergerTreeOperator value="pruneLightcone"/>
 
     <!-- Specify lightcone geometry -->
-    <geometryLightconeMethod value="square">
+    <geometryLightcone value="square">
       <origin value="0 0 0"/>
       <unitVector1 value=" 1 1  1"/>
       <unitVector2 value=" 0 1 -1"/>
@@ -88,7 +88,7 @@ galaxies which intersect the lightcone to be output—for example:
         1.9126 2.0700 2.2395 2.4220 2.6189 2.8312 3.0604 3.3081 3.5759 3.8657
         4.1795 4.5196 4.8884 5.2888 5.7239 6.1968"
       />
-    </geometryLightconeMethod>
+    </geometryLightcone>
 ```
 In the above causes lightcone coordinate information (i.e. the position
 and velocity of each galaxy in a coordinate system with axes aligned
@@ -96,6 +96,6 @@ along the line of sight of the lightcone and parallel to the two edges
 of the square field of view, along with the redshift) to be output (see the documentation on the `lightcone` [`nodePropertyExtractor`](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Development.pdf#class.nodePropertyExtractorClass)), and is set to `pruneLightcone` to
 cause any merger trees which have no nodes within the lightcone volume
 to be pruned away (as there is no need to process them). Finally, the
-`geometryLightconeMethod` parameter describes the geometry of
+`geometryLightcone` parameter describes the geometry of
 the lightcone to be used—see [the documentation](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Development.pdf#class.geometryLightconeClass) for
 details.

@@ -40,14 +40,14 @@ You can look at the entire parameter file for this tutorial [here](https://raw.g
 
 ```
   <!-- Specify tasks to perform -->
-  <taskMethod value="excursionSets"/>
+  <task value="excursionSets"/>
 ```
 
 This block tells Galacticus what task we want it to perform - here we're just asking it to solve the excursion set problem.
 
 ```
-  <excursionSetBarrierMethod       value="criticalOverdensity"/>
-  <excursionSetFirstCrossingMethod value="linearBarrier"      />
+  <excursionSetBarrier       value="criticalOverdensity"/>
+  <excursionSetFirstCrossing value="linearBarrier"      />
 ```
 
 The first option specifies the form of the barrier function, B(_S_). Here we choose B(_S_)=&#948;<sub>c</sub> where &#948;<sub>c</sub> is the critical overdensity for collapse of a dark matter halo. 
