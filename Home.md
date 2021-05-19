@@ -63,7 +63,7 @@ You can then run a quick test model using:
 
 ### Using a container
 
-We provide Galacticus in containerized form using both Docker and Singularity. These create virtual environments in which Galacticus is already installed and ready for use - all you have to do is download them. Instructions for how to do this are available [here](https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus).
+We provide Galacticus in containerized form using Docker. This creates a virtual environment in which Galacticus is already installed and ready for use - all you have to do is download the container. Instructions for how to do this are available [here](https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus).
 
 ### Installing from source
 
