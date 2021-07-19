@@ -24,6 +24,7 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
 
 1. Both MPI and non-MPI builds must compile cleanly without errors or warnings;
 2. Documentation (for both `galacticus` and `analysis-perl` repos) must build cleanly without any missing references;
+3. Test suites (for both `galacticus` and `analysis-perl` repos) must pass with no failures;
 3. Create releases on GitHub:
     1. [`galacticus`](https://github.com/galacticusorg/galacticus), with assets:
         1. Statically-linked binary, `galacticus.exe`;
