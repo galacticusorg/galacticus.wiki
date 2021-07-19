@@ -1,3 +1,5 @@
+# Semantic Versioning
+
 Galacticus follows the concepts of [semantic versioning](https://semver.org/), such that version numbers are of the form `X.Y.Z` where `X`, `Y`, and `Z` are integers which are incremented according to the following rules:
 
 1. The major version, `X`, is incremented when incompatible [API](https://en.wikipedia.org/wiki/API) changes are made;
@@ -17,3 +19,15 @@ Changes to the format or syntax of any of these files are considered to incompat
 Versions are implemented through GitHub's "[release](https://docs.github.com/en/github/administering-a-repository/releasing-projects-on-github/about-releases)" mechanism, and so are based on `git` "[tags](https://git-scm.com/book/en/Git-Basics-Tagging)". Associated with each release are a statically-linked binary executable and documentation. Additionally a Docker image is built for each version, which can be retrieved using `docker pull galacticusorg/galacticus:X.Y.Z`.
 
 The Galacticus `datasets` repo has corresponding versions - it's recommended to using match versions of [`Galacticus`](https://github.com/galacticusorg/galacticus) and [`datasets`](https://github.com/galacticusorg/galacticus) repos.
+
+# Release Steps
+
+1. Both MPI and non-MPI builds must compile cleanly without errors or warnings;
+2. Documentation (for both `galacticus` and `analysis-perl` repos) must build cleanly without any missing references;
+3. Create releases on GitHub:
+    1. [`galacticus`](https://github.com/galacticusorg/galacticus), with assets:
+        1. Statically-linked binary, `galacticus.exe`;
+        2. Documentation PDFs.
+    2. [`datasets`](https://github.com/galacticusorg/datasets) release in GitHub;
+    3. [`analysis-perl`](https://github.com/galacticusorg/analysis-perl), with assets:
+        1. Documentation PDF.
