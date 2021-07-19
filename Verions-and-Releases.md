@@ -32,3 +32,7 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     2. [`datasets`](https://github.com/galacticusorg/datasets) release in GitHub;
     3. [`analysis-perl`](https://github.com/galacticusorg/analysis-perl), with assets:
         1. Documentation PDF.
+    4. [`galacticusDockerBuildEnv`](https://github.com/galacticusorg/galacticusDockerBuildEnv)
+4. Archive to Google Drive:
+    1. All release assets listed above;
+    2. Docker images for both the build environment and Galacticus itself.
