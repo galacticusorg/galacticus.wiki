@@ -8,11 +8,11 @@ Galacticus follows the concepts of [semantic versioning](https://semver.org/), s
 
 The "API" for Galacticus consists of:
 1. Inputs:
- a. The parameter file passed to Galacticus on the command line;
- b. Any data files (e.g. merger tree files) used by Galacticus.
+    1. The parameter file passed to Galacticus on the command line;
+    2. Any data files (e.g. merger tree files) used by Galacticus.
 2. Outputs:
- a. The main output HDF5 file;
- b. Any auxiliary files that are output.
+    1. The main output HDF5 file;
+    2. Any auxiliary files that are output.
 
 Changes to the format or syntax of any of these files are considered to incompatible API changes. Note that additions to the formats that don't break backward compatibility (e.g. adding a new class with new parameters) _are_ backwards compatible and so do not require a major version increment. 
 
