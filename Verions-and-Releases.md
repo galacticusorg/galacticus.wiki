@@ -35,6 +35,7 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     4. [`galacticusDockerBuildEnv`](https://github.com/galacticusorg/galacticusDockerBuildEnv)
 4. Add archives of external dependencies to the GitHub release. Currently these are:
     1. [CAMB](https://github.com/cmbant/CAMB)
+        1. plus [forutils](https://github.com/cmbant/forutils)
     2. [RecFast](https://www.astro.ubc.ca/people/scott/recfast.html)
     3. [FSPS](https://github.com/cconroy20/fsps)
     4. [Cloudy](https://gitlab.nublado.org/cloudy/cloudy/-/wikis/home) 
