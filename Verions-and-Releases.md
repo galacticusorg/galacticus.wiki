@@ -39,6 +39,7 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     2. [RecFast](https://www.astro.ubc.ca/people/scott/recfast.html)
     3. [FSPS](https://github.com/cconroy20/fsps)
     4. [Cloudy](https://gitlab.nublado.org/cloudy/cloudy/-/wikis/home) 
-5. Archive to Google Drive:
+    5. [FFTLog](http://jila.colorado.edu/~ajsh/FFTLog/fftlog.tgz)
+5. Archive to Google drive:
     1. All release assets listed above;
     2. Docker images for both the build environment and Galacticus itself.
