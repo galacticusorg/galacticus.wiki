@@ -45,7 +45,9 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     8. [libmatheval](https://www.gnu.org/software/libmatheval/)
     9. [FFTW3](https://www.fftw.org/)
     10. [HDF5](https://www.hdfgroup.org/solutions/hdf5/)
+    11. [gfortran](https://gfortran.meteodat.ch/)
     12. [GSL](https://www.gnu.org/software/gsl/)
+    13. [Guile](https://www.gnu.org/software/guile/)
 5. Archive to Google drive:
     1. All release assets listed above;
     2. Docker images for both the build environment and Galacticus itself.
