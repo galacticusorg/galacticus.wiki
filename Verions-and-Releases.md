@@ -50,4 +50,13 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     13. [Guile](https://www.gnu.org/software/guile/)
 5. Archive to Google drive (in a subfolder of the [Releases](https://drive.google.com/drive/u/0/folders/1fgq_AINWhSVzXr0jYST152QfxFKtQtaM) folder):
     1. All release assets listed above;
-    2. Docker images for both the build environment and Galacticus itself.
+    2. Docker images for both the build environment and Galacticus itself
+
+Docker images can be exported as follows:
+```
+sudo docker pull galacticusorg/buildenv
+sudo docker run --name buildenvV1.0.0 galacticusorg/buildenv
+sudo docker export --output="/home/abensonca/Scratch/galacticusorg_buildenv_v1.0.0.tar" buildenvV1.0.0
+sudo docker stop buildenvV1.0.0
+sudo bzip2 galacticusorg_buildenv_v1.0.0.tar
+```
