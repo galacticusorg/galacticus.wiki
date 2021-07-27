@@ -25,7 +25,8 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
 1. Both MPI and non-MPI builds must compile cleanly without errors or warnings;
 2. Documentation (for both [`galacticus`](https://github.com/galacticusorg/galacticus) and [`analysis-perl`](https://github.com/galacticusorg/analysis-perl) repos) must build cleanly without any missing references;
 3. Test suites (for both [`galacticus`](https://github.com/galacticusorg/galacticus) and [`analysis-perl`](https://github.com/galacticusorg/analysis-perl) repos) must pass with no failures;
-3. Create releases on GitHub:
+4. Update the `Dockerfile` in `galacticus` to use the corresponding tagged version of `galacticusBuildEnv` as its base image;
+5. Create releases on GitHub:
     1. [`galacticus`](https://github.com/galacticusorg/galacticus), with assets:
         1. Statically-linked binary, `galacticus.exe`;
         2. Documentation PDFs.
@@ -33,7 +34,7 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     3. [`analysis-perl`](https://github.com/galacticusorg/analysis-perl), with assets:
         1. Documentation PDF.
     4. [`galacticusDockerBuildEnv`](https://github.com/galacticusorg/galacticusDockerBuildEnv)
-4. Add archives of external dependencies to the GitHub release. Currently these are:
+6. Add archives of external dependencies to the GitHub release. Currently these are:
     1. [CAMB](https://github.com/cmbant/CAMB)
         1. plus [forutils](https://github.com/cmbant/forutils)
     2. [RecFast](https://www.astro.ubc.ca/people/scott/recfast.html)
@@ -48,7 +49,7 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     11. [gfortran](https://gfortran.meteodat.ch/)
     12. [GSL](https://www.gnu.org/software/gsl/)
     13. [Guile](https://www.gnu.org/software/guile/)
-5. Archive to Google drive (in a subfolder of the [Releases](https://drive.google.com/drive/u/0/folders/1fgq_AINWhSVzXr0jYST152QfxFKtQtaM) folder):
+7. Archive to Google drive (in a subfolder of the [Releases](https://drive.google.com/drive/u/0/folders/1fgq_AINWhSVzXr0jYST152QfxFKtQtaM) folder):
     1. All release assets listed above;
     2. Docker images for both the build environment and Galacticus itself
 
