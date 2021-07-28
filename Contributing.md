@@ -132,3 +132,8 @@ git merge master
 git commit -m "merged default into myFeatureBranch"
 ```
 then continue to work with your branch as normal.
+
+Commit Messages
+===============
+
+The Galacticus project follows "[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)" guidelines for commit messages. You don't _need_ to do this unless you're committing directly to the repo (as opposed to submitting a pull request), but following these guidelines is good practice anyway.
