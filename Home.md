@@ -79,4 +79,4 @@ You can find a collection of tutorials on how to use Galacticus [here](https://g
 
 ## Contribution guidelines
 
-* ....
+You can find full guidelines for contributing to the Galacticus project [here](https://github.com/galacticusorg/galacticus/wiki/Contributing).
