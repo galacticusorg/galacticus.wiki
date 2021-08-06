@@ -1,5 +1,7 @@
 We provide containerized versions of Galacticus using both DockerHub and SingularityHub. These provide a complete, containerized environment with Galacticus pre-installed and ready to run. It's the easiest way to get started using Galacticus.
 
+(For Docker image build instructions see [here](https://github.com/galacticusorg/galacticus/wiki/Builiding-Docker-Images).)
+
 # Docker
 
 The following instructions show how to run Galacticus using a Docker container.
