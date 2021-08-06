@@ -53,6 +53,8 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     1. All release assets listed above;
     2. Docker images for both the build environment and Galacticus itself
 
+Docker images can be built locally following the instructions [here](https://github.com/galacticusorg/galacticus/wiki/Building-Docker-Images).
+
 Docker images can be exported as follows:
 ```
 sudo docker pull galacticusorg/buildenv
