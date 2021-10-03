@@ -1,5 +1,4 @@
 # Welcome to Galacticus
-[![hostedOnDockerHub](https://img.shields.io/docker/cloud/automated/galacticusorg/galacticus)](https://hub.docker.com/repository/docker/galacticusorg/galacticus) [![hostedOnDockerHub](https://img.shields.io/docker/cloud/build/galacticusorg/galacticus)](https://hub.docker.com/repository/docker/galacticusorg/galacticus) 
 
 [![binaryBuild](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusBinaryBuild.json)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe) [![documentation](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusDocumentation.json)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Usage.pdf) ![testSuite](https://img.shields.io/endpoint?url=https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusTestSuite.json)
 
