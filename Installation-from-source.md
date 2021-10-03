@@ -1,6 +1,6 @@
 # Notes #
 
-These instructions are intended for installation of Galacticus from source on a Linux machine.
+These instructions are intended for installation of Galacticus from source on a Linux machine. For instructions for MacOS see [here](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS).
 
 Before you begin, you might want to consider using the [installation script](https://github.com/galacticusorg/installationscripts/wiki) instead which attempts to automate the process of installing all dependencies and compiling Galacticus for you.
 
