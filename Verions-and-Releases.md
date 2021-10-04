@@ -84,10 +84,13 @@ cd ~/datasets/dynamic/class_public-3.0.2
 
 cd ~/datasets/dynamic/fsps-3.2/src
 ~/galacticus/scripts/build/staticRelinker.pl gfortran-11.2 -O3 -cpp -fPIC -mcmodel=medium  -o autosps.exe autosps.o sps_vars.o sps_utils.o compsp.o csp_gen.o galacticus_IMF.o ssp_gen.o getmags.o locate.o funcint.o sps_setup.o pz_convol.o get_tuniv.o intsfwght.o imf.o imf_weight.o add_dust.o getspec.o sbf.o add_bs.o mod_hb.o add_remnants.o getindx.o smoothspec.o mod_gb.o add_nebular.o write_isochrone.o sfhstat.o linterp.o tsum.o add_agb_dust.o linterparr.o ztinterp.o vacairconv.o igm_absorb.o get_lumdist.o attn_curve.o sfh_weight.o sfhlimit.o sfhinfo.o setup_tabular_sfh.o agn_dust.o
+
+cd ~/datasets/dynamic/c17.02/source
+~/galacticus/scripts/build/staticRelinker.pl g++-11.2 -O3 -ftrapping-math -fnop-math-errno -ftree-vectorize -Wall -g -o cloudy.exe maincl.o -L. -lcloudy
 ```
 4. Package the executables (and data):
 ```
-zip -r galacticusExecutablesMacOS.zip galacticus/Galacticus.exe datasets/dynamic/fsps-3.2 datasets/dynamic/class_public-3.0.2 datasets/dynamic/CAMB-1.3.2 datasets/dynamic/RecFast
+zip -r galacticusExecutablesMacOS.zip galacticus/Galacticus.exe datasets/dynamic/fsps-3.2 datasets/dynamic/class_public-3.0.2 datasets/dynamic/CAMB-1.3.2 datasets/dynamic/RecFast datasets/dynamic/c17.02
 ```
 5. Add `galacticusExecutablesMacOS.zip` to the GitHub release.
 6. Archive `galacticusExecutablesMacOS.zip` Google drive (in a subfolder of the [Releases](https://drive.google.com/drive/u/0/folders/1fgq_AINWhSVzXr0jYST152QfxFKtQtaM) folder).
