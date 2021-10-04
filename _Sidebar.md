@@ -1,6 +1,7 @@
 * Installation
    * [Installation from source](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source)
       * [Installation from source on MacOS](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS)
+      * [Using Pre-compiled Binaries on MacOS](https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS)
    * [Containerized Galacticus](https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus)
    * [Advanced compilation options](https://github.com/galacticusorg/galacticus/wiki/Advanced-Compilation-Options)
    * [Versions and releases](https://github.com/galacticusorg/galacticus/wiki/Verions-and-Releases)
