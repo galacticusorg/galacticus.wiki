@@ -1,2 +1,44 @@
 **MacOS support is in beta-testing - this may or may not work for you. Please report success or failure to [Andrew Benson](mailto:abenson@carnegiescience.edu).**
 
+This assumes that you want to install Galacticus in a folder called `Galacticus` from your home directory.
+
+1. Download and unpack the [source](https://github.com/galacticusorg/galacticus/archive/master.zip) and [datasets](https://github.com/galacticusorg/datasets) that are needed at run-time:
+
+```
+mkdir ~/Galacticus
+cd ~/Galacticus
+curl https://github.com/galacticusorg/galacticus/archive/master.zip --output galacticus.zip
+curl https://github.com/galacticusorg/datasets/archive/master.zip --output datasets.zip
+unzip galacticus.zip
+unzip datasets.zip
+```
+
+2. Download the [pre-compiled binary](https://drive.google.com/file/d/1OW-36iuyG3rV6Bb94R5I16Gjt7-RNE7v/view?usp=sharing) package, and unpack it:
+```
+cd ~/Galacticus
+curl -L https://drive.google.com/file/d/1OW-36iuyG3rV6Bb94R5I16Gjt7-RNE7v --output galacticusExecutablesMacOS.zip
+unzip galacticusExecutablesMacOS.zip
+```
+
+* Set environment variables to indicate the locations at which you downloaded the source and data:
+
+```
+export GALACTICUS_EXEC_PATH=~/Galacticus/galacticus
+export GALACTICUS_DATA_PATH=~/Galacticus/datasets
+```
+
+(Galacticus needs to write some data files to disk at run time. Usually these are written to ``$GALACTICUS_DATA_PATH/dynamic/``. If you do not have write permission to that location, you should set the environment variable ``GALACTICUS_DYNAMIC_DATA_PATH`` to a path where dynamically-generated files can be written.)
+
+* MacOS typically won't allow you to run arbitrary unsigned executables that you download. To get around this, find the `Galacticus.exe` executable in finder, ctrl-click it, and select "Open". You see a message warning that the executable can't be verified - click "Open" anyway. Then ignore any messages or apps that open as a result. You should then be able to run the Galacticus executable. Note that you will need to repeat this procedure for the following executables also:
+    * `~/datasets/dynamic/RecFast/recfast.exe`
+    * `~/datasets/dynamic/CAMB-1.3.2/fortran/camb`
+    * `~/datasets/dynamic/class_public-3.0.2/class`
+    * `~/datasets/dynamic/fsps-3.2/src/autosps.exe`
+    * `~/datasets/dynamic/c17.02/source/cloudy.exe`
+
+* You can then run a quick test model using:
+
+```
+cd ~/Galacticus/galacticus
+./Galacticus.exe parameters/quickTest.xml
+```
