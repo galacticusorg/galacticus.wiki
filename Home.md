@@ -26,7 +26,7 @@ Galacticus is designed to run on Linux systems. If you want to run Galacticus on
 
 ### Installing using a pre-compiled binary
 
-(These instructions are for Linux systems. For MacOS systems, see [here](https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS).)
+**(These instructions are for Linux systems. For MacOS systems, see [here](https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS).)**
 
 By far the easiest way to install and use Galacticus is to use a pre-compiled binary. To do this:
 
