@@ -8,7 +8,7 @@ Currently, the datasets used to constrain the parameters of baryonic physics in 
 * the _z_ ≅ 0.00 HI mass function of galaxies from the ALFALFA survey ([Martin et al. 2010](http://adsabs.harvard.edu/abs/2010ApJ...723.1359M));
 * the _z_ ≅ 0.00 black hole mass-bulge mass relation ([Kormedy & Ho 2013](http://adsabs.harvard.edu/abs/2013ARA%26A..51..511K));
 * size distributions of early- and late-type SDSS galaxies in diffrent mass ranges ([Shen et al. 2003](http://adsabs.harvard.edu/abs/2003MNRAS.343..978S));
-* the Hα luminosity functions from HiZELS ([Sobral et al. (013](http://adsabs.harvard.edu/abs/2013MNRAS.428.1128S)) and GAMA ([Gunawardhana et al. (2013)](http://adsabs.harvard.edu/abs/2013MNRAS.433.2764G));
+* the Hα luminosity functions from HiZELS ([Sobral et al. 2013](http://adsabs.harvard.edu/abs/2013MNRAS.428.1128S)) and GAMA ([Gunawardhana et al. (2013)](http://adsabs.harvard.edu/abs/2013MNRAS.433.2764G));
 * the _g_ and _r_-band luminosity functions of SDSS galaxies ([Montero-Dorta & Prada 2009](http://adsabs.harvard.edu/abs/2009MNRAS.399.1106M));
 * the gas-phase mass-metallicity relation ([Blanc et al. 2019](https://ui.adsabs.harvard.edu/abs/2019ApJ...877....6B));
 * the morphological fraction as a function of stellar mass from GAMA ([Moffett et al. 2016](http://adsabs.harvard.edu/abs/2016MNRAS.462.4336M)).
