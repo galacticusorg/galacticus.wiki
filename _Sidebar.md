@@ -22,6 +22,7 @@
 * [Constraints](https://github.com/galacticusorg/galacticus/wiki/Constraints)
    * [Dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-halo-mass-function)
    * [Dark matter halo progenitor mass functions](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-progenitor-halo-mass-functions)
+   * [Halo spins and concentrations](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Halo-spins-and-concentrations)
    * [Baryonic physics](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Baryonic-Physics)
 * [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
 * [Contributing](https://github.com/galacticusorg/galacticus/wiki/Contributing)
