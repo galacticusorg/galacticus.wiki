@@ -26,7 +26,7 @@ cd gcc-build
           --program-suffix=-11.2
 make -j2
 sudo make -j2 install
-export PATH=/usr/local/gcc-11.2.0:$PATH
+export PATH=/usr/local/gcc-11.2.0/bin:$PATH
 ```
 
 ## Install GSL
