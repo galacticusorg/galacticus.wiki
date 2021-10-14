@@ -15,7 +15,7 @@ For questions about installing or using Galacticus, please contact:
 Snapshots of the entire source, along with statically-linked executables are created automatically every day. You can check the status of the automated builds [here](https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusStatus.html).
 
 * [Bundled source code](https://github.com/galacticusorg/galacticus/archive/master.zip)
-* [Statically-linked binary (Linux x86_64)](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe)
+* [Statically-linked binary (Linux x86_64)](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus.exe)
 * [Bundled datasets](https://github.com/galacticusorg/datasets/archive/master.zip)
 * [Bundled external tools](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/tools.tar.bz2)
 * [Documentation](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Usage.pdf)
@@ -39,11 +39,11 @@ unzip galacticus.zip
 unzip datasets.zip
 ```
 
-* download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe), put it inside the ```galacticus``` directory and give it executable permissions:
+* download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus.exe), put it inside the ```galacticus``` directory and give it executable permissions:
 
 ```
 cd galacticus
-wget https://github.com/galacticusorg/galacticus/releases/download/masterRelease/galacticus.exe
+wget https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/galacticus.exe
 chmod u=wrx galacticus.exe
 ```
 
