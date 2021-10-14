@@ -33,7 +33,7 @@ which to tabulate the background per decade of wavelength and cosmic
 time are specified.
 
 Finally, the third block of parameters tells Galacticus to use the
-[Naoz & Barkana (2007](https://ui.adsabs.harvard.edu/abs/2007MNRAS.377..667N); [`naozBarkana2007`](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/Galacticus_Physics.pdf#physics.accretionHaloNaozBarkana2007)) prescription for computing gas accretion into halos
+[Naoz & Barkana (2007](https://ui.adsabs.harvard.edu/abs/2007MNRAS.377..667N); [`naozBarkana2007`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.accretionHaloNaozBarkana2007)) prescription for computing gas accretion into halos
 from the IGM. This prescription uses the filtering mass to determine
 accretion rates, and will take the filtering mass from the internal
 evolution calculation.
