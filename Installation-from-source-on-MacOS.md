@@ -68,7 +68,7 @@ sudo make install
 curl -L ftp://ftp.fftw.org/pub/fftw/fftw-3.3.4.tar.gz --output fftw-3.3.4.tar.gz
 tar xvfz fftw-3.3.4.tar.gz
 cd fftw-3.3.4
-F77=gfortran-11.2 CC=gcc-11.2./configure --prefix=$INSTALL_PATH
+F77=gfortran-11.2 CC=gcc-11.2 ./configure --prefix=$INSTALL_PATH
 make -j4
 make install
 ```
