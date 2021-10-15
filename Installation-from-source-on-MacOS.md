@@ -57,7 +57,9 @@ sudo make install
 curl -L https://github.com/andreww/fox/archive/refs/tags/4.1.0.tar.gz --output FoX-4.1.0.tar.gz
 tar xvfz FoX-4.1.0.tar.gz
 cd fox-4.1.0
-FC=gfortran-11.2 ./confoigure --prefix=/usr/local
+FC=gfortran-11.2 ./configure --prefix=/usr/local
+make -j3
+sudo make install
 ```
 
 ## Install FFTW3
