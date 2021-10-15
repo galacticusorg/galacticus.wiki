@@ -35,7 +35,7 @@ export PATH=/usr/local/gcc-11.2.0/bin:$PATH
 curl ftp://ftp.gnu.org/gnu/gsl/gsl-2.6.tar.gz --output gsl-2.6.tar.gz
 tar xvfz gsl-2.6.tar.gz
 cd gsl-2.6
-CC=gcc-11.2 ./configure --prefix=$INSTALL_PATH
+CC=gcc-11.2 ./configure --prefix=/usr/local
 make -j2
 sudo make install 
 ```
@@ -68,7 +68,7 @@ sudo make install
 curl -L ftp://ftp.fftw.org/pub/fftw/fftw-3.3.4.tar.gz --output fftw-3.3.4.tar.gz
 tar xvfz fftw-3.3.4.tar.gz
 cd fftw-3.3.4
-F77=gfortran-11.2 CC=gcc-11.2 ./configure --prefix=$INSTALL_PATH
+F77=gfortran-11.2 CC=gcc-11.2 ./configure --prefix=/usr/local
 make -j4
 make install
 ```
@@ -76,14 +76,14 @@ make install
 ## Install ANN
 
 ```
-wget http://www.cs.umd.edu/~mount/ANN/Files/1.1.2/ann_1.1.2.tar.gz &&\
-tar xvfz ann_1.1.2.tar.gz &&\
-cd ann_1.1.2 &&\
+curl -L http://www.cs.umd.edu/~mount/ANN/Files/1.1.2/ann_1.1.2.tar.gz --output ann_1.1.2.tar.gz
+tar xvfz ann_1.1.2.tar.gz
+cd ann_1.1.2
 sed -E -i~ s/"C\+\+ = g\+\+"/"C\+\+ = g\+\+\-11\.2"/ Make-config
-make macos-g++  &&\
-cp bin/* $INSTALL_PATH/bin/. &&\
-cp lib/* $INSTALL_PATH/lib/. &&\
-cp -R include/* $INSTALL_PATH/include/.
+make macos-g++
+sudo cp bin/* /usr/local/bin/.
+sudo cp lib/* /usr/local/lib/.
+sudo cp -R include/* /usr/local/include/.
 ```
 
 ## Install MacPorts
