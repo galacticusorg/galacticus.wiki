@@ -17,7 +17,7 @@ Snapshots of the entire source, along with statically-linked executables are cre
 * [Bundled source code](https://github.com/galacticusorg/galacticus/archive/master.zip)
 * [Statically-linked binary (Linux x86_64)](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus.exe)
 * [Bundled datasets](https://github.com/galacticusorg/datasets/archive/master.zip)
-* [Bundled external tools](https://github.com/galacticusorg/galacticus/releases/download/masterRelease/tools.tar.bz2)
+* [Bundled external tools](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/tools.tar.bz2)
 * [Documentation](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Usage.pdf)
 
 ## How do I install and use Galacticus?
