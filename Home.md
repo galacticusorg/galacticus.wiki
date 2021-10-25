@@ -2,7 +2,7 @@
 
 [![Builder](https://github.com/galacticusorg/galacticus/actions/workflows/buildCode.yml/badge.svg)](https://github.com/galacticusorg/galacticus/actions/workflows/buildCode.yml)[![Builder-MacOS](https://github.com/galacticusorg/galacticus/actions/workflows/buildCodeMacOS.yml/badge.svg)](https://github.com/galacticusorg/galacticus/actions/workflows/buildCodeMacOS.yml) 
 
-[![Builder-Library-MacOS](https://github.com/galacticusorg/galacticus/actions/workflows/buildLibraryMacOS.yml/badge.svg)](https://github.com/galacticusorg/galacticus/actions/workflows/buildLibraryMacOS.yml)[![Builder-Library-MacOS](https://github.com/galacticusorg/galacticus/actions/workflows/buildLibraryMacOS.yml/badge.svg)](https://github.com/galacticusorg/galacticus/actions/workflows/buildLibraryMacOS.yml)
+[![Builder-Library](https://github.com/galacticusorg/galacticus/actions/workflows/buildLibrary.yml/badge.svg)](https://github.com/galacticusorg/galacticus/actions/workflows/buildLibrary.yml)[![Builder-Library-MacOS](https://github.com/galacticusorg/galacticus/actions/workflows/buildLibraryMacOS.yml/badge.svg)](https://github.com/galacticusorg/galacticus/actions/workflows/buildLibraryMacOS.yml)
 
 [![Tools](https://github.com/galacticusorg/galacticus/actions/workflows/buildTools.yml/badge.svg)](https://github.com/galacticusorg/galacticus/actions/workflows/buildTools.yml)[![Tools-MacOS](https://github.com/galacticusorg/galacticus/actions/workflows/buildToolsMacOS.yml/badge.svg)](https://github.com/galacticusorg/galacticus/actions/workflows/buildToolsMacOS.yml)
 
