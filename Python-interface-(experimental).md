@@ -1,16 +1,23 @@
 There is experimental support for interfacing to Galacticus via Python. So far, the focus has been on providing interfaces to classes needed to compute halo mass functions (so, mostly cosmology and large scale structure classes), so classes related to galaxy physics etc. are not currently available via Python.
 
+## How It Works
+
 The interface works by auto-generating a set of C-compatible interface wrappers to selected Galacticus classes, along with a corresponding `galacticus` Python module which knows how to communicate through that interface using the [`ctypes`](https://docs.python.org/3/library/ctypes.html) module. The interface and required Galacticus classes are then compiled into a shared library.
 
-Currently, this functionality is available in the [`python`](https://github.com/galacticusorg/galacticus/tree/python) branch of the Galacticus repo. To build the library and interfaces do the following:
+## Building the Library and Interface Module
+
+To build the library and interface module do the following:
 ```
-git pull
-git checkout python
 make -j16 GALACTICUS_BUILD_OPTION=lib libgalacticus.so
 ```
-This should build the shared library `libgalacticus.so`. It will also build the Python `galacticus` module inside the `python` directory.
+This should build the shared library `libgalacticus.so`. It will also build the Python `galacticus` module in the file `galacticus.py`. By default, the `galacticus.py` module expects to find `libgalacticus.so` in the path `./galacticus/lib/libgalacticus.so`. However, you can alter this by editing the following line in `galacticus.py` to reflect your path of choice:
+```
+libname = "./galacticus/lib/libgalacticus.so"
+```
 
-You can then `import galacticus` in Python. 
+Providing `galacticus.py` is on your `PYTHONPATH`, you can then `import galacticus` in Python. 
+
+## Using the Python Module
 
 The `galacticus` Python module provides a set of classes matched the the corresponding Galacticus classes. Constructors for each class are matched to the "internal" constructors in Galacticus itself, and each Python class has methods corresponding to those of the Galacticus class.
 
@@ -30,6 +37,66 @@ print "time at a=1 is "+str(time)+" Gyr"
 expansionFactor = cosmologyFunctions.expansionFactor(time)
 print "expansion factor at time "+str(time)+" Gyr is "+str(expansionFactor)
 ```
+
+## Precompiled Library
+
+`libgalacticus.so` is available pre-compiled for Linux and MacOS. To use this pre-compiled version, first download and unpack it.
+
+Linux:
+```
+wget https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/libgalacticus.tar.bz2
+tar xvfj libgalacticus.tar.bz2
+```
+
+MacOS:
+```
+curl -L https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/libgalacticusMacOS.zip --output libgalacticusMacOS.zip
+unzip libgalacticusMacOS.zip
+```
+
+This will create folders `galacticus/python` (which contains the Python module) and `galacticus/lib` (which contains `libgalacticus.so` along with other dynamic libraries needed). Ensure that your Python and library paths are set appropriately.
+
+Linux:
+```
+export PYTHONPATH=./galacticus/python:$PYTHONPATH
+export LD_LIBRARY_PATH=./galacticus/lib:$LD_LIBRARY_PATH
+```
+
+MacOS:
+```
+export PYTHONPATH=./galacticus/python:$PYTHONPATH
+export DYLD_LIBRARY_PATH=./galacticus/lib:$LD_LIBRARY_PATH
+```
+
+You should now be able to import the `galacticus` module  in Python.
+
+## Available Classes
+
+The following Galacticus classes are currently available in `libgalacticus.so`:
+* [`darkMatterParticle`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.darkMatterParticleClass)
+* [`cosmologyParameters`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.cosmologyParametersClass)
+* [`cosmologyFunctions`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.cosmologyFunctionsClass)
+* [`powerSpectrumPrimordial`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.powerSpectrumPrimordialClass)
+* [`powerSpectrumWindowFunction`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.powerSpectrumWindowFunctionClass)
+* [`transferFunction`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.transferFunctionClass)
+* [`powerSpectrumPrimordialTransferred`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.powerSpectrumPrimordialTransferredClass)
+* [`linearGrowth`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.linearGrowthClass)
+* [`intergalacticMediumState`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.intergalacticMediumStateClass)
+* [`intergalacticMediumFilteringMass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.intergalacticMediumFilteringMassClass)
+* [`cosmologicalMassVariance`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.cosmologicalMassVarianceClass)
+* [`haloEnvironment`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.haloEnvironmentClass)
+* [`criticalOverdensity`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.criticalOverdensityClass)
+* [`virialDensityContrast`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.virialDensityContrastClass)
+* [`excursionSetBarrier`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.excursionSetBarrierClass)
+* [`excursionSetFirstCrossing`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.excursionSetFirstCrossingClass)
+* [`nbodyHaloMassError`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.nbodyHaloMassErrorClass)
+* [`darkMatterHaloScale`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.darkMatterHaloScaleClass)
+* [`darkMatterProfileDMO`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.darkMatterProfileDMOClass)
+* [`darkMatterProfileHeating`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.darkMatterProfileHeatingClass)
+* [`haloMassFunction`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.haloMassFunctionClass)
+
+
+# Halo Mass Function Example
 
 The following is a sequence of simple tests to build ever more complex objects (ending with the halo mass function) and access their methods:
 ```
@@ -100,20 +167,3 @@ haloMass = 1.0e10
 hmf = haloMassFunction.differential(13.8,haloMass)*haloMass
 print "Halo mass function is "+str(hmf)
 ```
-
-## To Do
-
-The following things should be done before merging this into the main branch of Galacticus:
-* Clean up the [`scripts/build/libraryInterfaces.pl`](https://github.com/galacticusorg/galacticus/blob/python/scripts/build/libraryDependencies.pl) code which generates the interfaces;
-    * This code is currently very messy as a result of me discovering edge cases that needed to be handled as I developed it;
-    * Various functionality could and should be split out into functions to avoid code repetition;
-    * The main task is building argument lists for the Python and C-compatible interfaces;
-        * Would be better to build a list of structures, with one element per argument, with all necessary data needed to determine how that argument is passed, etc.;
-        * Then have simple functions that process that list to generate the required Python/Fortran code.
-* Do more testing to ensure that the interfaces work as expected;
-    * Should write some short test codes to validate results.
-* Decide which, if any, other classes should be included in the library;
-    * The current list of classes to include is in [`source/libraryClasses.xml`](https://github.com/galacticusorg/galacticus/blob/python/source/libraryClasses.xml)
-* Get feedback from potential users about whether this is a reasonable way to provide the interface (and how it could be improved);
-* Figure out building a statically-linked library so that it can be simply moved to any other machine;
-    * Provide this for MacOS also.
