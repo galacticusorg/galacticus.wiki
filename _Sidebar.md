@@ -5,6 +5,7 @@
    * [Containerized Galacticus](https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus)
    * [Advanced compilation options](https://github.com/galacticusorg/galacticus/wiki/Advanced-Compilation-Options)
    * [Versions and releases](https://github.com/galacticusorg/galacticus/wiki/Verions-and-Releases)
+* [Python interface (experimental)](https://github.com/galacticusorg/galacticus/wiki/Python-interface-(experimental))
 * [Tutorials](https://github.com/galacticusorg/galacticus/wiki/Tutorials)
    * [Dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function)
    * [Warm dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-halo-mass-function)
