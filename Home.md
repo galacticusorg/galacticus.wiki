@@ -20,7 +20,7 @@ For questions about installing or using Galacticus, please contact:
 
 ## Downloads
 
-Snapshots of the entire source, along with statically-linked executables are created after after update to the code. You can check the status of the automated builds shown in the badges at the top of this page.
+Snapshots of the entire source, along with statically-linked executables are created after every update to the code. You can check the status of the automated builds shown in the badges at the top of this page.
 
 * [Bundled source code](https://github.com/galacticusorg/galacticus/archive/master.zip)
 * [Statically-linked binary (Linux x86_64)](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus.exe)
