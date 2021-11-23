@@ -20,7 +20,7 @@ For questions about installing or using Galacticus, please contact:
 
 ## Downloads
 
-Snapshots of the entire source, along with statically-linked executables are created automatically every day. You can check the status of the automated builds [here](https://users.obs.carnegiescience.edu/abenson/galacticus/galacticusStatus.html).
+Snapshots of the entire source, along with statically-linked executables are created after after update to the code. You can check the status of the automated builds shown in the badges at the top of this page.
 
 * [Bundled source code](https://github.com/galacticusorg/galacticus/archive/master.zip)
 * [Statically-linked binary (Linux x86_64)](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus.exe)
@@ -30,7 +30,7 @@ Snapshots of the entire source, along with statically-linked executables are cre
 
 ## How do I install and use Galacticus?
 
-Galacticus is designed to run on Linux systems. If you want to run Galacticus on Mac OS we recommend using a containerized version using Docker or Singularity (see these [instructions](https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus)).
+Galacticus is designed to run on Linux, with experimental support for MacOS systems.
 
 ### Installing using a pre-compiled binary
 
