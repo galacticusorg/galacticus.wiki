@@ -7,16 +7,24 @@ This assumes that you want to install Galacticus in a folder called `Galacticus`
 ```
 mkdir ~/Galacticus
 cd ~/Galacticus
-curl https://github.com/galacticusorg/galacticus/archive/master.zip --output galacticus.zip
-curl https://github.com/galacticusorg/datasets/archive/master.zip --output datasets.zip
+curl -L https://github.com/galacticusorg/galacticus/archive/master.zip --output galacticus.zip
+curl -L https://github.com/galacticusorg/datasets/archive/master.zip --output datasets.zip
 unzip galacticus.zip
 unzip datasets.zip
+mv galacticus-master galacticus
+mv datasets-master datasets
 ```
 
 2. Download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_MacOS.exe)  and the [tools package](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/toolsMacOS.zip), move them to the `~/Galacticus` folder, and unpack it:
 ```
 cd ~/Galacticus
-unzip galacticusExecutablesMacOS.zip
+curl -L https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_MacOS.exe --output Galacticus_MacOS.exe
+mv Galacticus_MacOS.exe galacticus/
+chmod u=wrx galacticus/Galacticus_MacOS.exe
+curl -L https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/toolsMacOS.zip --output toolsMacOS.zip
+mv toolsMacOS.zip datasets/
+cd datasets
+unzip toolsMacOS.zip
 ```
 
 * Set environment variables to indicate the locations at which you downloaded the source and data:
