@@ -47,5 +47,5 @@ export GALACTICUS_DATA_PATH=~/Galacticus/datasets
 
 ```
 cd ~/Galacticus/galacticus
-./Galacticus.exe parameters/quickTest.xml
+./Galacticus_MacOS.exe parameters/quickTest.xml
 ```
