@@ -13,7 +13,7 @@ unzip galacticus.zip
 unzip datasets.zip
 ```
 
-2. Download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_MacOS.exe) package, move it to the `~/Galacticus` folder, and unpack it:
+2. Download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_MacOS.exe)  and the [tools package](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/toolsMacOS.zip), move them to the `~/Galacticus` folder, and unpack it:
 ```
 cd ~/Galacticus
 unzip galacticusExecutablesMacOS.zip
