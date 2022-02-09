@@ -2,6 +2,8 @@ In this tutorial we'll use Galacticus to compute and output solutions to the exc
 
 This tutorial assumes that you've previously completed some of the earlier tutorials, so are familiar with the basics of Galacticus usage. If you haven't a good place to start is with the [halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function) tutorial.
 
+A more mathematical and detailed discussion of the excursion set problem, and how it is implemented in Galacticus can be found [here](https://hackmd.io/@galacticus/r1gOkpTat).
+
 # Running the calculation
 
 To run this tutorial:
