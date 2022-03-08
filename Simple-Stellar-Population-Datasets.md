@@ -41,63 +41,63 @@ The BPASS models of [Eldridge, Stanway et al. (2017)](https://ui.adsabs.harvard.
   - Includes binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_bin-imf135\_300.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.35 from 0.5M☉ to 300M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
   - Includes binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_bin-imf135all\_100.hdf5`
-  - Power law IMF (α=-2.35 from 0.1M☉ to 100M☉)
+  - Power law IMF (α=-2.35 from 0.1M<sub>☉</sub> to 100M<sub>☉</sub>)
   - Includes binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_bin-imf170\_100.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.70 from 0.5M☉ to 100M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.70 from 0.5M<sub>☉</sub> to 100M<sub>☉</sub>)
   - Includes binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_bin-imf170\_300.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.70 from 0.5M☉ to 300M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.70 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
   - Includes binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_bin-imf\_chab100.hdf5`
-  - Chabrier IMF (α=-2.00; maximum mass 100M☉)
+  - Chabrier IMF (α=-2.00; maximum mass 100M<sub>☉</sub>)
   - Includes binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_bin-imf\_chab300.hdf5`
-  - Chabrier IMF (α=-2.00; maximum mass 300M☉)
+  - Chabrier IMF (α=-2.00; maximum mass 300M<sub>☉</sub>)
   - Includes binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf100\_100.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.00 from 0.5M☉ to 100M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.00 from 0.5M<sub>☉</sub> to 100M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf100\_300.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.00 from 0.5M☉ to 300M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.00 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf135\_100.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.35 from 0.5M☉ to 100M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 100M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf135\_300.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.35 from 0.5M☉ to 300M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf135all\_100.hdf5`
-  - Power law IMF (α=-2.35 from 0.1M☉ to 100M☉)
+  - Power law IMF (α=-2.35 from 0.1M<sub>☉</sub> to 100M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf170\_100.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.70 from 0.5M☉ to 100M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.70 from 0.5M<sub>☉</sub> to 100M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf170\_300.hdf5`
-  - Broken power law IMF (α=-1.30 from 0.1M☉-0.5M☉, α=-2.70 from 0.5M☉ to 300M☉)
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.70 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf\_chab100.hdf5`
-  - Chabrier IMF (α=-2.00; maximum mass 100M☉)
+  - Chabrier IMF (α=-2.00; maximum mass 100M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 - `SSP\_Spectra\_BPASSv2.2.1\_sin-imf\_chab300.hdf5`
-  - Chabrier IMF (α=-2.00; maximum mass 300M☉)
+  - Chabrier IMF (α=-2.00; maximum mass 300M<sub>☉</sub>)
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 
@@ -137,6 +137,6 @@ Models from [Maraston (2005, MNRAS, 362, 799)](http://adsabs.harvard.edu/abs/200
 Models from [Venkatesan et al. (2003; ApJ; 584; 621)](http://adsabs.harvard.edu/abs/2003ApJ...584..621V).
 
 - `SSP\_Spectra\_Venkatesan\_PopIII\_m10:140.hdf5`
-  - [Salpeter IMF](http://adsabs.harvard.edu/abs/1955ApJ...121..161S) from 10-140M☉
+  - [Salpeter IMF](http://adsabs.harvard.edu/abs/1955ApJ...121..161S) from 10-140M<sub>☉</sub>
 - `SSP\_Spectra\_Venkatesan\_PopIII\_m1:100.hdf5`
-  - [Salpeter IMF](http://adsabs.harvard.edu/abs/1955ApJ...121..161S) from 1-100M☉
+  - [Salpeter IMF](http://adsabs.harvard.edu/abs/1955ApJ...121..161S) from 1-100M<sub>☉</sub>
