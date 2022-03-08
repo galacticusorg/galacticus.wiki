@@ -28,3 +28,6 @@
 * [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
 * [Contributing](https://github.com/galacticusorg/galacticus/wiki/Contributing)
 * [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
+* [Large datasets](https://github.com/galacticusorg/galacticus/wiki/Large-Datasets)
+    * [Simple Stellar Population Datasets](https://github.com/galacticusorg/galacticus/wiki/Simple-Stellar-Population-Datasets)
+    * [Dust Compendium Datasets](https://github.com/galacticusorg/galacticus/wiki/Dust-Compendium-Datasets)
