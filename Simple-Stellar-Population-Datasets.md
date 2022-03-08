@@ -4,6 +4,8 @@ This pages provides links to several datasets containing tabulations of stellar 
 
 Models from [Bruzual &amp; Charlot (2003; MNRAS; 344; 1000)](http://adsabs.harvard.edu/abs/2003MNRAS.344.1000B). Data was downloaded from [http://www2.iap.fr/users/charlot/bc2003/](http://www2.iap.fr/users/charlot/bc2003/).
 
+[Download from Zenodo](https://doi.org/10.5281/zenodo.6338452)
+
 * `SSP_Spectra_BC2003_lowResolution_imfChabrier.hdf5`: Low-resolution, [Chabrier](http://adsabs.harvard.edu/abs/2001ApJ...554.1274C) IMF;
 * `SSP_Spectra_BC2003_lowResolution_imfSalpeter.hdf5`: Low-resolution, [Salpeter](http://adsabs.harvard.edu/abs/1955ApJ...121..161S) IMF;
 * `SSP_Spectra_BC2003_highResolution_imfChabrier.hdf5`: High-resolution, [Chabrier](http://adsabs.harvard.edu/abs/2001ApJ...554.1274C) IMF;
@@ -14,6 +16,8 @@ Models from [Bruzual &amp; Charlot (2003; MNRAS; 344; 1000)](http://adsabs.harva
 ### v2.0.0
 
 The BPASS models of [Eldridge &amp; Stanway (2012, MNRAS, 419, 479)](http://adsabs.harvard.edu/abs/2012MNRAS.419..479E); [Eldridge, Langer &amp; Tout (2011, MNRAS, 414, 3501)](http://adsabs.harvard.edu/abs/2011MNRAS.414.3501E); [Eldridge &amp; Stanway (2009, MNRAS, 400, 1019)](http://adsabs.harvard.edu/abs/2009MNRAS.400.1019E); [Eldridge, Izzard &amp; Tout (2008, MNRAS, 384, 1109)](http://adsabs.harvard.edu/abs/2008MNRAS.384.1109E). Data was downloaded from [http://flexiblelearning.auckland.ac.nz/bpass/2/files/](http://flexiblelearning.auckland.ac.nz/bpass/2/files/).
+
+[Download from Zenodo](https://doi.org/10.5281/zenodo.6338458)
 
 - `SSP_Spectra_BPASS_binary.hdf5`
   - Canonical BPASS IMF
@@ -27,6 +31,8 @@ The BPASS models of [Eldridge &amp; Stanway (2012, MNRAS, 419, 479)](http://adsa
 ### v2.2.1
 
 The BPASS models of [Eldridge, Stanway et al. (2017)](https://ui.adsabs.harvard.edu/abs/2017PASA...34...58E) and [Stanway &amp; Eldridge et al. (2018)](https://ui.adsabs.harvard.edu/abs/2018MNRAS.479...75S). Data was downloaded from [https://drive.google.com/drive/folders/1BS2w9hpdaJeul6-YtZum--F4gxWIPYXl?usp=sharing](https://drive.google.com/drive/folders/1BS2w9hpdaJeul6-YtZum--F4gxWIPYXl?usp=sharing).
+
+[Download from Zenodo](https://doi.org/10.5281/zenodo.6338460)
 
 - `SSP_Spectra_BPASSv2.2.1_bin-imf100_100.hdf5`
   - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.00 from 0.5M<sub>☉</sub> to 100M<sub>☉</sub>)
@@ -105,6 +111,8 @@ The BPASS models of [Eldridge, Stanway et al. (2017)](https://ui.adsabs.harvard.
 
 Models from [Conroy &amp; Gunn (2010; ascl:1010.043)](http://adsabs.harvard.edu/abs/2010ascl.soft10043C).
 
+[Download from Zenodo](https://doi.org/10.5281/zenodo.6338462)
+
 - `SSP_Spectra_Conroy-et-al_v2.5_imfChabrier.hdf5`
   - Computed with v2.5 of FSPS
   - [Chabrier IMF](http://adsabs.harvard.edu/abs/2001ApJ...554.1274C)
@@ -118,6 +126,8 @@ Models from [Conroy &amp; Gunn (2010; ascl:1010.043)](http://adsabs.harvard.edu/
 ## Maraston
 
 Models from [Maraston (2005, MNRAS, 362, 799)](http://adsabs.harvard.edu/abs/2005MNRAS.362..799M); [Maraston (1998, MNRAS, 300, 872)](http://adsabs.harvard.edu/abs/1998MNRAS.300..872M). Data downloaded from [http://www-astro.physics.ox.ac.uk/~maraston/Claudia%27s_Stellar_Population_Models.html](http://www-astro.physics.ox.ac.uk/~maraston/Claudia&#39;s_Stellar_Population_Models.html).
+
+[Download from Zenodo](https://doi.org/10.5281/zenodo.6338464)
 
 - `SSP_Spectra_Maraston_hbMorphologyRed_imfKroupa.hdf5`
   - [Kroupa IMF](http://adsabs.harvard.edu/abs/2001MNRAS.322..231K)
@@ -135,6 +145,8 @@ Models from [Maraston (2005, MNRAS, 362, 799)](http://adsabs.harvard.edu/abs/200
 ## Venkatesan
 
 Models from [Venkatesan et al. (2003; ApJ; 584; 621)](http://adsabs.harvard.edu/abs/2003ApJ...584..621V).
+
+[Download from Zenodo](https://doi.org/10.5281/zenodo.6338389)
 
 - `SSP_Spectra_Venkatesan_PopIII_m10:140.hdf5`
   - [Salpeter IMF](http://adsabs.harvard.edu/abs/1955ApJ...121..161S) from 10-140M<sub>☉</sub>
