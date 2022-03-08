@@ -62,4 +62,4 @@ These models are intended to closely match the models run by [Ferrara et al. (19
 ### Files
 
 * ["Original"](https://doi.org/10.5281/zenodo.6336095) - models tabulated at the same inclinations, optical depths, wavelengths, and morphologies as in [Ferrara et al. (1999)](http://adsabs.harvard.edu/abs/1999ApJS..123..437F).
-* ["HiRes"]() - models tabulated with a much higher resolution grid of inclinations, optical depths, wavelengths, and morphologies than in [Ferrara et al. (1999)](http://adsabs.harvard.edu/abs/1999ApJS..123..437F), but with the same dust properties and galactic mass distributions.
+* ["HiRes"](https://doi.org/10.5281/zenodo.6336097) - models tabulated with a much higher resolution grid of inclinations, optical depths, wavelengths, and morphologies than in [Ferrara et al. (1999)](http://adsabs.harvard.edu/abs/1999ApJS..123..437F), but with the same dust properties and galactic mass distributions.
