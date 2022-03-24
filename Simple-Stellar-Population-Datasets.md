@@ -107,6 +107,63 @@ The BPASS models of [Eldridge, Stanway et al. (2017)](https://ui.adsabs.harvard.
   - Does not include binary stars
   - Uses v2.2.1 of BPASS
 
+### v2.3
+
+The BPASS models of [Eldridge, Stanway et al. (2017)](https://ui.adsabs.harvard.edu/abs/2017PASA...34...58E), [Stanway &amp; Eldridge et al. (2018)](https://ui.adsabs.harvard.edu/abs/2018MNRAS.479...75S) and [Byrne et al. (2022, MNRAS in press)](https://warwick.ac.uk/fac/sci/physics/research/astro/research/catalogues/bpass/bpassv2p3/bpassv2p3_release_paper.pdf). Data was downloaded from [here](https://livewarwickac-my.sharepoint.com/personal/phsjaq_live_warwick_ac_uk/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fphsjaq%5Flive%5Fwarwick%5Fac%5Fuk%2FDocuments%2FBPASS%5Fv2%2E3%5Frelease).
+
+[Download from Zenodo](https://doi.org/10.5281/zenodo.6383329)
+
+- `SSP_Spectra_BPASSv2.3_sin-imf135_300-alpha-02.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Does not include binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=-0.2
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_sin-imf135_300-alpha+00.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Does not include binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=+0.0
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_sin-imf135_300-alpha+02.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Does not include binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=+0.2
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_sin-imf135_300-alpha+04.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Does not include binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=+0.4
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_sin-imf135_300-alpha+06.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Does not include binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=+0.6
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_bin-imf135_300-alpha-02.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Includes binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=-0.2
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_bin-imf135_300-alpha+00.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Includes binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=+0.0
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_bin-imf135_300-alpha+02.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Includes binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=+0.2
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_bin-imf135_300-alpha+04.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Includes binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=+0.4
+  - Uses v2.3 of BPASS
+- `SSP_Spectra_BPASSv2.3_bin-imf135_300-alpha+06.hdf5`
+  - Broken power law IMF (α=-1.30 from 0.1M<sub>☉</sub>-0.5M<sub>☉</sub>, α=-2.35 from 0.5M<sub>☉</sub> to 300M<sub>☉</sub>)
+  - Includes binary stars
+  - α-alement enhancement of Δlog<sub>10</sub>(α/Fe)=+0.6
+  - Uses v2.3 of BPASS
+
 ## Conroy et al. (2010)
 
 Models from [Conroy &amp; Gunn (2010; ascl:1010.043)](http://adsabs.harvard.edu/abs/2010ascl.soft10043C).
