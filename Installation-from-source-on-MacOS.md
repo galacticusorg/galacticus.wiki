@@ -80,7 +80,7 @@ curl -L http://www.cs.umd.edu/~mount/ANN/Files/1.1.2/ann_1.1.2.tar.gz --output a
 tar xvfz ann_1.1.2.tar.gz
 cd ann_1.1.2
 sed -E -i~ s/"C\+\+ = g\+\+"/"C\+\+ = g\+\+\-11\.2"/ Make-config
-make macos-g++
+make macosx-g++
 sudo cp bin/* /usr/local/bin/.
 sudo cp lib/* /usr/local/lib/.
 sudo cp -R include/* /usr/local/include/.
