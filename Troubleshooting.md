@@ -1,5 +1,9 @@
 This page contains guidance on solving various problems that you
-might encounter when running .
+might encounter when running Galacticus.
+
+# Inconsistent assumptions
+
+* [Component not supported by `ramPressureStripping` class](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class)
 
 # Unrecognized parameter names
 
