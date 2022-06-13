@@ -26,6 +26,7 @@
    * [Halo spins and concentrations](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Halo-spins-and-concentrations)
    * [Baryonic physics](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Baryonic-Physics)
 * [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
+    * [Component not supported by ramPressureStripping class](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class)
 * [Contributing](https://github.com/galacticusorg/galacticus/wiki/Contributing)
 * [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
 * [Large datasets](https://github.com/galacticusorg/galacticus/wiki/Large-Datasets)
