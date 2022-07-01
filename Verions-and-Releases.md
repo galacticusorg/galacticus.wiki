@@ -48,9 +48,6 @@ The Galacticus `datasets` repo has corresponding versions - it's recommended to 
     11. [gfortran](https://gfortran.meteodat.ch/)
     12. [GSL](https://www.gnu.org/software/gsl/)
     13. [Guile](https://www.gnu.org/software/guile/)
-6. Archive to Google drive (in a subfolder of the [Releases](https://drive.google.com/drive/u/0/folders/1fgq_AINWhSVzXr0jYST152QfxFKtQtaM) folder):
-    1. All release assets listed above;
-    2. Docker images for both the build environment and Galacticus itself
 
 Docker images can be built locally following the instructions [here](https://github.com/galacticusorg/galacticus/wiki/Building-Docker-Images).
 
@@ -93,4 +90,3 @@ cd ~/datasets/dynamic/c17.02/source
 zip -r galacticusExecutablesMacOS.zip galacticus/Galacticus.exe datasets/dynamic/fsps-3.2 datasets/dynamic/class_public-3.0.2 datasets/dynamic/CAMB-1.3.2 datasets/dynamic/RecFast datasets/dynamic/c17.02
 ```
 5. Add `galacticusExecutablesMacOS.zip` to the GitHub release.
-6. Archive `galacticusExecutablesMacOS.zip` Google drive (in a subfolder of the [Releases](https://drive.google.com/drive/u/0/folders/1fgq_AINWhSVzXr0jYST152QfxFKtQtaM) folder).
