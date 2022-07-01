@@ -182,7 +182,7 @@ Models from [Conroy &amp; Gunn (2010; ascl:1010.043)](http://adsabs.harvard.edu/
 
 ## Maraston
 
-Models from [Maraston (2005, MNRAS, 362, 799)](http://adsabs.harvard.edu/abs/2005MNRAS.362..799M); [Maraston (1998, MNRAS, 300, 872)](http://adsabs.harvard.edu/abs/1998MNRAS.300..872M). Data downloaded from [http://www-astro.physics.ox.ac.uk/~maraston/Claudia%27s_Stellar_Population_Models.html](http://www-astro.physics.ox.ac.uk/~maraston/Claudia&#39;s_Stellar_Population_Models.html).
+Models from [Maraston (2005, MNRAS, 362, 799)](http://adsabs.harvard.edu/abs/2005MNRAS.362..799M); [Maraston (1998, MNRAS, 300, 872)](http://adsabs.harvard.edu/abs/1998MNRAS.300..872M). Data downloaded from [http://www.icg.port.ac.uk/~maraston/Claudia's_Stellar_Population_Model.html](http://www.icg.port.ac.uk/~maraston/Claudia's_Stellar_Population_Model.html).
 
 [Download from Zenodo](https://doi.org/10.5281/zenodo.6338464)
 
