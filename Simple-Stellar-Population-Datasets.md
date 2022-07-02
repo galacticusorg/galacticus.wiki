@@ -109,7 +109,7 @@ The BPASS models of [Eldridge, Stanway et al. (2017)](https://ui.adsabs.harvard.
 
 ### v2.3
 
-The BPASS models of [Eldridge, Stanway et al. (2017)](https://ui.adsabs.harvard.edu/abs/2017PASA...34...58E), [Stanway &amp; Eldridge et al. (2018)](https://ui.adsabs.harvard.edu/abs/2018MNRAS.479...75S) and [Byrne et al. (2022, MNRAS in press)](https://ui.adsabs.harvard.edu/abs/2022MNRAS.512.5329B/abstract). Data was downloaded from [here](https://livewarwickac-my.sharepoint.com/personal/phsjaq_live_warwick_ac_uk/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fphsjaq%5Flive%5Fwarwick%5Fac%5Fuk%2FDocuments%2FBPASS%5Fv2%2E3%5Frelease&ga=1).
+The BPASS models of [Eldridge, Stanway et al. (2017)](https://ui.adsabs.harvard.edu/abs/2017PASA...34...58E), [Stanway &amp; Eldridge et al. (2018)](https://ui.adsabs.harvard.edu/abs/2018MNRAS.479...75S) and [Byrne et al. (2022, MNRAS in press)](https://ui.adsabs.harvard.edu/abs/2022MNRAS.512.5329B/abstract). Data was downloaded from [here](https://livewarwickac-my.sharepoint.com/:f:/g/personal/phsjaq_live_warwick_ac_uk/EljEErGiiqdMhfY7LVJqUnUBrX2f_rXh89I4lPxvc7LKnQ?e=l9qt5p).
 
 [Download from Zenodo](https://doi.org/10.5281/zenodo.6383329)
 
