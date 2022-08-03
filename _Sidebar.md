@@ -12,7 +12,7 @@
    * [Power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-Spectra)
    * [Warm dark matter power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-power-spectra)
    * [Dark matter only merger trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-only-merger-trees)
-      * [Subsampling of merger trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Subsampling-of-Merger-Tree-Branches)
+      * [Subsampling of merger tree branches](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Subsampling-of-Merger-Tree-Branches)
    * [Dark matter only subhalo evolution](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-subhalo-evolution)
    * [Solving the excursion set problem](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Solving-the-excursion-set-problem)
    * [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-Calculations)
