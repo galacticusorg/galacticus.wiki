@@ -33,4 +33,5 @@
 * [Large datasets](https://github.com/galacticusorg/galacticus/wiki/Large-Datasets)
     * [Simple Stellar Population Datasets](https://github.com/galacticusorg/galacticus/wiki/Simple-Stellar-Population-Datasets)
     * [Dust Compendium Datasets](https://github.com/galacticusorg/galacticus/wiki/Dust-Compendium-Datasets)
+* [Metrics](https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics)
 * [Benchmarks](https://galacticusorg.github.io/galacticus/dev/bench/)
