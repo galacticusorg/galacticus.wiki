@@ -36,3 +36,4 @@
 * [Metrics](https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics)
 * Benchmarks and Validation
     * [Dark matter only subhalos](https://galacticusorg.github.io/galacticus/dev/bench/darkMatterOnlySubhalos/)
+    * [Milky Way model](https://galacticusorg.github.io/galacticus/dev/bench/milkyWayModel)
