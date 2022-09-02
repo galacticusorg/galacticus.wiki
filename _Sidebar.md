@@ -29,6 +29,7 @@
 * [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
     * [Component not supported by ramPressureStripping class](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class)
 * [Contributing](https://github.com/galacticusorg/galacticus/wiki/Contributing)
+    * [Coding conventions](https://github.com/galacticusorg/galacticus/wiki/Coding-Conventions)
 * [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
 * [Large datasets](https://github.com/galacticusorg/galacticus/wiki/Large-Datasets)
     * [Simple Stellar Population Datasets](https://github.com/galacticusorg/galacticus/wiki/Simple-Stellar-Population-Datasets)
