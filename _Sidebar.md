@@ -35,6 +35,10 @@
     * [Simple Stellar Population Datasets](https://github.com/galacticusorg/galacticus/wiki/Simple-Stellar-Population-Datasets)
     * [Dust Compendium Datasets](https://github.com/galacticusorg/galacticus/wiki/Dust-Compendium-Datasets)
 * [Metrics](https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics)
-* Benchmarks and Validation
-    * [Dark matter only subhalos](https://galacticusorg.github.io/galacticus/dev/bench/darkMatterOnlySubhalos/)
-    * [Milky Way model](https://galacticusorg.github.io/galacticus/dev/bench/milkyWayModel)
+* Reference models
+    * Benchmarks and validation scores
+        * [Dark matter only subhalos](https://galacticusorg.github.io/galacticus/dev/bench/darkMatterOnlySubhalos/)
+        * [Milky Way model](https://galacticusorg.github.io/galacticus/dev/bench/milkyWayModel)
+    * Validation plots
+        * [Dark matter only subhalos](https://galacticusorg.github.io/galacticus/dev/valid/darkMatterOnlySubhalos/)
+        * [Milky Way model](https://galacticusorg.github.io/galacticus/dev/valid/milkyWayModel)
