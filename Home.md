@@ -49,6 +49,13 @@ unzip galacticus.zip
 unzip datasets.zip
 ```
 
+* download and unpack the [tools](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/tools.tar.bz2) that are needed at run-time:
+```
+cd datasets-master
+wget https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/tools.tar.bz2
+tar xvfj tools.tar.bz2
+```
+
 * download the [pre-compiled binary](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus.exe), put it inside the ```galacticus``` directory and give it executable permissions:
 
 ```
@@ -71,6 +78,10 @@ You can then run a quick test model using:
 ```
 ./galacticus.exe parameters/quickTest.xml
 ```
+
+#### Notes for WSL
+
+We have successfully run Galacticus on Windows using WSL (Windows Subsystem for Linux), version 2, but found that version 1 did not allow Galacticus to run successfully. Therefore, to run Galacticus on WSL you should check that you are running version 2 of WSL and, if necessary, upgrade to version 2. Details on how to do this are available [here](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
 
 ### Using a container
 
