@@ -17,6 +17,7 @@
    * [Solving the excursion set problem](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Solving-the-excursion-set-problem)
    * [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-Calculations)
    * [Instantaneous & Non-instantaneous recycling](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Instanteous-and-Non-Instantaneous-Recycling)
+   * [Computing Broadband Stellar Luminosities](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Computing-Broadband-Stellar-Luminosities)
    * [Postprocessing of stellar spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Postprocessing-of-Stellar-Spectra)
    * [Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)
    * [Generating Mock Catalogs with Lightcones](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones)
