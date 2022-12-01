@@ -13,7 +13,7 @@ gamma2=+0.059
 gamma3=+0.646
 ```
 
-The following figures show the resulting progenitor halo mass functions. Open circles correspond to individual [MultiDark](https://www.cosmosim.org/cms/documentation/projects/multidark-bolshoi-project/) Planck N-body or Caterpillar simulations. Yellow circles with red outlines and error bars show the results from the [PCH+](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.mergerTreeBranchingProbabilityPCHPlus) algorithm with the best-fit parameters given above, while small purple points with error bars show results from the original [PCH](http://adsabs.harvard.edu/abs/2008MNRAS.383..557P) algorithm. Gray shading shows regions excluded from the fitting procedure. 
+The following figures show the resulting progenitor halo mass functions. Open circles correspond to individual [MultiDark](https://www.cosmosim.org/cms/data/projects/multidark-bolshoi-project/) Planck N-body or Caterpillar simulations. Yellow circles with red outlines and error bars show the results from the [PCH+](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.mergerTreeBranchingProbabilityPCHPlus) algorithm with the best-fit parameters given above, while small purple points with error bars show results from the original [PCH](http://adsabs.harvard.edu/abs/2008MNRAS.383..557P) algorithm. Gray shading shows regions excluded from the fitting procedure. 
 
 [[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/progenitorMassFunctionBigMDPLM1Z0.png|alt=progenitorMassFunction]]
 
