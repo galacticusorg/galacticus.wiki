@@ -11,7 +11,7 @@ p=0.33112
 A=0.28990
 ```
 
-The following figure shows the resulting halo mass function. Each color corresponds to an individual [MultiDark](https://www.cosmosim.org/cms/documentation/projects/multidark-bolshoi-project/) Planck N-body simulation. Open circles with error bars show the N-body halo mass function. The lines indicate the [Sheth-Tormen](https://ui.adsabs.harvard.edu/abs/2002MNRAS.329...61S/abstract) model (these differ slightly for each simulation due to the different particle mass used in the model for the N-body mass uncertainty), with the small crosses on the lines indicating the bin-averaged value. The vertical dotted lines show the lowest mass bin used when fitting to each mass function.
+The following figure shows the resulting halo mass function. Each color corresponds to an individual [MultiDark](https://www.cosmosim.org/cms/data/projects/multidark-bolshoi-project/) Planck N-body simulation. Open circles with error bars show the N-body halo mass function. The lines indicate the [Sheth-Tormen](https://ui.adsabs.harvard.edu/abs/2002MNRAS.329...61S/abstract) model (these differ slightly for each simulation due to the different particle mass used in the model for the N-body mass uncertainty), with the small crosses on the lines indicating the bin-averaged value. The vertical dotted lines show the lowest mass bin used when fitting to each mass function.
 
 [[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/haloMassFunction.png|alt=haloMassFunction]]
 
