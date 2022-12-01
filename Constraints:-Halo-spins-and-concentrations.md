@@ -13,7 +13,7 @@ darkMatterProfileScaleVirialTheoremEnergyBoost  = 0.7970
 darkMatterProfileScaleVirialTheoremMassExponent = 2.1684
 ```
 
-The following figures show the resulting spin and concentration distribution functions. Open circles correspond to individual [MultiDark](https://www.cosmosim.org/cms/documentation/projects/multidark-bolshoi-project/) Planck N-body simulations. Yellow circles with red outlines and error bars show the results from the [Benson, Behrens, & Lu (2020)](https://ui.adsabs.harvard.edu/abs/2020MNRAS.496.3371B) and [Johnson, Benson, & Grin (2021)](https://ui.adsabs.harvard.edu/abs/2021ApJ...908...33J) algorithms with the best-fit parameters given above. 
+The following figures show the resulting spin and concentration distribution functions. Open circles correspond to individual [MultiDark](https://www.cosmosim.org/cms/data/projects/multidark-bolshoi-project/) Planck N-body simulations. Yellow circles with red outlines and error bars show the results from the [Benson, Behrens, & Lu (2020)](https://ui.adsabs.harvard.edu/abs/2020MNRAS.496.3371B) and [Johnson, Benson, & Grin (2021)](https://ui.adsabs.harvard.edu/abs/2021ApJ...908...33J) algorithms with the best-fit parameters given above. 
 
 [[https://raw.githubusercontent.com/wiki/galacticusorg/galacticus/spinDistributionVSMDPL.png|alt=spinDistributionFunction]]
 
