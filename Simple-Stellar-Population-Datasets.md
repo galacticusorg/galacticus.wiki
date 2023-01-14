@@ -2,7 +2,7 @@ This pages provides links to several datasets containing tabulations of stellar 
 
 ## Bruzual &amp; Charlot (2003)
 
-Models from [Bruzual &amp; Charlot (2003; MNRAS; 344; 1000)](http://adsabs.harvard.edu/abs/2003MNRAS.344.1000B). Data was downloaded from [http://www2.iap.fr/users/charlot/bc2003/](http://www2.iap.fr/users/charlot/bc2003/).
+Models from [Bruzual &amp; Charlot (2003; MNRAS; 344; 1000)](http://adsabs.harvard.edu/abs/2003MNRAS.344.1000B). Data was downloaded from [http://www.bruzual.org/bc03/Original_version_2003/](http://www.bruzual.org/bc03/Original_version_2003/).
 
 [Download from Zenodo](https://doi.org/10.5281/zenodo.6338452)
 
