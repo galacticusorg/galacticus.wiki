@@ -1,8 +1,7 @@
 <ul>
-  <li>
-    <details><summary>Installation</summary>
-      <ul>
-	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source">Installation from source</a>
+  <li><details><summary>Installation</summary>
+	<ul>
+	  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source">Installation from source</a>
 	  <ul>
 	    <li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS">Installation from source on MacOS</a></li>
 	    <li><a href="https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS">Using Pre-compiled Binaries on MacOS</a></li>
@@ -11,11 +10,11 @@
 	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus">Containerized Galacticus</a></li>
 	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Advanced-Compilation-Options">Advanced compilation options</a></li>
 	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Verions-and-Releases">Versions and releases</a>	</li>
-      </ul>
+    </ul>
     </details>
   </li>
   <li><a href="https://github.com/galacticusorg/galacticus/wiki/Python-interface-(experimental)">Python interface (experimental)</a></li>
-  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorials">Tutorials</a>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorials">Tutorials</summary></a>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function">Dark matter halo mass function</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-halo-mass-function">Warm dark matter halo mass function</a></li>
@@ -34,6 +33,7 @@
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters">Constraining Galacticus parameters</a></li>
     </ul>
   </li>
+  </details>
   <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints">Constraints</a>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-halo-mass-function">Dark matter halo mass function</a></li>
