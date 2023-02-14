@@ -43,25 +43,28 @@
     </ul>
   </details>
   </li>
-  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting">Troubleshooting</a>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting">Troubleshooting</a></summary>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class">Component not supported by ramPressureStripping class</a></li>
     </ul>
+	</details>
   </li>
-  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Contributing">Contributing</a>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Contributing">Contributing</a></summary>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Coding-Conventions">Coding conventions</a></li>
     </ul>
+	</details>
   </li>
-  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format">Merger tree file format</a></li>
-  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Large-Datasets">Large datasets</a>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format">Merger tree file format</a></summary></details></li>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Large-Datasets">Large datasets</a></summary>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Simple-Stellar-Population-Datasets">Simple Stellar Population Datasets</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Dust-Compendium-Datasets">Dust Compendium Datasets</a></li>
     </ul>
+	</details>
   </li>
-  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics">Metrics</a></li>
-  <li>Reference models
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics">Metrics</a></summary></details></li>
+  <li><details><summary>Reference models</summary>
     <ul>
       <li>Benchmarks and validation scores
 	<ul>
@@ -76,5 +79,6 @@
 	</ul>
       </li>
     </ul>
+	</details>
   </li>
 </ul>
