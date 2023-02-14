@@ -1,45 +1,79 @@
-* Installation
-   * [Installation from source](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source)
-      * [Installation from source on MacOS](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS)
-      * [Using Pre-compiled Binaries on MacOS](https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS)
-   * [Containerized Galacticus](https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus)
-   * [Advanced compilation options](https://github.com/galacticusorg/galacticus/wiki/Advanced-Compilation-Options)
-   * [Versions and releases](https://github.com/galacticusorg/galacticus/wiki/Verions-and-Releases)
-* [Python interface (experimental)](https://github.com/galacticusorg/galacticus/wiki/Python-interface-(experimental))
-* [Tutorials](https://github.com/galacticusorg/galacticus/wiki/Tutorials)
-   * [Dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function)
-   * [Warm dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-halo-mass-function)
-   * [Power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-Spectra)
-   * [Warm dark matter power spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-power-spectra)
-   * [Dark matter only merger trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-only-merger-trees)
-      * [Subsampling of merger tree branches](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Subsampling-of-Merger-Tree-Branches)
-   * [Dark matter only subhalo evolution](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-subhalo-evolution)
-   * [Solving the excursion set problem](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Solving-the-excursion-set-problem)
-   * [Reionization calculations](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-Calculations)
-   * [Instantaneous & Non-instantaneous recycling](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Instanteous-and-Non-Instantaneous-Recycling)
-   * [Computing Broadband Stellar Luminosities](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Computing-Broadband-Stellar-Luminosities)
-   * [Postprocessing of stellar spectra](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Postprocessing-of-Stellar-Spectra)
-   * [Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)
-   * [Generating Mock Catalogs with Lightcones](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones)
-   * [Constraining Galacticus parameters](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters)
-* [Constraints](https://github.com/galacticusorg/galacticus/wiki/Constraints)
-   * [Dark matter halo mass function](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-halo-mass-function)
-   * [Dark matter halo progenitor mass functions](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-progenitor-halo-mass-functions)
-   * [Halo spins and concentrations](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Halo-spins-and-concentrations)
-   * [Baryonic physics](https://github.com/galacticusorg/galacticus/wiki/Constraints:-Baryonic-Physics)
-* [Troubleshooting](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting)
-    * [Component not supported by ramPressureStripping class](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class)
-* [Contributing](https://github.com/galacticusorg/galacticus/wiki/Contributing)
-    * [Coding conventions](https://github.com/galacticusorg/galacticus/wiki/Coding-Conventions)
-* [Merger tree file format](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)
-* [Large datasets](https://github.com/galacticusorg/galacticus/wiki/Large-Datasets)
-    * [Simple Stellar Population Datasets](https://github.com/galacticusorg/galacticus/wiki/Simple-Stellar-Population-Datasets)
-    * [Dust Compendium Datasets](https://github.com/galacticusorg/galacticus/wiki/Dust-Compendium-Datasets)
-* [Metrics](https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics)
-* Reference models
-    * Benchmarks and validation scores
-        * [Dark matter only subhalos](https://galacticusorg.github.io/galacticus/dev/bench/darkMatterOnlySubhalos/)
-        * [Milky Way model](https://galacticusorg.github.io/galacticus/dev/bench/milkyWayModel)
-    * Validation plots
-        * [Dark matter only subhalos](https://galacticusorg.github.io/galacticus/dev/valid/darkMatterOnlySubhalos/)
-        * [Milky Way model](https://galacticusorg.github.io/galacticus/dev/valid/milkyWayModel)
+<ul>
+  <li>
+    <details><summary>Installation</summary>
+      <ul>
+	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source">Installation from source</a>
+	  <ul>
+	    <li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS">Installation from source on MacOS</a></li>
+	    <li><a href="https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS">Using Pre-compiled Binaries on MacOS</a></li>
+	  </ul>
+	</li>
+	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus">Containerized Galacticus</a></li>
+	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Advanced-Compilation-Options">Advanced compilation options</a></li>
+	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Verions-and-Releases">Versions and releases</a>	</li>
+      </ul>
+    </details>
+  </li>
+  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Python-interface-(experimental)">Python interface (experimental)</a></li>
+  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorials">Tutorials</a>
+    <ul>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function">Dark matter halo mass function</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-halo-mass-function">Warm dark matter halo mass function</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-Spectra">Power spectra</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-power-spectra">Warm dark matter power spectra</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-only-merger-trees">Dark matter only merger trees</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Subsampling-of-Merger-Tree-Branches">Subsampling of merger tree branches</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-subhalo-evolution">Dark matter only subhalo evolution</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Solving-the-excursion-set-problem">Solving the excursion set problem</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Reionization-Calculations">Reionization calculations</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Instanteous-and-Non-Instantaneous-Recycling">Instantaneous & Non-instantaneous recycling</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Computing-Broadband-Stellar-Luminosities">Computing Broadband Stellar Luminosities</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Postprocessing-of-Stellar-Spectra">Postprocessing of stellar spectra</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees">Using N-body Merger Trees</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones">Generating Mock Catalogs with Lightcones</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters">Constraining Galacticus parameters</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints">Constraints</a>
+    <ul>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-halo-mass-function">Dark matter halo mass function</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-progenitor-halo-mass-functions">Dark matter halo progenitor mass functions</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Halo-spins-and-concentrations">Halo spins and concentrations</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Baryonic-Physics">Baryonic physics</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting">Troubleshooting</a>
+    <ul>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class">Component not supported by ramPressureStripping class</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Contributing">Contributing</a>
+    <ul>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Coding-Conventions">Coding conventions</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format">Merger tree file format</a></li>
+  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Large-Datasets">Large datasets</a>
+    <ul>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Simple-Stellar-Population-Datasets">Simple Stellar Population Datasets</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Dust-Compendium-Datasets">Dust Compendium Datasets</a></li>
+    </ul>
+  </li>
+  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics">Metrics</a></li>
+  <li>Reference models
+    <ul>
+      <li>Benchmarks and validation scores
+	<ul>
+          <li><a href="https://galacticusorg.github.io/galacticus/dev/bench/darkMatterOnlySubhalos/">Dark matter only subhalos</a></li>
+          <li><a href="https://galacticusorg.github.io/galacticus/dev/bench/milkyWayModel">Milky Way model</a></li>
+	</ul>
+      </li>
+      <li>Validation plots
+	<ul>
+          <li><a href="https://galacticusorg.github.io/galacticus/dev/valid/darkMatterOnlySubhalos/">Dark matter only subhalos</a></li>
+          <li><a href="https://galacticusorg.github.io/galacticus/dev/valid/milkyWayModel">Milky Way model</a></li>
+	</ul>
+      </li>
+    </ul>
+  </li>
+</ul>
