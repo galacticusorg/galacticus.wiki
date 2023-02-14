@@ -34,6 +34,12 @@
     </ul>
   </details>
   </li>
+  <li><details><summary>How Galacticus works</summary>
+    <ul>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/How-Galacticus-Evolves-Halos-and-Galaxies">How Galacticus Evolves Halos and Galaxies</a></li>
+    </ul>
+  </details>
+  </li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints">Constraints</a></summary>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-halo-mass-function">Dark matter halo mass function</a></li>
