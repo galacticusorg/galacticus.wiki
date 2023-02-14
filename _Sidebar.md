@@ -13,7 +13,7 @@
     </ul>
     </details>
   </li>
-  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Python-interface-(experimental)">Python interface (experimental)</a></li>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Python-interface-(experimental)">Python interface (experimental)</a></summary></details></li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorials">Tutorials</summary></a>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function">Dark matter halo mass function</a></li>
