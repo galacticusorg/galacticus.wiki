@@ -1,4 +1,5 @@
-
+Galacticus evolves halos and galaxies using its "evolver engine", which works by applying various "operators" to the "components" which make up a halo/galaxy system. Here's a schematic - click[^1] on any item for more details.
+[^1]: You may have to middle-click to make this work.
 
 ```mermaid
 flowchart LR
