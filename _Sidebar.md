@@ -32,15 +32,16 @@
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones">Generating Mock Catalogs with Lightcones</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters">Constraining Galacticus parameters</a></li>
     </ul>
-  </li>
   </details>
-  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints">Constraints</a>
+  </li>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints">Constraints</a></summary>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-halo-mass-function">Dark matter halo mass function</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Dark-matter-progenitor-halo-mass-functions">Dark matter halo progenitor mass functions</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Halo-spins-and-concentrations">Halo spins and concentrations</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Constraints:-Baryonic-Physics">Baryonic physics</a></li>
     </ul>
+  </details>
   </li>
   <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting">Troubleshooting</a>
     <ul>
