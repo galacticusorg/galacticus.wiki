@@ -31,7 +31,7 @@ $$
 
 # Components
 
-The variables highlighted in red represent physical quantities - in this case the masses of stars and ISM in the galaxy. These are provided by a "[_component_](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#sec.components)" (e.g. a galactic disk) in Galacticus.
+The variables highlighted in red represent physical quantities - in this case the masses of stars and ISM in the galaxy. These are provided by a "[_component_](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#sec.Components)" (e.g. a galactic disk) in Galacticus.
 
 # Operators
 
@@ -39,8 +39,8 @@ The operators highlighted in magenta represent a physical process - in this case
 
 # Functions
 
-The function highlighted in blue represents the actual physics of that process - in this case it describes the rate of star formation. Such functions in Galacticus are provided by numerous different [`functionClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.functionClass) objects - e.g. [`starFormationRateDisksClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.starFormationRate) in the case of star formation rates in galaxy disks.
+The function highlighted in blue represents the actual physics of that process - in this case it describes the rate of star formation. Such functions in Galacticus are provided by numerous different [`functionClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Development.pdf#class.functionClass) objects - e.g. [`starFormationRateDisksClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.starFormationRateDisks) in the case of star formation rates in galaxy disks.
 
 # Engine
 
-Galacticus' evolver engine works by applying a set of  [`nodeOperatorClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.nodeOperator) objects to each node in a merger tree in turn - gradually evolving the components in that node forward in time in accordance with the physical processes described by those  [`nodeOperatorClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.nodeOperator) objects. The engine consists of the [`mergerTreeEvolverClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.mergerTreeEvolverClass) and [`mergerTreeNodeEvolverClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.mergerTreeNodeEvolverClass) classes.
+Galacticus' evolver engine works by applying a set of  [`nodeOperatorClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.nodeOperator) objects to each node in a merger tree in turn - gradually evolving the components in that node forward in time in accordance with the physical processes described by those  [`nodeOperatorClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.nodeOperator) objects. The engine consists of the [`mergerTreeEvolverClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.mergerTreeEvolver) and [`mergerTreeNodeEvolverClass`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.mergerTreeNodeEvolver) classes.
