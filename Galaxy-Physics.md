@@ -28,4 +28,5 @@ flowchart TB
     SpheroidISM -- SNe-driven outflow --> CGM
     DiskISM -- SNe-driven outflow --> IGM
     SpheroidISM -- SNe-driven outflow --> IGM
+    SpheroidISM -- AGN-driven outflow --> IGM
 ```
