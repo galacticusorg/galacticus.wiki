@@ -21,8 +21,8 @@ flowchart LR
     DiskISM -- star formation --> DiskStars
     DiskStars -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.stellarPopulationProperties' style='text-decoration: none'>recycling</a>| DiskISM
     SpheroidISM -- star formation --> SpheroidStars
-    SpheroidStars -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.stellarPopulationProperties'>recycling</a>| SpheroidISM
-    Disk -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.galacticDynamicsBarInstability'>instability</a>| Spheroid
+    SpheroidStars -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.stellarPopulationProperties' style='text-decoration: none'>recycling</a>| SpheroidISM
+    Disk -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.galacticDynamicsBarInstability' style='text-decoration: none'>instability</a>| Spheroid
     DiskISM -- outflow --> Environment
     SpheroidISM -- outflow --> Environment
 ```
