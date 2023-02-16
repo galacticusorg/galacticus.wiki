@@ -1,32 +1,28 @@
 Below is a flowchart indicating the physical components and processes that typically occur in the evolution of a galaxy in Galacticus. (Galacticus is highly modular - many different components and processes can be included and excluded - this is intended just as a typical example.)
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph Disk
      direction TB
      DiskISM[ISM]
      DiskStars[Stars]
     end
     subgraph Spheroid
-     direction TB
+     direction LR
      SpheroidISM[ISM]
      SpheroidStars[Stars]
     end
-    IGM
-    CGM
-    SMBH
-    IGM -- accretion --> CGM
+    subgraph Environment
+     direction LR
+     CGM
+     IGM
+    end
     CGM -- cooling --> DiskISM
-    CGM -- accretion --> SMBH
-    CGM -- reincorporation --> CGM
-    CGM -- AGN-driven outflow --> IGM
     DiskISM -- star formation --> DiskStars
+    DiskStars -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.stellarPopulationProperties' style='text-decoration: none'>recycling</a>| DiskISM
     SpheroidISM -- star formation --> SpheroidStars
-    Disk -- instability --> Spheroid
-    SpheroidISM -- accretion --> SMBH
-    DiskISM -- SNe-driven outflow --> CGM
-    SpheroidISM -- SNe-driven outflow --> CGM
-    DiskISM -- SNe-driven outflow --> IGM
-    SpheroidISM -- SNe-driven outflow --> IGM
-    SpheroidISM -- AGN-driven outflow --> IGM
+    SpheroidStars -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.stellarPopulationProperties'>recycling</a>| SpheroidISM
+    Disk -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.galacticDynamicsBarInstability'>instability</a>| Spheroid
+    DiskISM -- outflow --> Environment
+    SpheroidISM -- outflow --> Environment
 ```
