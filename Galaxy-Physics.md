@@ -17,7 +17,7 @@ flowchart LR
      CGM
      IGM
     end
-    CGM -- cooling --> DiskISM
+    CGM ->|<a href='https://github.com/galacticusorg/galacticus/wiki/CGM-Cooling-Physics' style='text-decoration: none'>cooling</a>| DiskISM
     DiskISM -- star formation --> DiskStars
     DiskStars -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.stellarPopulationProperties' style='text-decoration: none'>recycling</a>| DiskISM
     SpheroidISM -- star formation --> SpheroidStars
