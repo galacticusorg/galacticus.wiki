@@ -37,6 +37,7 @@
   <li><details><summary>How Galacticus works</summary>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/How-Galacticus-Evolves-Halos-and-Galaxies">How Galacticus Evolves Halos and Galaxies</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galaxy-Physics">Galaxy Physics Flowchart</a></li>
     </ul>
   </details>
   </li>
