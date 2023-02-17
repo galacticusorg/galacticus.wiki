@@ -42,6 +42,7 @@
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galaxy-Physics">Galaxy Physics Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galaxy-Physics">CGM Physics Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Supermassive-Black-Hole-Physics">SMBH Physics Flowchart</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Subhalo-Evolution-Physics">Subhalo Evolution Flowchart</a></li>
     </ul>
   </details>
   </li>
