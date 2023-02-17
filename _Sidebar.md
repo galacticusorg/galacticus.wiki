@@ -37,6 +37,7 @@
   <li><details><summary>How Galacticus works</summary>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Structure-Formation-Physics">Structure Formation Flowchart</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-Building">Merger Tree Building Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/How-Galacticus-Evolves-Halos-and-Galaxies">How Galacticus Evolves Halos and Galaxies</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galaxy-Physics">Galaxy Physics Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galaxy-Physics">CGM Physics Flowchart</a></li>
