@@ -23,6 +23,6 @@ flowchart LR
     SpheroidISM -->|<a href='https://github.com/galacticusorg/galacticus/wiki/Star-Formation-Physics' style='text-decoration: none'>star formation</a>| SpheroidStars
     SpheroidStars -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.stellarPopulationProperties' style='text-decoration: none'>recycling</a>| SpheroidISM
     Disk -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.galacticDynamicsBarInstability' style='text-decoration: none'>instability</a>| Spheroid
-    DiskISM -- outflow --> Environment
-    SpheroidISM -- outflow --> Environment
+    DiskISM -->|<a href='https://github.com/galacticusorg/galacticus/wiki/Outflow-Physics' style='text-decoration: none'>outflow</a>| Environment
+    SpheroidISM -->|<a href='https://github.com/galacticusorg/galacticus/wiki/Outflow-Physics' style='text-decoration: none'>outflow</a>| Environment
 ```
