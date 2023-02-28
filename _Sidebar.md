@@ -42,6 +42,7 @@
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galaxy-Physics">Galaxy Physics Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/CGM-Cooling-Physics">CGM Cooling Physics Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Star-Formation-Physics">Star Formation Physics Flowchart</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Outflow-Physics">Outflow Physics Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galactic-Structure-Physics">Galactic Structure Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Galaxy-Physics">CGM Physics Flowchart</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Supermassive-Black-Hole-Physics">SMBH Physics Flowchart</a></li>
