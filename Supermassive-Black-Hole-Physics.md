@@ -3,7 +3,7 @@ Below is a flowchart indicating the physical components and processes that typic
 ```mermaid
 flowchart LR
     IGM
-    CGM
+    CGM[<a href='https://github.com/galacticusorg/galacticus/wiki/CGM-Physics' style='text-decoration: none'>CGM</a>]
     Spheroid
     Disk[Accretion disk]
     SMBH
