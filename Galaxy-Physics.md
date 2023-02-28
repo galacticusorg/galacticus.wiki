@@ -14,7 +14,7 @@ flowchart LR
     end
     subgraph Environment
      direction LR
-     CGM
+     CGM[<a href='https://github.com/galacticusorg/galacticus/wiki/CGM-Physics' style='text-decoration: none'>CGM</a>]
      IGM
     end
     CGM -->|<a href='https://github.com/galacticusorg/galacticus/wiki/CGM-Cooling-Physics' style='text-decoration: none'>cooling</a>| DiskISM
