@@ -8,7 +8,7 @@ flowchart LR
 	Galaxy
 	IGM -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.accretionHalo' style='text-decoration: none'>accretion</a>| CGM
 	Outflowed -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.hotHaloOutflowReincorporation' style='text-decoration: none'>reincorportation</a>| CGM
-	CGM -- cooling --> Galaxy
+	CGM -->|<a href='https://github.com/galacticusorg/galacticus/wiki/CGM-Cooling-Physics' style='text-decoration: none'>cooling</a>| Galaxy
 	Galaxy -- outflow --> Outflowed
 	Galaxy -- outflow --> IGM
 ```
