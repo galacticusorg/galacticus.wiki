@@ -9,7 +9,7 @@ The following instructions show how to run Galacticus using a Docker container.
 * Pre-requisite: you must have a [Docker](https://www.docker.com/) engine installed and running on your system
 
 * Download the Galacticus image from the DockerHub repository:
-  * `docker pull galacticusorg/galacticus:latest`
+  * `docker pull ghcr.io/galacticusorg/galacticus:latest`
   
 * Start a container from the image:
   * `docker run --rm --name galacticus -it galacticusorg/galacticus:latest bash`
