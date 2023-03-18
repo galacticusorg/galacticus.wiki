@@ -95,7 +95,7 @@ Docker images can be built locally following the instructions [here](https://git
 
 Docker images can be exported as follows:
 ```
-sudo docker pull galacticusorg/buildenv
+sudo docker pull ghcr.io/galacticusorg/buildenv:latest
 sudo docker run --name buildenvV1.0.0 galacticusorg/buildenv
 sudo docker export --output="/home/abensonca/Scratch/galacticusorg_buildenv_v1.0.0.tar" buildenvV1.0.0
 sudo docker stop buildenvV1.0.0
