@@ -20,7 +20,7 @@ Dust is distributed in the disk, and follows exponential profiles in both radial
 * [_R_<sub>V</sub>=4.0](https://doi.org/10.5281/zenodo.6335545)
 * [_R_<sub>V</sub>=5.5](https://doi.org/10.5281/zenodo.6335642)
 
-## Kim, Martin, and Hendry (1994) (2003) grains
+## Kim, Martin, and Hendry (1994) grains
 
 Dust grain properties are taken from [Kim, Martin, and Hendry (1994)](http://adsabs.harvard.edu/abs/1994ApJ...422..164K), specifically their model with with _R_<sub>V</sub>=3.1 and either a full scattering calculation or Henyey-Greenstein scattering.
 
