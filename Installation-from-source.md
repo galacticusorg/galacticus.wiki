@@ -161,6 +161,18 @@ make -j8 Galacticus.exe
 ```
 will use up to 8 simultaneous jobs while building Galacticus - if your machine has sufficient cores you can use an even larger number.
 
+## Download required datasets
+
+Download and unpack the datasets needed at runtime:
+```
+wget https://github.com/galacticusorg/datasets/archive/master.zip -O datasets.zip
+unzip datasets.zip
+```
+and set the `GALACTICUS_DATA_PATH` environment variable to the path to these datasets, e.g.:
+```
+export GALACTICUS_DATA_PATH=/path/to/datasets/folder
+```
+
 ## Running a minimal example ##
 
 A simple test example can be run using:
