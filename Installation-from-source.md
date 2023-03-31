@@ -76,6 +76,9 @@ make install
 ```
 * BLAS:triangular_flag_on_post:
 ```
+wget http://www.netlib.org/blas/blas-3.11.0.tgz
+tar -vxzf blas-3.11.0.tgz
+cd BLAS-3.11.0
 make
 cp -f blas_LINUX.a $INSTALL_PATH/lib/libblas.a
 ```
@@ -162,7 +165,7 @@ will use up to 8 simultaneous jobs while building Galacticus - if your machine h
 
 A simple test example can be run using:
 ```
-./Galacticus.exe parameters/quickParameters.xml
+./Galacticus.exe parameters/quickTest.xml
 ```
 
 If successful a ```galacticus.hdf5``` file will be produced containing a small number of galaxies.
