@@ -12,7 +12,7 @@ Throughout these instructions it is assumed that libraries and other tools neede
 
 ## Compilers ##
 
-Galacticus is usually built using the GCC compiler. Currently a very recent version of GCC is needed to support the Fortran 2003/2008 features which Galacticus uses. It is recommended to use [GCC 10.0](https://gcc.gnu.org/gcc-10/criteria.html) - earlier versions contain compiler bugs which will prevent Galacticus from being compiled. Currently, GCC 10.0 should be compiled from source, as follows:
+Galacticus is usually built using the GCC compiler. Currently a very recent version of GCC is needed to support the Fortran 2003/2008 features which Galacticus uses. It is recommended to use [GCC 12](https://gcc.gnu.org/gcc-12/criteria.html) - earlier versions contain compiler bugs which will prevent Galacticus from being compiled. Currently, GCC 12 should be compiled from source, as follows:
 
 
 ```
@@ -31,7 +31,12 @@ The `-j8` in the last two commands will use 8 cores to build GCC - if you have f
 
 ## Libraries ##
 
-There are several required (and some optional) libraries needed for Galacticus. The lists below give the preferred version for each library. The HDF5, and FoX libraries should be compiled using the same version of GCC as used to compile Galacticus to ensure module file compatibility - instructions are given for these libraries, and ```$INSTALL_PATH``` should be added to the start of your ```PATH``` environment variable to ensure that the correct GCC is used.
+There are several required (and some optional) libraries needed for Galacticus. The lists below give the preferred version for each library. The HDF5, and FoX libraries should be compiled using the same version of GCC as used to compile Galacticus to ensure module file compatibility - instructions are given for these libraries, and ```$INSTALL_PATH``` should be added to the start of your ```PATH``` and `LD_LIBRARY_PATH` environment variables to ensure that the correct GCC is used, for example:
+```
+export PATH=$INSTALL_PATH/bin:$PATH
+export LD_LIBRARY_PATH=$INSTALL_PATH/lib64:$INSTALL_PATH/lib:$LD_LIBRARY_PATH
+```
+
 
 ### Required ###
 
