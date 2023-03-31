@@ -16,18 +16,18 @@ Galacticus is usually built using the GCC compiler. Currently a very recent vers
 
 
 ```
-wget https://bigsearcher.com/mirrors/gcc/snapshots/10-20200126/gcc-10-20200126.tar.xz
-tar xvf gcc-10-20200126.tar.xz
-cd gcc-10-20200126
+wget https://bigsearcher.com/mirrors/gcc/snapshots/12-20210426/gcc-12-20210426.tar.xz
+tar xvf gcc-12-20210426.tar.xz
+cd gcc-12-20210426
 ./contrib/download_prerequisites
 cd..
-mkdir gcc-10-20200126-build
-cd gcc-10-20200126-build
+mkdir gcc-12-20210426-build
+cd gcc-12-20210426-build
 ../gcc/configure --prefix=$INSTALL_PATH --enable-languages=c,c++,fortran --disable-multilib
-make
-make install
+make -j8
+make -j8 install
 ```
-
+The `-j8` in the last two commands will use 8 cores to build GCC - if you have fewer or more cores you can change this number as appropriate - the more cores you use the faster the build will happen.
 
 ## Libraries ##
 
