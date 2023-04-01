@@ -56,6 +56,15 @@ make
 make check
 make install
 ```
+* zlib [v1.2.13](https://zlib.net/zlib-1.2.13.tar.gz)
+```
+wget https://zlib.net/zlib-1.2.13.tar.gz
+tar -vxzf zlib-1.2.13.tar.gz
+cd zlib-1.2.13
+./configure --prefix=$INSTALL_PATH
+make
+make install
+```
 * HDF5 [v1.8.20](https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.20/src/hdf5-1.8.20.tar.gz)
 ```
 wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.20/src/hdf5-1.8.20.tar.gz
