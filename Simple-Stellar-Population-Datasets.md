@@ -15,7 +15,7 @@ Models from [Bruzual &amp; Charlot (2003; MNRAS; 344; 1000)](http://adsabs.harva
 
 ### v2.0.0
 
-The BPASS models of [Eldridge &amp; Stanway (2012, MNRAS, 419, 479)](http://adsabs.harvard.edu/abs/2012MNRAS.419..479E); [Eldridge, Langer &amp; Tout (2011, MNRAS, 414, 3501)](http://adsabs.harvard.edu/abs/2011MNRAS.414.3501E); [Eldridge &amp; Stanway (2009, MNRAS, 400, 1019)](http://adsabs.harvard.edu/abs/2009MNRAS.400.1019E); [Eldridge, Izzard &amp; Tout (2008, MNRAS, 384, 1109)](http://adsabs.harvard.edu/abs/2008MNRAS.384.1109E). Data was downloaded from [https://drive.google.com/open?id=0B7vqPPPgOdtIfjUtb3RsV2JUOTFFX29WV1FZNURPMHAxTEtZQjhJOGtyNXZUTTNVSzFZazQ](https://drive.google.com/open?id=0B7vqPPPgOdtIfjUtb3RsV2JUOTFFX29WV1FZNURPMHAxTEtZQjhJOGtyNXZUTTNVSzFZazQ).
+The BPASS models of [Eldridge &amp; Stanway (2012, MNRAS, 419, 479)](http://adsabs.harvard.edu/abs/2012MNRAS.419..479E); [Eldridge, Langer &amp; Tout (2011, MNRAS, 414, 3501)](http://adsabs.harvard.edu/abs/2011MNRAS.414.3501E); [Eldridge &amp; Stanway (2009, MNRAS, 400, 1019)](http://adsabs.harvard.edu/abs/2009MNRAS.400.1019E); [Eldridge, Izzard &amp; Tout (2008, MNRAS, 384, 1109)](http://adsabs.harvard.edu/abs/2008MNRAS.384.1109E). Data was downloaded from the now defunct Google drive link  `https://drive.google.com/open?id=0B7vqPPPgOdtIfjUtb3RsV2JUOTFFX29WV1FZNURPMHAxTEtZQjhJOGtyNXZUTTNVSzFZazQ`.
 
 [Download from Zenodo](https://doi.org/10.5281/zenodo.6338458)
 
