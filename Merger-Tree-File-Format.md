@@ -536,8 +536,8 @@ tree forests.
           (0): 0
           }
        }
-       DATASET "descendentIndex" {
-       COMMENT "The index of each descendent node."
+       DATASET "descendantIndex" {
+       COMMENT "The index of each descendant node."
           DATATYPE  H5T_STD_I64LE
           DATASPACE  SIMPLE { ( <nodeCount> ) / ( <nodeCount> ) }
        }
@@ -661,8 +661,8 @@ group.
     `time` datasets is required, since they are simply
     related, but multiple *can* be present);
 
-`descendentIndex`: The `nodeIndex` of the descendent of this node in the
-    merger tree, or -1 if there is no descendent;
+`descendantIndex`: The `nodeIndex` of the descendant of this node in the
+    merger tree, or -1 if there is no descendant;
 
 `halfMassRadius`: The radius containing half the mass of the node;
 
@@ -710,15 +710,15 @@ group.
     the particle associated with this node;
 
 Note that, internally,  uses a different naming convention for the links
-between nodes. Specifically, an isolated node’s descendent is known as
+between nodes. Specifically, an isolated node’s descendant is known as
 its parent, while a satellite node’s host is also referred to as the
 parent. By default,  will output a `parentIndex` dataset,
-which therefore specifies either the descendent or host, depending on
+which therefore specifies either the descendant or host, depending on
 whether the node in question is isolated or not. To additionally output
-information which matches the use of “descendent” and “host” in these
+information which matches the use of “descendant” and “host” in these
 merger tree files, set both of the input parameters and to
 `true`. This will result in the output of two additional
-datasets, `descendentIndex` and `hostIndex` which
+datasets, `descendantIndex` and `hostIndex` which
 correspond to the definitions used in the merger tree file.
 
 Forest Index Group
@@ -780,15 +780,15 @@ it contains one group for each tree in the file, named
 the ID of the forest. Each of these groups should contain a set of
 scalar references to the sections of the datasets in the
 `forestHalos` group to which this forest corresponds. For
-example, the `descendentIndex` reference for the forest with
+example, the `descendantIndex` reference for the forest with
 ID number 89 would be as follows:
 
     GROUP "forests/forest89" {
-       DATASET "descendentIndex" {
+       DATASET "descendantIndex" {
           DATATYPE  H5T_REFERENCE
           DATASPACE  SCALAR
           DATA {
-             DATASET /forestHalos/descendentIndex {(<indexBegin>)-(<indexEnd>)}
+             DATASET /forestHalos/descendantIndex {(<indexBegin>)-(<indexEnd>)}
           }
        }
     }
