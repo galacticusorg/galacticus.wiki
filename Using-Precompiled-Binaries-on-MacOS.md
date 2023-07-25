@@ -49,3 +49,7 @@ export GALACTICUS_DATA_PATH=~/Galacticus/datasets
 cd ~/Galacticus/galacticus
 ./Galacticus_MacOS.exe parameters/quickTest.xml
 ```
+
+## Debugging
+
+If you run into problems using Galacticus under MacOS it can be useful to download the [debug symbols](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/debugSymbolsMacOS.zip) (and unpack them into the same folder as your `Galacticus.exe` executable) to allow backtrace information to be generated.
