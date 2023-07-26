@@ -70,7 +70,7 @@ tar xvfz fftw-3.3.4.tar.gz
 cd fftw-3.3.4
 F77=gfortran-11.2 CC=gcc-11.2 ./configure --prefix=/usr/local
 make -j4
-make install
+sudo make install
 ```
 
 ## Install ANN
@@ -99,7 +99,12 @@ sudo port install guile18
 ## Install libmatheval
 
 ```
-sudo port install libmatheval
+curl -L https://github.com/galacticusorg/libmatheval/releases/download/latest/libmatheval-1.1.12.tar.gz --output libmatheval-1.1.12.tar.gz
+tar xvfz libmatheval-1.1.12.tar.gz
+cd libmatheval-1.1.12
+CC=gcc-11.2 ./configure --prefix=/usr/local
+make -j4
+sudo make install
 ```
 
 ## Install CPAN

@@ -100,7 +100,7 @@ The following libraries are optional. Galacticus will detect them at build time 
     * Used only for calculations related to survey geometries - unless you know for sure that you want to do such calculations with Galacticus you do not need to install FFTW
 * ann:triangular_flag_on_post: [v1.1.2](http://www.cs.umd.edu/~mount/ANN/Files/1.1.2/ann_1.1.2.tar.gz)
     * Used only for analysis of N-body point data and when using MCMC chain posteriors as priors on parameters - if you don't plan to do either of these you do not need to install ann.
-* matheval:triangular_flag_on_post: [v1.1.11](https://ftp.gnu.org/gnu/libmatheval/libmatheval-1.1.11.tar.gz)
+* matheval:triangular_flag_on_post: [v1.1.12](https://github.com/galacticusorg/libmatheval/releases/download/latest/libmatheval-1.1.12.tar.gz)
     * Used only for evaluating of derived parameter expressions when performing simulations of the model posterior - if you don't plan to do this you do not need to install matheval
 
 ## Perl modules ##

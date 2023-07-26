@@ -84,7 +84,7 @@ The `fb96dd63391b52e801e8c1059e6ece2ca433efd6` in the above is the Git revision 
     5. [FFTLog](http://jila.colorado.edu/~ajsh/FFTLog/fftlog.tgz)
     6. [FoX](https://github.com/andreww/fox)
     7. [ANN](http://www.cs.umd.edu/~mount/ANN)
-    8. [libmatheval](https://www.gnu.org/software/libmatheval/)
+    8. [libmatheval](https://github.com/galacticusorg/libmatheval)
     9. [FFTW3](https://www.fftw.org/)
     10. [HDF5](https://www.hdfgroup.org/solutions/hdf5/)
     11. [gfortran](https://gfortran.meteodat.ch/)
