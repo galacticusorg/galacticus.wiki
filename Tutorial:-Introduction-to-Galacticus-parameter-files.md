@@ -337,11 +337,50 @@ would appear in the output file as:
          (0): 2.72548                                                                                                                                                                                                                            
          }                                                                                                                                                                                                                                       
       }                                                                                                                                                                                                                                          
-   }                                                                                                                                                                                                                                             ```
+   }
+```
 
 # Advanced topics
 
 ## Math evaluation
+
+Parameter values of type real and cardinality 1 can be written as equations using basic mathematical operations and referencing other [(type](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#type) real, [cardinality](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#cardinality) 1) parameters as variables.
+
+This functionality is provided via [`libmatheval`](https://github.com/galacticusorg/libmatheval). This library automatically compiled into the pre-compiled versions of Galacticus. If you compile your own Galacticus then you must have `libmatheval` available, otherwise math expressions in the parameter file will cause a run-time error.
+
+Math expressions in a parameter are indicated by starting the `value` element with an `=`, for example:
+```xml
+<massHalo value="=10.0^13.5/>
+```
+which would cause the `massHalo` parameter to evaluate to $10^{13.5} \approx 3.16 \times 10^{13}$.
+
+Basic mathematical functions are supported - full details are given in the `libmatheval` [documentation](https://galacticusorg.github.io/libmatheval/doc/evaluator_005fcreate.html#Description).
+
+It is also possible to reference the values of other parameters to use as variable, by enclosing their names in square brackets. For example:
+```xml
+<parameters>
+
+  <cosmologyParameters value="simple">
+    <HubbleConstant  value="67.36000"/>
+    <OmegaMatter     value=" 0.31530"/>
+    <OmegaDarkEnergy value="=1.0-[.::OmegaMatter]"/>
+    <OmegaBaryon     value=" 0.04930"/>
+    <temperatureCMB  value=" 2.72548"/>
+  </cosmologyParameters>
+
+</parameters>
+```
+Here, the value of `OmegaDarkEnergy` is set to equal `1.0` minus the value of `OmegaMatter` - thereby enforcing a flat universe, i.e. $\Omega_\mathrm{m}+\Omega_\Lambda=1$. 
+
+Multiple levels of the parameter structure can be navigated by separating parameter names by `::`.
+
+Paths to parameters can be relative to the location of the current parameter by prefixing the parameter name with `.::` as in the above, and you can navigate to higher levels in the parameter hierarchy using `..::` (i.e. `.` and `..` work similarly to their counterparts in the Unix `cd` command for navigating directories). If neither `.::` or `..::` is found at the start of the path, the path is assumed to start from the top of the parameter file. 
+
+So, in the above example each of:
+1. `OmegaDarkEnergy value="=1.0-[.::OmegaMatter]"/>`
+2. `OmegaDarkEnergy value="=1.0-[cosmologyParameters::OmegaMatter]"/>`
+3. `OmegaDarkEnergy value="=1.0-[.::..::cosmologyParameters::OmegaMatter]"/>`
+would achieve the same result (although the last one is a contrived example!).
 
 ## Referencing other parameters
 
