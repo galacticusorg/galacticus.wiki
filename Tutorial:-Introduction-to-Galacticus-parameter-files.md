@@ -91,6 +91,22 @@ The actual parameters in the file all follow the same structure, for example:
 ```
 defines a parameter named "`cosmologyFunctions`" to have a value of "`matterLambda`", and a parameter named "`countTrees`" to have a value of "`100`".
 
+## Checking your parameter file
+
+You can check that your parameter file has correct syntax using the `validateParameters.pl` script. For example, to run this script on a parameter file named `myParameterFile.xml` you would do:
+```
+./scripts/aux/validateParameters.pl myParameterFile.xml
+```
+Any problems with the parameters will be reported. As an example, try running the script on the (intentionally) incorrect parameter file `testSuite/parameters/validation/duplicate-value-invalid.xml`:
+```
+./scripts/aux/validateParameters.pl testSuite/parameters/validation/duplicate-value-invalid.xml
+```
+The output should be:
+```
+Parameter 'treeNodeMethodSpin' has multiple values
+```
+informing you that a parameter appears multiple times in the file.
+
 ## Warnings
 
 When you run Galacticus, it checks that your parameter file is correctly formatted, and that it recognizes the parameters that you've included in there - reporting warnings if it finds any problems. These warnings are output in a section beginning:
