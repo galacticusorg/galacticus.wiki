@@ -187,9 +187,63 @@ For the `redshifts` parameter the cardinality is `0..*` - indicating that zero, 
 
 ## Correspondence with classes
 
+Internally, Galacticus (mostly!) utilizes an [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) design. You don't need to understand object-oriented programming to use Galacticus, but it can be helpful to appreciate that the content of your parameter file translates directly into the internal objects that Galacticus uses.
+
+Here's a simple example. One _class_ of object used in Galacticus is the `cosmologyFunctions` class. Here, "_class_" just means a group of objects which all provide the same functions and interfaces, but which might implement different physics models. As the name implies, the `cosmologyFunctions` class provides functions related to cosmology (including, for example, the relation between time, $t$, and expansion factor, $a(t)$). The `cosmologyFunctions` class contains three member classes:
+* `cosmologyFunctionsMatterLambda`: Assumes a universe containing matter and a cosmological constant;
+* `cosmologyFunctionsMatterDarkEnergy`: Assumes a universe containing matter and dark energy with an arbitrary equation of state;
+* `cosmologyFunctionsStaticUniverse`: Assumes a static (non-expanding) universe.
+
+You can find all available classes and members in the [Functions](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#chapter.3) section of the documentation.
+
+You can control which member of a class is used by setting the appropriate parameter in your parameter file. For example:
+```xml
+<cosmologyFunctions value="matterLambda"/>
+```
+would select the `cosmologyFunctionsMatterLambda` class. Galacticus will build a corresponding `cosmologyFunctionsMatterLambda` object internally and use it for cosmological calculations.
+
 ## Nested parameters
 
+Many classes require other parameters to configure their behavior. These are specified by setting those parameters _inside_ the parameter selecting the class. For example, the `cosmologyFunctionsMatterDarkEnergy` class assumes an equation of state $w(a)=w_0+w_1 a (1-a)$ the dark energy, where $w_0$ and $w_1$ are specified via the parameters `darkEnergyEquationOfStateW0` and `darkEnergyEquationOfStateW1` respectively. This would be specified as follows:
+```xml
+<cosmologyFunctions value="matterDarkEnergy">
+  <darkEnergyEquationOfStateW0 value="-1.0"/>
+  <darkEnergyEquationOfStateW1 value="+0.0"/>
+</cosmologyFunctions>
+```
+
+Many classes also make use of other classes. For example, the `cosmologyFunctionsMatterLambda` class requires a helper object of the `cosmologyParameters` class to provide it with cosmological parameter values ($\Omega_\mathrm{m}$, $H_0$, etc.). We can create an object of the `cosmologyParameters` class and provide it to the `cosmologyFunctions` object like this:
+```xml
+<cosmologyFunctions value="matterLambda">
+  <cosmologyParameters value="simple">
+    <HubbleConstant  value="67.36000"/>
+    <OmegaMatter     value=" 0.31530"/>
+    <OmegaDarkEnergy value=" 0.68470"/>
+    <OmegaBaryon     value=" 0.04930"/>
+    <temperatureCMB  value=" 2.72548"/>
+  </cosmologyParameters>
+</cosmologyFunctions>
+```
+
+When some object is looking for a helper object in the parameter file, the the helper is first looked for inside the object itself - in the above the helper object is `cosmologyParameters`, and is located inside the `cosmologyFunctions` object that needs it. If the helper is not found, Galacticus proceeds to look for the helper object at the next higher level in the parameter file. For example in:
+```xml
+<cosmologyParameters value="simple">
+  <HubbleConstant  value="67.36000"/>
+  <OmegaMatter     value=" 0.31530"/>
+  <OmegaDarkEnergy value=" 0.68470"/>
+  <OmegaBaryon     value=" 0.04930"/>
+  <temperatureCMB  value=" 2.72548"/>
+</cosmologyParameters>
+
+<cosmologyFunctions value="matterLambda"/>
+```
+the `cosmologyFunctions` object, not finding a helper `cosmologyParameters` object inside itself, looks outside itself, find the `cosmologyParameters` object there, and uses it. This is helpful as, for example, many classes need the `cosmologyParameters` object as a helper - this approach allows us to define it only once and have it be used by many other classes.
+
+If no helper object is found, a default choice is adopted.
+
 ## Multiple copies
+
+## Parameters in the output file
 
 # Advanced topics
 
