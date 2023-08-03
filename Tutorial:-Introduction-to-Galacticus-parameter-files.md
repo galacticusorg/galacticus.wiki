@@ -107,7 +107,7 @@ Warnings of the type:
 ```
 multiple copies of parameter [componentDisk] present - only the first will be utilized
 ```
-indicate that the named parameter ("`componentDisk`" in this case) appears more than once in a section of the parameter file. Most parameters are allowed to appear only once (see [here](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#multiple-copies) for an explanation of exceptions to this rule). The warning indicates that copies of the parameter after the first are simply being ignored. Often this means that you added a parameter to your file, but forgot to remove the old copy. If the old copy appears first in the file, your new copy will be ignored and you will get unexpected results. The solution is to remove additional copies of the parameter, retaining only the one that you want.
+indicate that the named parameter ("`componentDisk`" in this case) appears more than once in a section of the parameter file. Most parameters are allowed to appear only once (see [here](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#multiple-copies-1) for an explanation of exceptions to this rule). The warning indicates that copies of the parameter after the first are simply being ignored. Often this means that you added a parameter to your file, but forgot to remove the old copy. If the old copy appears first in the file, your new copy will be ignored and you will get unexpected results. The solution is to remove additional copies of the parameter, retaining only the one that you want.
 
 ## Empty value
 
@@ -242,6 +242,20 @@ the `cosmologyFunctions` object, not finding a helper `cosmologyParameters` obje
 If no helper object is found, a default choice is adopted.
 
 ## Multiple copies
+
+Most parameters allow only one copy of the parameter to appear in any given section of the parameter file (and [warnings](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#multiple-copies) will be issued if multiple copies appear). Some parameters, however, allow multiple copies. Most often, these correspond to classes which sum over the results of other classes (e.g. a cooling function class that sums the cooling rates from multiple other cooling function classes), or applies a sequence of multiple operators.
+
+A common example of this is the `nodePropertyExtractor` class, which is used to determine which properties to output to the output file. Frequently we want to output many different properties. The `nodePropertyExtractorMulti` class allows this, for example:
+```xml
+<nodePropertyExtractor value="multi">
+  <nodePropertyExtractor value="nodeIndices"          />
+  <nodePropertyExtractor value="indicesTree"          />
+  <nodePropertyExtractor value="virialProperties"     />                                                                                                                                                                                       
+  <nodePropertyExtractor value="radiusVelocityMaximum"/>
+  <nodePropertyExtractor value="velocityMaximum"      />
+</nodePropertyExtractor>
+```
+will extract the properties provided by the `nodePropertyExtractorNodeIndices`, `nodePropertyExtractorIndicesTree`, `nodePropertyExtractorVirialProperties`, `nodePropertyExtractorRadiusVelocityMaximum`, and `nodePropertyExtractorVelocityMaximum` classes, and concatenate them for output.
 
 ## Parameters in the output file
 
