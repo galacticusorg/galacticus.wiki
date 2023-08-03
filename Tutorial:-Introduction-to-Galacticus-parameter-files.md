@@ -91,11 +91,62 @@ The actual parameters in the file all follow the same structure, for example:
 ```
 defines a parameter named "`cosmologyFunctions`" to have a value of "`matterLambda`", and a parameter named "`countTrees`" to have a value of "`100`".
 
+## Warnings
+
+When you run Galacticus, it checks that your parameter file is correctly formatted, and that it recognizes the parameters that you've included in there - reporting warnings if it finds any problems. These warnings are output in a section beginning:
+```
+-> WARNING: problems found with input parameters:
+```
+(with `WARNING:` colored in magenta if supported).
+
+It is recommended to take warnings seriously, and to figure out how to fix your parameter file to remove the warnings. The presence of warnings is often an indicator that your parameter file won't do what you expect it to do.
+
+### Multiple copies
+
+Warnings of the type:
+```
+multiple copies of parameter [componentDisk] present - only the first will be utilized
+```
+indicate that the named parameter ("`componentDisk`" in this case) appears more than once in a section of the parameter file. Most parameters are allowed to appear only once (see [here](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#multiple-copies) for an explanation of exceptions to this rule). The warning indicates that copies of the parameter after the first are simply being ignored. Often this means that you added a parameter to your file, but forgot to remove the old copy. If the old copy appears first in the file, your new copy will be ignored and you will get unexpected results. The solution is to remove additional copies of the parameter, retaining only the one that you want.
+
+## Empty value
+
+Warnings of the type:
+```
+empty value for parameter [cosmologyFunctions]
+```
+indicate that the `value` element of the named parameter ("`cosmologyFunctions`" in this case) is empty, which is invalid. Either enter a value for the parameter or, if you want the parameter to take its default value (see [here](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#cardinality)) simply remove the parameter from the file entirely.
+
+## Ambiguous value
+
+Warnings of the type:
+```
+ambiguous value for parameter [countTrees]
+```
+indicate that you have mixed the new and old-styles of parameters, for example:
+```xml
+<countTrees value=10"> <!-- New-style is to define the value via the value attribute here. -->
+  <value>20</value>    <!-- Old-style is to define the value in a seperate value element.  -->
+</countTrees>
+```
+which leads to an ambiguous choice of value for this parameter. The old-style, while still supported, is deprecated and should not be used, so replace the above with:
+```xml
+<countTrees value=10"/>
+```
+
+## Unrecognized parameter
+
+Warnings of the type:
+```
+unrecognized parameter [cosmologyFnuctions] (did you mean [cosmologyFunctions]?)
+```
+indicate that the named parameter ("`cosmologyFnuctions`" in this case) was not recognized as an allowed parameter name. Sometimes this can be due to a typo - Galacticus will try to guess what you actually meany and offer a suggestion if it can. In the above, it guessed that you actually meant "`cosmologyFunctions`" - correcting this will remove the warning.
+
 ## Where to find information about available parameters
 
 The best resource to get information about available parameters, their allowed values, etc. is the [Galacticus Physics](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf) document. Specifically, the section on [Functions](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#chapter.3) section details the available parameters, their types, cardinality, and default values for all allowed classes.
 
-## Parameter types
+## Types
 
 The value must have the correct "type" for each parameter. For example, you can not set a value of "`one hundred`" for a parameter that expects an integer value. Allowed parameter types are:
 * Strings, e.g. "`matterLambda`", "`starFormation`";
@@ -112,7 +163,7 @@ In the [Functions](https://github.com/galacticusorg/galacticus/releases/download
 
 The word "real" (in the "`(real; 0,1)`") in each of the above parameters indicates that a real type value is expected.
 
-## Parameter cardinality
+## Cardinality
 
 The cardinality of a parameter (i.e. how many values you are allowed to put in the "`value`" attribute) is typically 1 - i.e. you must provide a single value for the parameter.
 
@@ -132,4 +183,18 @@ In the [Functions](https://github.com/galacticusorg/galacticus/releases/download
 
 The cardinality information is given in the parentheses after the parameter name. For the `times` parameter, the cardinality is `1..\*` - indicating that at least one value is required (if the parameter is present at all), and that there is no upper limit to the number of values that can appear.
 
-For the `redshifts` parameter the cardinality is `0..\*` - indicating that zero, one, or any number of values can be given. If the `redshifts` parameter is not present (i.e. there are zero values provided for it) then the default value (given in curly braces in the above) of `[0.0e0]` will be used instead.
+For the `redshifts` parameter the cardinality is `0..*` - indicating that zero, one, or any number of values can be given. If the `redshifts` parameter is not present (i.e. there are zero values provided for it) then the default value (given in curly braces in the above) of `[0.0e0]` will be used instead.
+
+## Correspondence with classes
+
+## Nested parameters
+
+## Multiple copies
+
+# Advanced topics
+
+## Math evaluation
+
+## Referencing other parameters
+
+## Ignoring warnings
