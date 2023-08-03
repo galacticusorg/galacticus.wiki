@@ -259,6 +259,86 @@ will extract the properties provided by the `nodePropertyExtractorNodeIndices`, 
 
 ## Parameters in the output file
 
+All parameters used while running a Galacticus model are written to the output file. This includes parameters set to their default values (and, therefore, did not appear in the original parameter file). Values are stored as attributes in the `Parameters` group of the output `hdf5` file. Nested parameters are stored in a group within the `Parameters` group, named for their parent parameter.
+
+So, for example, the following parameter file structure:
+```xml
+<cosmologyParameters value="simple">
+  <HubbleConstant  value="70.2    "/>
+  <OmegaMatter     value=" 0.2725 "/>
+  <OmegaDarkEnergy value=" 0.7275 "/>
+  <OmegaBaryon     value=" 0.0455 "/>
+  <temperatureCMB  value=" 2.72548"/>
+</cosmologyParameters>
+
+<cosmologyFunctions value="matterLambda"/>
+```
+would appear in the output file as:
+```
+   ATTRIBUTE "cosmologyFunctions" {                                                                                                                                                                                                              
+      DATATYPE  H5T_STRING {                                                                                                                                                                                                                     
+         STRSIZE 12;                                                                                                                                                                                                                             
+         STRPAD H5T_STR_SPACEPAD;                                                                                                                                                                                                                
+         CSET H5T_CSET_ASCII;                                                                                                                                                                                                                    
+         CTYPE H5T_C_S1;                                                                                                                                                                                                                         
+      }                                                                                                                                                                                                                                          
+      DATASPACE  SCALAR                                                                                                                                                                                                                          
+      DATA {                                                                                                                                                                                                                                     
+      (0): "matterLambda"                                                                                                                                                                                                                        
+      }                                                                                                                                                                                                                                          
+   }                                                                                                                                                                                                                                             
+   ATTRIBUTE "cosmologyParameters" {                                                                                                                                                                                                             
+      DATATYPE  H5T_STRING {                                                                                                                                                                                                                     
+         STRSIZE 6;                                                                                                                                                                                                                              
+         STRPAD H5T_STR_SPACEPAD;                                                                                                                                                                                                                
+         CSET H5T_CSET_ASCII;                                                                                                                                                                                                                    
+         CTYPE H5T_C_S1;                                                                                                                                                                                                                         
+      }                                                                                                                                                                                                                                          
+      DATASPACE  SCALAR                                                                                                                                                                                                                          
+      DATA {                                                                                                                                                                                                                                     
+      (0): "simple"                                                                                                                                                                                                                              
+      }                                                                                                                                                                                                                                          
+   }                                                                                                                                                                                                                                             
+   GROUP "cosmologyFunctions" {                                                                                                                                                                                                                  
+   }                                                                                                                                                                                                                                             
+   GROUP "cosmologyParameters" {                                                                                                                                                                                                                 
+      ATTRIBUTE "HubbleConstant" {                                                                                                                                                                                                               
+         DATATYPE  H5T_IEEE_F64LE                                                                                                                                                                                                                
+         DATASPACE  SCALAR                                                                                                                                                                                                                       
+         DATA {                                                                                                                                                                                                                                  
+         (0): 70.2                                                                                                                                                                                                                               
+         }                                                                                                                                                                                                                                       
+      }                                                                                                                                                                                                                                          
+      ATTRIBUTE "OmegaBaryon" {                                                                                                                                                                                                                  
+         DATATYPE  H5T_IEEE_F64LE                                                                                                                                                                                                                
+         DATASPACE  SCALAR                                                                                                                                                                                                                       
+         DATA {                                                                                                                                                                                                                                  
+         (0): 0.0455                                                                                                                                                                                                                             
+         }                                                                                                                                                                                                                                       
+      }                                                                                                                                                                                                                                          
+      ATTRIBUTE "OmegaDarkEnergy" {                                                                                                                                                                                                              
+         DATATYPE  H5T_IEEE_F64LE                                                                                                                                                                                                                
+         DATASPACE  SCALAR                                                                                                                                                                                                                       
+         DATA {
+         (0): 0.7275
+         }
+      }
+      ATTRIBUTE "OmegaMatter" {
+         DATATYPE  H5T_IEEE_F64LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 0.2725
+         }
+      }                                                                                                                                                                                                                                          
+      ATTRIBUTE "temperatureCMB" {                                                                                                                                                                                                               
+         DATATYPE  H5T_IEEE_F64LE                                                                                                                                                                                                                
+         DATASPACE  SCALAR                                                                                                                                                                                                                       
+         DATA {                                                                                                                                                                                                                                  
+         (0): 2.72548                                                                                                                                                                                                                            
+         }                                                                                                                                                                                                                                       
+      }                                                                                                                                                                                                                                          
+   }                                                                                                                                                                                                                                             ```
+
 # Advanced topics
 
 ## Math evaluation
