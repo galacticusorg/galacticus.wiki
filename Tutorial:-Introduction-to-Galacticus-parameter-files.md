@@ -2,7 +2,7 @@
 
 Galacticus parameter files are formatted as [XML](https://en.wikipedia.org/wiki/XML) - a widely used and supported format. Most text editors will recognize XML (providing formatting and highlighting support), and most languages provide tools to work with and manipulate XML files (e.g. the [`elementTree`](https://docs.python.org/3/library/xml.etree.elementtree.html) module in Python).
 
-An extremely simple parameter file ([taken from the power spectrum tutorial](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-Spectra)) might look like:
+An extremely simple parameter file (taken from the [power spectrum tutorial](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-Spectra)) might look like:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Parameters for tutorial on computing the power spectrum - https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Power-spectra -->
