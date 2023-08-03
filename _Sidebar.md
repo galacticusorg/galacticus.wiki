@@ -16,6 +16,7 @@
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Python-interface-(experimental)">Python interface (experimental)</a></summary></details></li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorials">Tutorials</summary></a>
     <ul>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Introduction-to-Galacticus-parameter-files">Introduction to Galacticus parameter files</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function">Dark matter halo mass function</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Warm-dark-matter-halo-mass-function">Warm dark matter halo mass function</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Power-Spectra">Power spectra</a></li>
