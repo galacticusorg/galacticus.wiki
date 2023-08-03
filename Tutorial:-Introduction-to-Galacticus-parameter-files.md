@@ -384,4 +384,33 @@ would achieve the same result (although the last one is a contrived example!).
 
 ## Referencing other parameters
 
+Sometimes it can be useful to "reuse" an entire section of parameters elsewhere in the parameter file. For example, if you need to create the exact same object more than once, but want to avoid having to update both copies if you decide to change some parameter value. This can be achieved by using parameter IDs and ID references. For example:
+```xml
+
+<cosmologicalMassVariance value="peackBackgroundSplit">                                                                                                                                                                                     
+  <cosmologicalMassVariance value="filteredPower" id="myCMV">                                                                                                                                                                                   
+    <sigma_8 value="0.812"/>                                                                                                                                                                                                                    
+  </cosmologicalMassVariance>
+</cosmologicalMassVariance>
+
+<mergerTreeBuildController value="constrained">
+
+  <mergerTreeBranchingProbabilityUnconstrained value="PCH">
+    <cosmologicalMassVariance idRef="myCMV"/>                                                                                                                                                                                                    
+  <mergerTreeBranchingProbabilityUnconstrained/>
+
+  <mergerTreeBranchingProbabilityConstrained value="gnrlzdPrssSchchtr">
+    <cosmologicalMassVariance idRef="myCMV"/>                                                                                                                                                                                                    
+  <mergerTreeBranchingProbabilityConstrained/>
+
+</mergerTreeBuildController>
+```
+In this example, we want to use a peak-background split model for $\sigma(M)$ in the main part of our parameter file, but need the regular $\sigma(M)$ for calculations related to merger tree construction. To avoid having to copy the definition of `cosmologicalMassVariance` and its parameter `sigma_8` three times, we add an attribute `id="myCMV"` to the first instance of the `cosmologicalMassVariance` parameter. Then, in subsequent cases we can reference it using this ID:
+```xml
+<cosmologicalMassVariance idRef="myCMV"/>
+```
+This means that, should we decide to change the value of $\sigma_8$ we need change it in only one location.
+
+Note that, internally in Galacticus, these three instances of the `cosmologicalMassVariance` object are _not_ copies of each other - instead they are _the exact same object_, reused in these three separate instances. 
+
 ## Ignoring warnings
