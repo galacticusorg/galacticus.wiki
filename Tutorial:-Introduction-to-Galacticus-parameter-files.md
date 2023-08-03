@@ -104,7 +104,7 @@ It is recommended to take warnings seriously, and to figure out how to fix your 
 ### Multiple copies
 
 Warnings of the type:
-```
+```https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#
 multiple copies of parameter [componentDisk] present - only the first will be utilized
 ```
 indicate that the named parameter ("`componentDisk`" in this case) appears more than once in a section of the parameter file. Most parameters are allowed to appear only once (see [here](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#multiple-copies-1) for an explanation of exceptions to this rule). The warning indicates that copies of the parameter after the first are simply being ignored. Often this means that you added a parameter to your file, but forgot to remove the old copy. If the old copy appears first in the file, your new copy will be ignored and you will get unexpected results. The solution is to remove additional copies of the parameter, retaining only the one that you want.
@@ -414,3 +414,19 @@ This means that, should we decide to change the value of $\sigma_8$ we need chan
 Note that, internally in Galacticus, these three instances of the `cosmologicalMassVariance` object are _not_ copies of each other - instead they are _the exact same object_, reused in these three separate instances. 
 
 ## Ignoring warnings
+
+As described in the [Warnings](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#warnings) section, Galacticus will emit warnings about any potential problems that it finds in a parameter file. In general, the recommendation is to fix these potential problems!
+
+However, if you are 100% sure that the parameter file is correct and doing what you intended, you can silence the warning for any parameter by adding an attribute `ignoreWarnings="true"`. For example:
+```xml
+<myIntentionallyEmptyParameter value="" ignoreWarnings="true">
+  <someParameter value="123"/>
+</myIntentionallyEmptyParameter>
+```
+This would normally emit a warning:
+```
+MM: -> WARNING: problems found with input parameters:
+MM:     empty value for parameter [myIntentionallyEmptyParameter]
+MM: <- 
+```
+but with the inclusion of the `ignoreWarnings="true"` attribute this warning is silenced.
