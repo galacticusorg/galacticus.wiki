@@ -125,7 +125,7 @@ multiple copies of parameter [componentDisk] present - only the first will be ut
 ```
 indicate that the named parameter ("`componentDisk`" in this case) appears more than once in a section of the parameter file. Most parameters are allowed to appear only once (see [here](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#multiple-copies-1) for an explanation of exceptions to this rule). The warning indicates that copies of the parameter after the first are simply being ignored. Often this means that you added a parameter to your file, but forgot to remove the old copy. If the old copy appears first in the file, your new copy will be ignored and you will get unexpected results. The solution is to remove additional copies of the parameter, retaining only the one that you want.
 
-## Empty value
+### Empty value
 
 Warnings of the type:
 ```
@@ -133,7 +133,7 @@ empty value for parameter [cosmologyFunctions]
 ```
 indicate that the `value` element of the named parameter ("`cosmologyFunctions`" in this case) is empty, which is invalid. Either enter a value for the parameter or, if you want the parameter to take its default value (see [here](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#cardinality)) simply remove the parameter from the file entirely.
 
-## Ambiguous value
+### Ambiguous value
 
 Warnings of the type:
 ```
@@ -150,7 +150,7 @@ which leads to an ambiguous choice of value for this parameter. The old-style, w
 <countTrees value=10"/>
 ```
 
-## Unrecognized parameter
+### Unrecognized parameter
 
 Warnings of the type:
 ```
