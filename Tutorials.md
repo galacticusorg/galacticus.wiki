@@ -2,6 +2,10 @@ Below you'll find links to a collection of tutorials which show you how to perfo
 
 Note that the later tutorials build on the ideas presented in the earlier ones, so it's recommended to work through them in order.
 
+# Introductory tutorials
+
+* [Introduction to Galacticus parameter files](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Introduction-to-Galacticus-parameter-files)
+
 # Dark matter halo related tutorials
 
 * [Computing the halo mass function](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Dark-matter-halo-mass-function)
