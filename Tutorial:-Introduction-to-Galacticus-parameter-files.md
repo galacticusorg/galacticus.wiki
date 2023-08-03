@@ -189,7 +189,7 @@ For the `redshifts` parameter the cardinality is `0..*` - indicating that zero, 
 
 Internally, Galacticus (mostly!) utilizes an [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) design. You don't need to understand object-oriented programming to use Galacticus, but it can be helpful to appreciate that the content of your parameter file translates directly into the internal objects that Galacticus uses.
 
-Here's a simple example. One _class_ of object used in Galacticus is the `cosmologyFunctions` class. Here, "_class_" just means a group of objects which all provide the same functions and interfaces, but which might implement different physics models. As the name implies, the `cosmologyFunctions` class provides functions related to cosmology (including, for example, the relation between time, $t$, and expansion factor, $a(t)$). The `cosmologyFunctions` class contains three member classes:
+Here's a simple example. One _class_ of object used in Galacticus is the `cosmologyFunctions` class. Here, "_class_" just means a group of objects which all provide the same functions and interfaces, but which might implement different physics models. As the name implies, the `cosmologyFunctions` class provides functions related to cosmology (including, for example, the relation between time, $t$, and expansion factor, $a(t) $). The `cosmologyFunctions` class contains three member classes:
 * `cosmologyFunctionsMatterLambda`: Assumes a universe containing matter and a cosmological constant;
 * `cosmologyFunctionsMatterDarkEnergy`: Assumes a universe containing matter and dark energy with an arbitrary equation of state;
 * `cosmologyFunctionsStaticUniverse`: Assumes a static (non-expanding) universe.
