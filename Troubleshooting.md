@@ -1,6 +1,27 @@
 This page contains guidance on solving various problems that you
 might encounter when running Galacticus.
 
+# Bug Diagnosis and Reporting
+
+Follow this flowchart to help diagnose a failed Galacticus run.
+
+```mermaid
+flowchart TB
+  Start{{Log contains the phrase 'Fatal error:'?}}
+  Fatal
+  System
+  Start --yes--> Fatal
+  Start --no--> System
+```
+
+## Floating point errors and Segfaults
+
+## Bus errors
+
+## Mis-spelled parameters
+
+## `dataset 'xyz' does not exist in 'datasets/dynamic/.....`
+
 # Inconsistent assumptions
 
 * [Component not supported by `ramPressureStripping` class](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class)
