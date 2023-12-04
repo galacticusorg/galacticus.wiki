@@ -12,7 +12,7 @@ The following instructions show how to run Galacticus using a Docker container.
   * `docker pull ghcr.io/galacticusorg/galacticus:latest`
   
 * Start a container from the image:
-  * `docker run --rm --name galacticus -it galacticusorg/galacticus:latest bash`
+  * `docker run --rm --name galacticus -it ghcr.io/galacticusorg/galacticus:latest bash`
 
 * Once inside the container, you can find Galacticus in `/opt/galacticus`
 
