@@ -7,11 +7,20 @@ Follow this flowchart to help diagnose a failed Galacticus run.
 
 ```mermaid
 flowchart TB
-  Start{{Log contains the phrase 'Fatal error:'?}}
-  Fatal
-  System
-  Start --yes--> Fatal
+  Start{{Error message includes the phrase 'Fatal error:'?}}
+  Start --yes--> DynamicNotExistQ
   Start --no--> System
+  DynamicNotExistQ{{"Error message includes the phrase 
+                    'dataset 'xyz' does not exist in 'datasets/dynamic/..'?"}}
+  DynamicNotExistQ --yes--> DynamicNotExist
+  DynamicNotExist(See here)
+  System{{Error message includes the phrase:}}
+  System --Floating point exception--> FPE
+  System --Segmentation fault--> SegFault
+  System --Bus error--> Bus
+  FPE(See here)
+  SegFault(See here)
+  Bus(See here)
 ```
 
 ## Floating point errors and Segfaults
