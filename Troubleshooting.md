@@ -21,9 +21,12 @@ flowchart TB
   FPE(See here)
   SegFault(See here)
   Bus(See here)
+  click FPE href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting/#Floating_point_errors_and_Segfaults"
 ```
 
 ## Floating point errors and Segfaults
+
+A floating point exception or segmentation fault ("segfault") indicate a bug in Galacticus. These should never happen! If they do, please file a bug report using this [form](https://github.com/galacticusorg/galacticus/issues/new?assignees=abensonca&labels=bug&projects=&template=Bug-Report.yml&title=%5BBug%5D%3A+), providing as much information as you can so that we can diagnose and fix the problem.
 
 ## Bus errors
 
