@@ -21,7 +21,7 @@ flowchart TB
   FPE(See here)
   SegFault(See here)
   Bus(See here)
-  click FPE href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#floating-point-errors-and-segfaults" "See here"
+  click FPE href "www.google.com" "See here"
 ```
 
 ## Floating point errors and Segfaults
