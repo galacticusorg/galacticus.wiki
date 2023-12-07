@@ -3,7 +3,7 @@ might encounter when running Galacticus.
 
 # Error Message Diagnosis and Reporting
 
-Follow this flowchart to help diagnose a failed Galacticus run. You can click the highlighted "See here" boxes to find solutions. (Note that you may need to ctrl-click these links for them to open.)
+If a Galacticus run fails, this flowchart can help to diagnose a failed Galacticus run. You can click the highlighted "See here" boxes to find solutions. (Note that you may need to ctrl-click these links for them to open.) If the flowchart doesn't allow you to resolve the problem, you can ask questions from the community in our [discussion forums](https://github.com/galacticusorg/galacticus/discussions), or open a [bug report](https://github.com/galacticusorg/galacticus/issues/new?assignees=abensonca&labels=bug&projects=&template=Bug-Report.yml&title=%5BBug%5D%3A+).
 
 ```mermaid
 flowchart TB
