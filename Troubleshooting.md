@@ -1,7 +1,7 @@
 This page contains guidance on solving various problems that you
 might encounter when running Galacticus.
 
-# Bug Diagnosis and Reporting
+# Error Message Diagnosis and Reporting
 
 Follow this flowchart to help diagnose a failed Galacticus run. You can click the highlighted "See here" boxes to find solutions. (Note that you may need to ctrl-click these links for them to open.)
 
