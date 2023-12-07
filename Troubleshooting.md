@@ -14,6 +14,8 @@ flowchart TB
                     'dataset 'xyz' does not exist in 'datasets/dynamic/..'?"}}
   DynamicNotExistQ --yes--> DynamicNotExist
   DynamicNotExist(See here)
+  style DynamicNotExist fill:#74c7db
+  click DynamicNotExist href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#dataset-xyz-does-not-exist-in-datasetsdynamic" "dummy"
   System{{Error message includes the phrase:}}
   System --Floating point exception--> FPE
   System --Segmentation fault--> SegFault
@@ -89,9 +91,21 @@ reports the peak memory used. (Note that some older versions of the `time` comma
 
 If an out of memory issue does not seem to be the cause of the error please file a bug report using this [form](https://github.com/galacticusorg/galacticus/issues/new?assignees=abensonca&labels=bug&projects=&template=Bug-Report.yml&title=%5BBug%5D%3A+), providing as much information as you can so that we can diagnose and fix the problem.
 
-## Mis-spelled parameters
-
 ## `dataset 'xyz' does not exist in 'datasets/dynamic/.....`
+
+When you run Galacticus, lots of files get created in the `datasets/dynamic/` path - these are often tabulations of functions that are expensive to evaluate (so they are computed once, saved to file, and then quickly re-read on future runs).
+
+Error messages which state:
+```
+dataset 'xyz' does not exist in 'datasets/dynamic/.....
+```
+usually mean that the creation of one of these files was interrupted - leaving the file in a non-usable state. This could happen because some other error occurred, or because you killed a model.
+
+If you see this error, the first thing to try is to simply remove the file mentioned in the error message, and then try running your model again. All files in `datasets/dynamic/` will be re-made as needed - so deleting them will just cause Galacticus to remake the file - hopefully successfully this time.
+
+If the same error occurs again, please file a bug report using this [form](https://github.com/galacticusorg/galacticus/issues/new?assignees=abensonca&labels=bug&projects=&template=Bug-Report.yml&title=%5BBug%5D%3A+), providing as much information as you can so that we can diagnose and fix the problem.
+
+## Mis-spelled parameters
 
 # Inconsistent assumptions
 
