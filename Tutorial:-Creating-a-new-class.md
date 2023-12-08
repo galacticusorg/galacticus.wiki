@@ -18,7 +18,7 @@ We'll begin by looking at the file that defines the class itself.
 
 ## The class file
 
-Below is the content of the file `source/star_formation.timescale.F90`. Source files always go in the `source/` folder, and are given a name in which concepts (here "star formation" and "timescale" are the two concepts relevant to this class) are separated by `.` and words within concepts are separated by `_`.
+Below is the content of the file [`source/star_formation.timescale.F90`](https://github.com/galacticusorg/galacticus/blob/master/source/star_formation.timescales.F90). Source files always go in the `source/` folder, and are given a name in which concepts (here "star formation" and "timescale" are the two concepts relevant to this class) are separated by `.` and words within concepts are separated by `_`.
 
 ```
 !!{
