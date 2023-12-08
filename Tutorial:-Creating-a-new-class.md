@@ -166,195 +166,286 @@ Next, we'll look at creating an implementation of this class.
 
 ## The implementation file
 
-Below is the content of the file [`source/star_formation.timescale.dynamical_time.F90`](https://github.com/galacticusorg/galacticus/blob/master/source/star_formation.timescales.dynamical_time.F90). The name for this file should follow the name for the corresponding class file, but with a suffix that specifies the concepts for this implementation - `.dynamical_time` in this example.
+Below is the content of the file [`source/star_formation.timescale.halo_scaling.F90`](https://github.com/galacticusorg/galacticus/blob/master/source/star_formation.timescales.halo_scaling.F90). The name for this file should follow the name for the corresponding class file, but with a suffix that specifies the concepts for this implementation - `.halo_scaling` in this example.
 ```fortran
   !!{
-  Implementation of a timescale for star formation which scales with the component dynamical time.
+  Implementation of a timescale for star formation which scales with the circular velocity of the host halo.
   !!}
 
+  use :: Cosmology_Functions    , only : cosmologyFunctionsClass
+  use :: Dark_Matter_Halo_Scales, only : darkMatterHaloScaleClass
+
   !![
-  <starFormationTimescale name="starFormationTimescaleDynamicalTime">
+  <starFormationTimescale name="starFormationTimescaleHaloScaling">
    <description>
-    A star formation timescale class in which the star formation timescale scales with the component dynamical
-    time. Specifically:
+    A star formation timescale class in which the timescale scales with halo properties. Specifically,
     \begin{equation}
-     \tau_\star = \epsilon_\star^{-1} \tau_\mathrm{dynamical} \left( {V \over 200\hbox{km/s}} \right)^{\alpha_\star},
+     \tau_\star = \tau_\mathrm{\star,0} \left( {V_\mathrm{vir} \over 200\hbox{km/s}} \right)^{\alpha_\star} (1+z)^{\beta_\star},
     \end{equation}
-    where $\epsilon_\star=${\normalfont \ttfamily [efficiency]} and $\alpha_\star=${\normalfont \ttfamily [exponentVelocity]}
-    are input parameters, $\tau_\mathrm{dynamical}\equiv r/V$ is the dynamical timescale of the \gls{component} and $r$ and $V$
-    are the characteristic radius and velocity respectively of the component. The timescale is not allowed to fall below a
-    minimum value specified by {\normalfont \ttfamily [timescaleMinimum]} (in Gyr).
+    where $\tau_\mathrm{\star,0}=${\normalfont \ttfamily [timescale]}, $\alpha_\star=${\normalfont \ttfamily
+    [exponentVelocityVirial]}, and $\beta_\star=${\normalfont \ttfamily [exponentRedshift]}.
    </description>
   </starFormationTimescale>
   !!]
-  type, extends(starFormationTimescaleClass) :: starFormationTimescaleDynamicalTime
+  type, extends(starFormationTimescaleClass) :: starFormationTimescaleHaloScaling
      !!{
-     Implementation of a timescale for star formation which scales with the dynamical time.
+     Implementation of a haloScaling timescale for star formation.
      !!}
      private
-     double precision :: efficiency      , exponentVelocity , &
-          &              timescaleMinimum
-     logical          :: diskSupported   , spheroidSupported
+     class           (cosmologyFunctionsClass ), pointer :: cosmologyFunctions_           => null()
+     class           (darkMatterHaloScaleClass), pointer :: darkMatterHaloScale_          => null()
+     double precision                                    :: expansionFactorFactorPrevious          , exponentVelocityVirial , &
+          &                                                 exponentRedshift                       , timescaleNormalization , &
+          &                                                 timescaleStored                        , velocityPrevious       , &
+          &                                                 velocityFactorPrevious                 , expansionFactorPrevious, &
+          &                                                 timeScale_
+     logical                                             :: timescaleComputed
+     integer         (kind_int8                        ) :: lastUniqueID
    contains
-     procedure :: timescale => dynamicalTimeTimescale
-  end type starFormationTimescaleDynamicalTime
+     !![
+     <methods>
+       <method description="Reset memoized calculations." method="calculationReset" />
+     </methods>
+     !!]
+     final     ::                     haloScalingDestructor
+     procedure :: autoHook         => haloScalingAutoHook
+     procedure :: timescale        => haloScalingTimescale
+     procedure :: calculationReset => haloScalingCalculationReset
+  end type starFormationTimescaleHaloScaling
 
-  interface starFormationTimescaleDynamicalTime
+  interface starFormationTimescaleHaloScaling
      !!{
-     Constructors for the {\normalfont \ttfamily dynamicalTime} timescale for star formation class.
+     Constructors for the {\normalfont \ttfamily haloScaling} timescale for star formation class.
      !!}
-     module procedure dynamicalTimeConstructorParameters
-     module procedure dynamicalTimeConstructorInternal
-  end interface starFormationTimescaleDynamicalTime
+     module procedure haloScalingConstructorParameters
+     module procedure haloScalingConstructorInternal
+  end interface starFormationTimescaleHaloScaling
+
+  double precision, parameter :: velocityVirialNormalization=200.0d0
 
 contains
 
-  function dynamicalTimeConstructorParameters(parameters) result(self)
+  function haloScalingConstructorParameters(parameters) result(self)
     !!{
-    Constructor for the {\normalfont \ttfamily dynamicalTime} timescale for star formation class which takes a parameter set as
-    input.
+    Constructor for the {\normalfont \ttfamily haloScaling} timescale for star formation feedback class which takes a
+    parameter set as input.
     !!}
     use :: Input_Parameters, only : inputParameter, inputParameters
     implicit none
-    type            (starFormationTimescaleDynamicalTime)                :: self
-    type            (inputParameters                    ), intent(inout) :: parameters
-    double precision                                                     :: efficiency      , exponentVelocity, &
-         &                                                                  timescaleMinimum
+    type            (starFormationTimescaleHaloScaling)                :: self
+    type            (inputParameters                  ), intent(inout) :: parameters
+    class           (cosmologyFunctionsClass          ), pointer       :: cosmologyFunctions_
+    class           (darkMatterHaloScaleClass         ), pointer       :: darkMatterHaloScale_
+    double precision                                                   :: timescale           , exponentVelocityVirial, &
+         &                                                                exponentRedshift
 
     !![
     <inputParameter>
-      <name>efficiency</name>
-      <defaultValue>0.01d0</defaultValue>
-      <description>The efficiency of star formation for the dynamical time method.</description>
+      <name>timescale</name>
+      <defaultValue>1.0d0</defaultValue>
+      <description>The timescale for star formation in the halo scaling timescale model.</description>
       <source>parameters</source>
     </inputParameter>
     <inputParameter>
-      <name>exponentVelocity</name>
-      <defaultValue>-1.50d0</defaultValue>
-      <description>The velocity exponent for star formation for the dynamical time method.</description>
+      <name>exponentVelocityVirial</name>
+      <defaultValue>0.0d0</defaultValue>
+      <description>The exponent of virial velocity in the timescale for star formation in the halo scaling timescale model.</description>
       <source>parameters</source>
     </inputParameter>
     <inputParameter>
-      <name>timescaleMinimum</name>
-      <defaultValue>1.0d-3</defaultValue>
-      <description>The minimum timescale for star formation.</description>
+      <name>exponentRedshift</name>
+      <defaultValue>0.0d0</defaultValue>
+      <description>The exponent of redshift in the timescale for star formation in the halo scaling timescale model.</description>
       <source>parameters</source>
     </inputParameter>
+    <objectBuilder class="cosmologyFunctions"  name="cosmologyFunctions_"  source="parameters"/>
+    <objectBuilder class="darkMatterHaloScale" name="darkMatterHaloScale_" source="parameters"/>
     !!]
-    self=starFormationTimescaleDynamicalTime(efficiency,exponentVelocity,timescaleMinimum)
+    self=starFormationTimescaleHaloScaling(timescale,exponentVelocityVirial,exponentRedshift,cosmologyFunctions_,darkMatterHaloScale_)
     !![
     <inputParametersValidate source="parameters"/>
+    <objectDestructor name="cosmologyFunctions_" />
+    <objectDestructor name="darkMatterHaloScale_"/>
     !!]
     return
-  end function dynamicalTimeConstructorParameters
+  end function haloScalingConstructorParameters
 
-  function dynamicalTimeConstructorInternal(efficiency,exponentVelocity,timescaleMinimum) result(self)
+  function haloScalingConstructorInternal(timescale,exponentVelocityVirial,exponentRedshift,cosmologyFunctions_,darkMatterHaloScale_) result(self)
     !!{
-    Internal constructor for the {\normalfont \ttfamily dynamicalTime} timescale for star formation class.
+    Internal constructor for the {\normalfont \ttfamily haloScaling} timescale for star formation class.
     !!}
-    use :: Galacticus_Nodes, only : defaultDiskComponent, defaultSpheroidComponent
     implicit none
-    type            (starFormationTimescaleDynamicalTime)                :: self
-    double precision                                     , intent(in   ) :: efficiency      , exponentVelocity, &
-         &                                                                  timescaleMinimum
+    type            (starFormationTimescaleHaloScaling)                        :: self
+    double precision                                   , intent(in   )         :: timescale           , exponentVelocityVirial, &
+         &                                                                        exponentRedshift
+    class           (cosmologyFunctionsClass          ), intent(in   ), target :: cosmologyFunctions_
+    class           (darkMatterHaloScaleClass         ), intent(in   ), target :: darkMatterHaloScale_
     !![
-    <constructorAssign variables="efficiency, exponentVelocity, timescaleMinimum"/>
+    <constructorAssign variables="exponentVelocityVirial, exponentRedshift, *cosmologyFunctions_, *darkMatterHaloScale_"/>
     !!]
-    
-    self%diskSupported    = defaultDiskComponent    %velocityIsGettable() &
-         &                 .and.                                          &
-         &                  defaultDiskComponent    %  radiusIsGettable() 
-    self%spheroidSupported= defaultSpheroidComponent%velocityIsGettable() &
-         &                 .and.                                          &
-         &                  defaultSpheroidComponent%  radiusIsGettable() 
-    return
-  end function dynamicalTimeConstructorInternal
 
-  double precision function dynamicalTimeTimescale(self,component)
+    self%lastUniqueID                 =-1_kind_int8
+    self%timescaleComputed            =.false.
+    self%velocityPrevious             =-1.0d0
+    self%velocityFactorPrevious       =-1.0d0
+    self%expansionFactorPrevious      =-1.0d0
+    self%expansionFactorFactorPrevious=-1.0d0
+    ! Compute the normalization of the timescale.
+    self%timeScale_            =+timescale
+    self%timeScaleNormalization=+timescale                                                &
+         &                      /velocityVirialNormalization**self%exponentVelocityVirial
+    return
+  end function haloScalingConstructorInternal
+
+  subroutine haloScalingAutoHook(self)
     !!{
-    Returns the timescale (in Gyr) for star formation in the given {\normalfont \ttfamily component}. The timescale is given by
-    \begin{equation}
-    \tau_\star = \epsilon_\star^{-1} \tau_\mathrm{dynamical} \left( {V \over 200\hbox{km/s}} \right)^{\alpha_\star},
-    \end{equation}
-    where $\epsilon_\star$(={\normalfont \ttfamily efficiency}) is a star formation efficiency and $\alpha_\star$(={\normalfont \ttfamily
-    exponentVelocity}) controls the scaling with velocity. Note that $\tau_\mathrm{dynamical}=R/V$ where the radius and
-    velocity are whatever characteristic values returned by the component. This scaling is functionally similar to that adopted
-    by \cite{cole_hierarchical_2000}, but they specifically used the half-mass radius and circular velocity at that
-    radius.
+    Attach to the calculation reset event.
     !!}
-    use :: Array_Utilities                 , only : operator(.intersection.)
-    use :: Error                           , only : Error_Report
-    use :: Galacticus_Nodes                , only : defaultDiskComponent    , defaultSpheroidComponent, nodeComponent, nodeComponentDisk, &
-          &                                         nodeComponentSpheroid
-    use :: Numerical_Constants_Astronomical, only : Mpc_per_km_per_s_To_Gyr
+    use :: Events_Hooks, only : calculationResetEvent, openMPThreadBindingAllLevels
     implicit none
-    class           (starFormationTimescaleDynamicalTime), intent(inout) :: self
-    class           (nodeComponent                      ), intent(inout) :: component
-    double precision                                     , parameter     :: velocityZeroPoint=200.0d0            !   (km/s)
-    double precision                                                     :: velocity                 , radius, &
-         &                                                                  timeDynamical
+    class(starFormationTimescaleHaloScaling), intent(inout) :: self
 
-    select type (component)
-    class is (nodeComponentDisk    )
-       if (.not.self%diskSupported) then
-          call Error_Report(                                                                                          &
-               &            'disk component must have gettable radius and velocity properties.'                    // &
-               &            Component_List(                                                                           &
-               &                           'disk'                                                                  ,  &
-               &                            defaultDiskComponent    %velocityAttributeMatch(requireGettable=.true.)   &
-               &                           .intersection.                                                             &
-               &                            defaultDiskComponent    %  radiusAttributeMatch(requireGettable=.true.)   &
-               &                          )                                                                        // &
-               &            {introspection:location}                                                                  &
-               &           )
-       end if
-       velocity=component%velocity()
-       radius  =component%radius  ()
-    class is (nodeComponentSpheroid)
-       if (.not.self%spheroidSupported) then
-          call Error_Report(                                                                                          &
-               &            'spheroid component must have gettable radius and velocity properties.'                // &
-               &            Component_List(                                                                           &
-               &                           'spheroid'                                                              ,  &
-               &                            defaultSpheroidComponent%velocityAttributeMatch(requireGettable=.true.)   &
-               &                           .intersection.                                                             &
-               &                            defaultSpheroidComponent%  radiusAttributeMatch(requireGettable=.true.)   &
-               &                          )                                                                        // &
-               &            {introspection:location}                                                                  &
-               &           )
-       end if
-       velocity=component%velocity()
-       radius  =component%radius  ()
-    class default
-       velocity=0.0d0
-       radius  =0.0d0
-       call Error_Report('unsupported component'//{introspection:location})
-    end select
-    ! Check for zero velocity.
-    if (velocity <= 0.0d0) then
-       ! No well defined answer in this case.
-       dynamicalTimeTimescale=0.0d0
-    else if (self%efficiency == 0.0d0) then
-       ! No star formation occurs if the efficiency is zero.
-       dynamicalTimeTimescale=0.0d0
-    else
-       ! Get the dynamical time in Gyr.
-       timeDynamical=+Mpc_per_km_per_s_To_Gyr &
-            &        *radius                  &
-            &        /velocity
-       ! Compute the star formation timescale using a simple scaling factor.
-       dynamicalTimeTimescale=max(                           &
-            &                     +timeDynamical             &
-            &                     *(                         &
-            &                       +velocity                &
-            &                       /velocityZeroPoint       &
-            &                      )**self%exponentVelocity  &
-            &                     /self%efficiency         , &
-            &                     +self%timescaleMinimum     &
-            &                    )
-    end if
+    call calculationResetEvent%attach(self,haloScalingCalculationReset,openMPThreadBindingAllLevels,label='starFormationTimescaleHaloScaling')
     return
-  end function dynamicalTimeTimescale
+  end subroutine haloScalingAutoHook
+
+  subroutine haloScalingDestructor(self)
+    !!{
+    Destructor for the {\normalfont \ttfamily haloScaling} timescale for star formation class.
+    !!}
+    use :: Events_Hooks, only : calculationResetEvent
+    implicit none
+    type(starFormationTimescaleHaloScaling), intent(inout) :: self
+
+    !![
+    <objectDestructor name="self%cosmologyFunctions_" />
+    <objectDestructor name="self%darkMatterHaloScale_"/>
+    !!]
+    if (calculationResetEvent%isAttached(self,haloScalingCalculationReset)) call calculationResetEvent%detach(self,haloScalingCalculationReset)
+    return
+  end subroutine haloScalingDestructor
+
+  subroutine haloScalingCalculationReset(self,node,uniqueID)
+    !!{
+    Reset the halo scaling star formation timescale calculation.
+    !!}
+    use :: Galacticus_Nodes, only : treeNode
+    use :: Kind_Numbers    , only : kind_int8
+    implicit none
+    class  (starFormationTimescaleHaloScaling), intent(inout) :: self
+    type   (treeNode                         ), intent(inout) :: node
+    integer(kind_int8                        ), intent(in   ) :: uniqueID
+    !$GLC attributes unused :: node
+
+    self%timescaleComputed=.false.
+    self%lastUniqueID     =uniqueID
+    return
+  end subroutine haloScalingCalculationReset
+
+  double precision function haloScalingTimescale(self,component)
+    !!{
+    Returns the timescale (in Gyr) for star formation in the given {\normalfont \ttfamily component} in the halo scaling
+    timescale model.
+    !!}
+    use :: Galacticus_Nodes, only : nodeComponentBasic
+    implicit none
+    class           (starFormationTimescaleHaloScaling), intent(inout) :: self
+    class           (nodeComponent                    ), intent(inout) :: component
+    class           (nodeComponentBasic               ), pointer       :: basic
+    double precision                                                   :: expansionFactor, velocityVirial
+
+    ! Check if node differs from previous one for which we performed calculations.
+    if (component%hostNode%uniqueID() /= self%lastUniqueID) call self%calculationReset(component%hostNode,component%hostNode%uniqueID())
+    ! Compute the timescale if necessary.
+    if (.not.self%timescaleComputed) then
+       ! Get virial velocity and expansion factor.
+       basic           => component%hostNode%basic                               (                    )
+       velocityVirial  =  self              %darkMatterHaloScale_%velocityVirial (component%hostNode  )
+       expansionFactor =  self              %cosmologyFunctions_ %expansionFactor(basic    %time    ())
+       ! Compute the velocity factor.
+       if (velocityVirial /= self%velocityPrevious) then
+           self%velocityPrevious      =velocityVirial
+           self%velocityFactorPrevious=velocityVirial**self%exponentVelocityVirial
+       end if
+       ! Compute the expansion-factor factor.
+       if (expansionFactor /= self%expansionFactorPrevious) then
+          self%expansionFactorPrevious      =      expansionFactor
+          self%expansionFactorFactorPrevious=1.0d0/expansionFactor**self%exponentRedshift
+       end if
+       ! Computed the timescale.
+       self%timescaleStored=+self%timeScaleNormalization        &
+            &               *self%velocityFactorPrevious        &
+            &               *self%expansionFactorFactorPrevious
+       ! Record that the timescale is now computed.
+       self%timescaleComputed=.true.
+    end if
+    ! Return the stored timescale.
+    haloScalingTimescale=self%timescaleStored
+    return
+  end function haloScalingTimescale
 ```
 
 We'll now go through each part of this file step-by-step.
+
+### Opening comment
+
+Once again, we start with a comment that describes what this file contains:
+```
+  !!{
+  Implementation of a timescale for star formation which scales with the circular velocity of the host halo.
+
+  !!}
+```
+This is in LaTeX format, and gets incorporated into our PDF documentation.
+
+### Implementation definition
+
+We next include a section that tells Galacticus that we're going to include an implementation of a class in this file:
+```
+  !![
+  <starFormationTimescale name="starFormationTimescaleHaloScaling">
+   <description>
+    A star formation timescale class in which the timescale scales with halo properties. Specifically,
+    \begin{equation}
+     \tau_\star = \tau_\mathrm{\star,0} \left( {V_\mathrm{vir} \over 200\hbox{km/s}} \right)^{\alpha_\star} (1+z)^{\beta_\star},
+    \end{equation}
+    where $\tau_\mathrm{\star,0}=${\normalfont \ttfamily [timescale]}, $\alpha_\star=${\normalfont \ttfamily
+    [exponentVelocityVirial]}, and $\beta_\star=${\normalfont \ttfamily [exponentRedshift]}.
+   </description>
+  </starFormationTimescale>
+!!]
+```
+This is in XML format (because it's inside a `!![` `!!]` section). The opening element of the XML _must_ match the name of the class, as you defined it in the class file (`starFormationTimescale` in this case), and then we give the name for this implementation, which should always start with the class time, followed by something descriptive of the concepts of this implementation. In our example, we take the class name `starFormationTimescale` and add `HaloScaling` to describe this implementation, giving us `starFormationTimescaleHaloScaling`.
+
+The remainder of this section is a `description` element, which should give a detailed description of this implementation - the physics it implements, any relevant equations and references. This should be in LaTeX format, as it will be incorporated into the PDF documentation.
+
+### The implementation `type`
+
+Next, we must define a `type` for our implementation. This is the data type that will represent our implementation internally. It will contain any variables that our implementation might need (e.g. to store values of parameters, or tables of results that it needs to refer to, helper objects (e.g. root finders, interpolators), and pointers to other classes that it wants to make use of.
+```
+  type, extends(starFormationTimescaleClass) :: starFormationTimescaleHaloScaling
+     !!{
+     Implementation of a haloScaling timescale for star formation.
+     !!}
+     private
+     class           (cosmologyFunctionsClass ), pointer :: cosmologyFunctions_           => null()
+     class           (darkMatterHaloScaleClass), pointer :: darkMatterHaloScale_          => null()
+     double precision                                    :: expansionFactorFactorPrevious          , exponentVelocityVirial , &
+          &                                                 exponentRedshift                       , timescaleNormalization , &
+          &                                                 timescaleStored                        , velocityPrevious       , &
+          &                                                 velocityFactorPrevious                 , expansionFactorPrevious, &
+          &                                                 timeScale_
+     logical                                             :: timescaleComputed
+     integer         (kind_int8                        ) :: lastUniqueID
+   contains
+     !![
+     <methods>
+       <method description="Reset memoized calculations." method="calculationReset" />
+     </methods>
+     !!]
+     final     ::                     haloScalingDestructor
+     procedure :: autoHook         => haloScalingAutoHook
+     procedure :: timescale        => haloScalingTimescale
+     procedure :: calculationReset => haloScalingCalculationReset
+  end type starFormationTimescaleHaloScaling
+```
