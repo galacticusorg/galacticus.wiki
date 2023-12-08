@@ -160,7 +160,7 @@ Last, we close the `functionClass` element.
   </functionClass>
 ```
 
-That's all we need to define our class. When you compile Galacticus, the `functionClass` definition is used to generate the class itself in Fortran code. Additionally, a lot of useful infrastructure associated with your class is automatically built - including functions that allow duplication of class objects across parallel threads, serialization/deserialization of the class to/from files, and functionality to allow the class to be built from the contents of the parameter file provided at run time. You should never need to think about this infrastructure - it's created automatically and should "just work".
+That's all we need to define our class. When you compile Galacticus, the `functionClass` definition is used to generate the class itself in Fortran code. Additionally, a lot of useful infrastructure associated with your class is automatically built - including functions that allow duplication of class objects across parallel threads, serialization/deserialization of the class to/from files, descriptor strings used to ensure tabulated results are unique, and functionality to allow the class to be built from the contents of the parameter file provided at run time. You should never need to think about this infrastructure - it's created automatically and should "just work".
 
 Next, we'll look at creating an implementation of this class.
 
