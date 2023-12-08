@@ -1,6 +1,6 @@
 # Overview of Classes
 
-Galacticus uses an object-oriented programming model. This means that most of the functionality in Galacticus is provided by "[_classes_](https://en.wikipedia.org/wiki/Class-based_programming)".
+Galacticus uses an [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) model. This means that most of the functionality in Galacticus is provided by "[_classes_](https://en.wikipedia.org/wiki/Class-based_programming)".
 
 The easiest way to think about these as used by Galacticus is that each of these represents a "class" of calculation or physical process (e.g. a class might represent the rate of star formation in a galaxy).
 
