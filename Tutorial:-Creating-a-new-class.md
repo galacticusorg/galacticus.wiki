@@ -449,3 +449,11 @@ Next, we must define a `type` for our implementation. This is the data type that
      procedure :: calculationReset => haloScalingCalculationReset
   end type starFormationTimescaleHaloScaling
 ```
+We begin by opening the type, and giving it a name:
+```
+  type, extends(starFormationTimescaleClass) :: starFormationTimescaleHaloScaling
+```
+Note that the `extends(starFormationTimescaleClass)` states that this implementation is an extension of the `starFormationTimescale` class that we created in the first file. The internal object representing this class is always named in this way - the name that we gave for our class, `starFormationTimescale`, plus the suffix `Class`. Then, the `starFormationTimescaleHaloScaling` is the name for our implementation. This _must_ begin with the name of the class, `starFormationTimescale` in this case, followed by words describing the concepts of this implementation, all following `camelCaseFormat`.
+
+> [!TIP]
+> _Advanced:_ It's possible to have one implementation be an extension of another - reusing most of the functionality of that first implementation, but adding/overriding some behavior. In such cases instead of `extends(starFormationTimescaleClass)` we would extend the first implementation. So, for example, if we wanted to create a second implementation that extended our current one, we would use `extends(starFormationTimescaleHaloScaling)`.
