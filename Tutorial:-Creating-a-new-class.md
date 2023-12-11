@@ -519,3 +519,33 @@ Last, we close the type:
   end type starFormationTimescaleHaloScaling
 ```
 
+### List of constructors
+
+After defining our implementation type, we need to give a list of functions that can be used to build objects of this type - these are known as [_constructors_](https://en.wikipedia.org/wiki/Constructor_(object-oriented_programming)). We'll see more about how constructors work below, for now, we just list the names of the constructor function:
+```
+  interface starFormationTimescaleHaloScaling
+     !!{
+     Constructors for the {\normalfont \ttfamily haloScaling} timescale for star formation class.
+     !!}
+     module procedure haloScalingConstructorParameters
+     module procedure haloScalingConstructorInternal
+  end interface starFormationTimescaleHaloScaling
+```
+This list is placed inside an `interface` section with a name matched to the name of our implementation. The `interface` section contains a short description, followed by the list of constructors, each on a line starting with `module procedure`.
+
+### Implementation-scope parameters
+
+It can often be useful to define parameters that are shared between multiple functions in our class. This is the place to include them. In this example we have:
+```
+  double precision, parameter :: velocityVirialNormalization=200.0d0
+```
+which defines a velocity scale at which the star formation timescale model is normalized.
+
+### End of the definition, beginning of the functions
+
+We're now done with the preamble (defining the type, listing constructors, etc.). The line:
+```
+contains
+```
+indicates that we've reached the end of this, and are ready to start the actual functions of our implementation.
+
