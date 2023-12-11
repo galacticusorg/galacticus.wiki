@@ -487,16 +487,35 @@ The remaining lines declare variables and pointers needed by our implementation,
 * This implementation also has variables such as `velocityPrevious` which are used for [_memoization_](https://en.wikipedia.org/wiki/Memoization) in which we store the result of the previous calculation of some function in case we are asked for that same value again - allowing us to re-use the stored result (again, to speed things up).
 * Also worth noting is the `timeScale_` variable. In this example this stores the normalization of the star formation timescale. Since it has the same name as the `timeScale` method, we add a trailing underscore to distinguish it.
 
+After defining the content of the implementation, we move on to defining the methods that it implements. These are separated from the content by the line
 ```
    contains
+```
+The methods section then begins with descriptions of any methods unique to this implementation (i.e. that were not already defined in the parent class):
+```
      !![
      <methods>
        <method description="Reset memoized calculations." method="calculationReset" />
      </methods>
      !!]
+```
+Most implementations won't have any unique methods, in which case this section can be omitted. The descriptions are placed with a `methods` XML section, in which each method is defined by a `method` element, with two attributes, `method` which gives the name of the method, and `description` that describes what that method does. These descriptions are incorporated into the PDF documentation.
+
+After this we define the methods - in general this just connect the name of the method to the function that provides the functionality:
+```
      final     ::                     haloScalingDestructor
      procedure :: autoHook         => haloScalingAutoHook
      procedure :: timescale        => haloScalingTimescale
      procedure :: calculationReset => haloScalingCalculationReset
+```
+In this example we have:
+* `final`: The `final` line is a special case which gives the function that should be called to destroy objects of this type (we'll see more about this below).
+* `autoHook`: Another special case - the `autoHook` function is automatically called by Galacticus after an object is created or copied. We'll see more on this below.
+* `timescale`: Finally(!) this is the method we defined in the parent class - that will actually do the work of computing a star formation timescale. In this case, we specify that this method is implemented by the function `haloScalingTimescale`
+* `calculationReset`: Last we have a new method, unique to this implementation. We'll learn more about this new method below.
+
+Last, we close the type:
+```
   end type starFormationTimescaleHaloScaling
 ```
+
