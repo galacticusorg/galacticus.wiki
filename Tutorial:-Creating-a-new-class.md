@@ -457,3 +457,46 @@ Note that the `extends(starFormationTimescaleClass)` states that this implementa
 
 > [!TIP]
 > _Advanced:_ It's possible to have one implementation be an extension of another - reusing most of the functionality of that first implementation, but adding/overriding some behavior. In such cases instead of `extends(starFormationTimescaleClass)` we would extend the first implementation. So, for example, if we wanted to create a second implementation that extended our current one, we would use `extends(starFormationTimescaleHaloScaling)`.
+
+Next we have a description of the implementation - this can be brief - it is included into the documentation on this implementation object:
+```
+     !!{
+     Implementation of a haloScaling timescale for star formation.
+     !!}
+```
+
+After this we declare any variables which we want to belong to our implementation. Every time an object is created from our implementation it will contains these variables - this is the "state" or "content" of the implementation.
+```
+     private
+     class           (cosmologyFunctionsClass ), pointer :: cosmologyFunctions_           => null()
+     class           (darkMatterHaloScaleClass), pointer :: darkMatterHaloScale_          => null()
+     double precision                                    :: expansionFactorFactorPrevious          , exponentVelocityVirial , &
+          &                                                 exponentRedshift                       , timescaleNormalization , &
+          &                                                 timescaleStored                        , velocityPrevious       , &
+          &                                                 velocityFactorPrevious                 , expansionFactorPrevious, &
+          &                                                 timeScale_
+     logical                                             :: timescaleComputed
+     integer         (kind_int8                        ) :: lastUniqueID
+```
+The first line, `private`, states that all content should be private to the object - the rest of the code can't directly see or modify this content. This is good practice - it allows us to keep the internal state of our implementation fully under its own control.
+
+The remaining lines declare variables and pointers needed by our implementation, following standard Fortran syntax. We won't go into the specifics of the variables for this particular implementation in this tutorial, but we'll note a few things:
+* Entries such as `class(cosmologyFunctionsClass), pointer :: cosmologyFunctions_ => null()` are pointers to other classes. Often, an implementation will need to make use of some other class to perform part of its calculation. Here, for example, the implementation needs access to functions related to cosmology (the relation between time and redshift specifically). This is done by getting a pointer to such an object (we'll see how this works below). Note the `null()` - this ensures that the pointer is set to be null by default - this avoids potential errors that can occur if a pointer was otherwise left pointing to some random piece of memory. These pointers to other classes are typically given the same name as that class, but with a trailing underscore.
+* This implementation stores some variables, e.g. `exponentVelocityVirial`, `exponentRedshift`, that store the parameters of the model that it implements. We'll see how these are determined from the parameter file below.
+* Other variables, such as `timescaleNormalization` are quantities that the implementation computes once, and stores for continued re-use. This is often done to speed up calculations (by avoiding computing the same quantity many times).
+* This implementation also has variables such as `velocityPrevious` which are used for [_memoization_](https://en.wikipedia.org/wiki/Memoization) in which we store the result of the previous calculation of some function in case we are asked for that same value again - allowing us to re-use the stored result (again, to speed things up).
+* Also worth noting is the `timeScale_` variable. In this example this stores the normalization of the star formation timescale. Since it has the same name as the `timeScale` method, we add a trailing underscore to distinguish it.
+
+```
+   contains
+     !![
+     <methods>
+       <method description="Reset memoized calculations." method="calculationReset" />
+     </methods>
+     !!]
+     final     ::                     haloScalingDestructor
+     procedure :: autoHook         => haloScalingAutoHook
+     procedure :: timescale        => haloScalingTimescale
+     procedure :: calculationReset => haloScalingCalculationReset
+  end type starFormationTimescaleHaloScaling
+```
