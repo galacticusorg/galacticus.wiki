@@ -342,7 +342,7 @@ contains
     return
   end subroutine haloScalingCalculationReset
 
-  double precision function haloScalingTimescale(self,component)
+  double precision function haloScalingTimescale(self,component) result(timescale)
     !!{
     Returns the timescale (in Gyr) for star formation in the given {\normalfont \ttfamily component} in the halo scaling
     timescale model.
@@ -380,7 +380,7 @@ contains
        self%timescaleComputed=.true.
     end if
     ! Return the stored timescale.
-    haloScalingTimescale=self%timescaleStored
+    timescale=self%timescaleStored
     return
   end function haloScalingTimescale
 ```
@@ -783,7 +783,7 @@ It takes a single argument, `self`, which must be declared with:
 ```
     class(starFormationTimescaleHaloScaling), intent(inout) :: self
 ```
-This is the object that was created/copied. In this example, we're using the `autoHook` method to attach our object to the `calculationReset` event. We won't go into detail about this event (or events in general) here, but, briefly, the `calculationReset` event is called every time Galacticus updates a node in a merger tree. Since our implementation uses memoization to store and re-use results of its calculations it needs to know when those stored results are no longer valid. The `calculationReset` event lets it know that. 
+This is the object that was created/copied. In this example, we're using the `autoHook` method to attach our object to the `calculationReset` event. We won't go into detail about this event (or events in general) here, but, briefly, the `calculationReset` event is called every time Galacticus updates a node in a merger tree. Since our implementation uses memoization to store and re-use results of its calculations it needs to know when those stored results are no longer valid. The `calculationReset` event lets it know that. We tell the `calculationReset` event to call our function [`haloScalingCalculationReset`](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Creating-a-new-class/#other-functions) as needed. 
 
 ### Destructor
 
@@ -817,29 +817,17 @@ In our example, there are two things we need to do in our destructor:
 ```
 tells Galacticus that we are done with the object pointed to by `self%cosmologyFunctions_`. It will update the reference count to this object, and, if it decides the object is no longer in use anywhere, it will destroy it.
 
+### Other functions
 
+In our example implementation we also have a function `haloScalingCalculationReset` that will be called by the `calculationReset` event (see [above](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Creating-a-new-class/#the-autohook-method) for details). We won't go into details about this function, but note that it simply resets the state of our implementation's memoization variables, forcing them to be recomputed as needed.
 
+### The physics!
+
+Finally, we get to implementing the actual physics of this class. (Object-oriented programming can be very verbose - we did a lot of work above just to get to the point of writing this simple function that actually does the physics. The advanatge of this however is that we then have a lot of flexibility in how we piece together different parts of the model.)
+
+In our example, our function looks like this:
 ```
-  subroutine haloScalingCalculationReset(self,node,uniqueID)
-    !!{
-    Reset the halo scaling star formation timescale calculation.
-    !!}
-    use :: Galacticus_Nodes, only : treeNode
-    use :: Kind_Numbers    , only : kind_int8
-    implicit none
-    class  (starFormationTimescaleHaloScaling), intent(inout) :: self
-    type   (treeNode                         ), intent(inout) :: node
-    integer(kind_int8                        ), intent(in   ) :: uniqueID
-    !$GLC attributes unused :: node
-
-    self%timescaleComputed=.false.
-    self%lastUniqueID     =uniqueID
-    return
-  end subroutine haloScalingCalculationReset
-```
-
-```
-  double precision function haloScalingTimescale(self,component)
+  double precision function haloScalingTimescale(self,component) result(timescale)
     !!{
     Returns the timescale (in Gyr) for star formation in the given {\normalfont \ttfamily component} in the halo scaling
     timescale model.
@@ -880,4 +868,40 @@ tells Galacticus that we are done with the object pointed to by `self%cosmologyF
     haloScalingTimescale=self%timescaleStored
     return
   end function haloScalingTimescale
+```
+We start by opening the function:
+```
+  double precision function haloScalingTimescale(self,component) result(timescale)
+```
+The type of the function (`double precision`) and the names of the arguments _must_ match precisely with those defined in our [class](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Creating-a-new-class/#the-class). The name of the `result` can be whatever you want, but typically it makes sense to set this to match the method name, i.e. `result(timescale)` in this example. The declarations of the `self` argument must be:
+```
+    class           (starFormationTimescaleHaloScaling), intent(inout) :: self
+```
+and other arguments must match their definitions in our [class](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Creating-a-new-class/#the-class):
+```
+    class           (nodeComponent                    ), intent(inout) :: component
+```
+The remainder of the function does whatever it needs to do to evaluate this particular model of the star formation timescale. We won't dicuss this in detail in this tutorial, but a few things are worth noticing:
+1. To make use of memoization we do:
+```
+    ! Check if node differs from previous one for which we performed calculations.
+    if (component%hostNode%uniqueID() /= self%lastUniqueID) call self%calculationReset(component%hostNode,component%hostNode%uniqueID())
+    ! Compute the timescale if necessary.
+    if (.not.self%timescaleComputed) then
+```
+which first checks if the `component` we were passed belongs to the same node for which we've already computed and memoized results. It does this by comparing the `uniqueID()` of the node (which, as the name suggests, is guaranteed to be unique to each node in any Galacticus run). It then checks if the timescale has already been computed and, if not, computes it, recording at the end that the memoized results are now initialized:
+```
+       ! Record that the timescale is now computed.
+       self%timescaleComputed=.true.
+```
+2. We make use of the other class objects that we kept pointers to, for example:
+```
+       velocityVirial  =  self              %darkMatterHaloScale_%velocityVirial (component%hostNode  )
+       expansionFactor =  self              %cosmologyFunctions_ %expansionFactor(basic    %time    ())
+```
+in which we compute the virial velocity of the node to which the `component` belongs, and compute the expansion factor of the universe at the time at which this node exists.
+3. The final result is returned by assigning it from the memoized value:
+```
+    ! Return the stored timescale.
+    timescale=self%timescaleStored
 ```
