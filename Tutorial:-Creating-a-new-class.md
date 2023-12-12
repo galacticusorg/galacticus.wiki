@@ -685,8 +685,7 @@ Now we just return our result, and end the function.
   end function haloScalingConstructorParameters
 ```
 
-
-
+Our second constructor is the _internal_ constructor - this refers to a constructor that we can use internally to build an object of our implementation - we already did this in our _parameters_ constructor above. The internal constructor looks like this:
 ```
   function haloScalingConstructorInternal(timescale,exponentVelocityVirial,exponentRedshift,cosmologyFunctions_,darkMatterHaloScale_) result(self)
     !!{
@@ -714,7 +713,57 @@ Now we just return our result, and end the function.
          &                      /velocityVirialNormalization**self%exponentVelocityVirial
     return
   end function haloScalingConstructorInternal
+```
+It begins by defining the function arguments are return value:
+```
+function haloScalingConstructorInternal(timescale,exponentVelocityVirial,exponentRedshift,cosmologyFunctions_,darkMatterHaloScale_) result(self)
+```
+For this constructor we pass, as arguments, all of the quantities and objects that our object will need. We also specify that the object will be constructed and return as `self`.
 
+There is then the usual brief description text, after which we define the types of all the arguments:
+```
+    implicit none
+    type            (starFormationTimescaleHaloScaling)                        :: self
+    double precision                                   , intent(in   )         :: timescale           , exponentVelocityVirial, &
+         &                                                                        exponentRedshift
+    class           (cosmologyFunctionsClass          ), intent(in   ), target :: cosmologyFunctions_
+    class           (darkMatterHaloScaleClass         ), intent(in   ), target :: darkMatterHaloScale_
+```
+As usual, we begin with `implicit none` to assert that all variables must be declared. The `self` object must be of `type(starFormationTimescaleHaloScaling)` in any constructor, so we declare that here. Then we give the types of all of the arguments.
+
+A common thing that we want to do in a constructor is to take the arguments given to us, and assign them to the variables inside of our `self` object. Galacticus provides a directive, `constructorAssign`, to do this for us. It takes less code than writing these assignments out one at a time, and it also does some reference counting behind the scenes to ensure that we keep track of any other classs objects being used.
+```
+    !![
+    <constructorAssign variables="exponentVelocityVirial, exponentRedshift, *cosmologyFunctions_, *darkMatterHaloScale_"/>
+    !!]
+```
+This tells Galacticus to assign each of the named `variables` to the corresponding object in `self`. For the pointers to other objects, we add a `*` prefix - this tells Gaalcticus to do pointer assignment (instead of copying the object) and handles reference counting.
+
+We can now do any other initialization that may be needed for our object. In our example we have:
+```
+    self%lastUniqueID                 =-1_kind_int8
+    self%timescaleComputed            =.false.
+    self%velocityPrevious             =-1.0d0
+    self%velocityFactorPrevious       =-1.0d0
+    self%expansionFactorPrevious      =-1.0d0
+    self%expansionFactorFactorPrevious=-1.0d0
+```
+which just initializes the variables used for memoization to some unphysical values (good practice since if we attempt to use them before updating them we will then get an error message [which is better than not getting an error message and instead getting wrong results]), and:
+```
+    ! Compute the normalization of the timescale.
+    self%timeScale_            =+timescale
+    self%timeScaleNormalization=+timescale                                                &
+         &                      /velocityVirialNormalization**self%exponentVelocityVirial
+```
+which precomputes (and stores in the `self` object) a quantity that we will need to use every time our object is used to compute a star formation timescale. Since this value will be the same every time, it makes things slightly faster to compute it once, store the result, and re-use that stored result when needed.
+
+We then just return our constructed object and finish the function.
+```
+    return
+  end function haloScalingConstructorInternal
+```
+
+```
   subroutine haloScalingAutoHook(self)
     !!{
     Attach to the calculation reset event.
