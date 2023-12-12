@@ -69,7 +69,7 @@
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Contributing">Contributing</a></summary>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Coding-Conventions">Coding conventions</a></li>
-      <li>Coding tutorials/li>
+      <li>Coding tutorials</li>
       <ul>
          <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Creating-a-new-class">Creating a new class</a></li>
       </ul>
