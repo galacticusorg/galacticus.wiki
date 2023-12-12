@@ -549,3 +549,256 @@ contains
 ```
 indicates that we've reached the end of this, and are ready to start the actual functions of our implementation.
 
+### Constructors
+
+The first functions we define are constructors. [Above](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Creating-a-new-class/#list-of-constructors), in our list of constructors, we named two constructor functions. Each of these must return as its result an object of our implementation type, `starFormationTimescaleHaloScaling`, fully initialized so that it is ready to use. Constructor functions are named by starting with the non-class part of our implementation name (so, take `starFormationTimescaleHaloScaling`, remove the  `starFormationTimescale`, leaving just `haloScaling`).
+
+Two constructors is typical, but only the first is actually required. In our example, the two constructor functions are:
+1. `haloScalingConstructorParameters` - This one is required for every implementation - it will build an object of our implementation from the parameter file given to Galacticus (e.g. reading values of parameters from it).
+2. `haloScalingConstructorInternal` - This one is not required, but is often useful to have. It can be used internally to build objects of our type as needed. Typically, all relevant parameters needed to set up the object are passed to this constructor as arguments.
+
+We can now look at the first constructor function:
+```
+  function haloScalingConstructorParameters(parameters) result(self)
+    !!{
+    Constructor for the {\normalfont \ttfamily haloScaling} timescale for star formation feedback class which takes a
+    parameter set as input.
+    !!}
+    use :: Input_Parameters, only : inputParameter, inputParameters
+    implicit none
+    type            (starFormationTimescaleHaloScaling)                :: self
+    type            (inputParameters                  ), intent(inout) :: parameters
+    class           (cosmologyFunctionsClass          ), pointer       :: cosmologyFunctions_
+    class           (darkMatterHaloScaleClass         ), pointer       :: darkMatterHaloScale_
+    double precision                                                   :: timescale           , exponentVelocityVirial, &
+         &                                                                exponentRedshift
+
+    !![
+    <inputParameter>
+      <name>timescale</name>
+      <defaultValue>1.0d0</defaultValue>
+      <description>The timescale for star formation in the halo scaling timescale model.</description>
+      <source>parameters</source>
+    </inputParameter>
+    <inputParameter>
+      <name>exponentVelocityVirial</name>
+      <defaultValue>0.0d0</defaultValue>
+      <description>The exponent of virial velocity in the timescale for star formation in the halo scaling timescale model.</description>
+      <source>parameters</source>
+    </inputParameter>
+    <inputParameter>
+      <name>exponentRedshift</name>
+      <defaultValue>0.0d0</defaultValue>
+      <description>The exponent of redshift in the timescale for star formation in the halo scaling timescale model.</description>
+      <source>parameters</source>
+    </inputParameter>
+    <objectBuilder class="cosmologyFunctions"  name="cosmologyFunctions_"  source="parameters"/>
+    <objectBuilder class="darkMatterHaloScale" name="darkMatterHaloScale_" source="parameters"/>
+    !!]
+    self=starFormationTimescaleHaloScaling(timescale,exponentVelocityVirial,exponentRedshift,cosmologyFunctions_,darkMatterHaloScale_)
+    !![
+    <inputParametersValidate source="parameters"/>
+    <objectDestructor name="cosmologyFunctions_" />
+    <objectDestructor name="darkMatterHaloScale_"/>
+    !!]
+    return
+  end function haloScalingConstructorParameters
+```
+We begin by defining the function name and interface:
+```
+  function haloScalingConstructorParameters(parameters) result(self)
+```
+Here we define the arguments to this function - for this required constructor there must be precisely one argument, called `parameters`. We also define the name of the variable that will hold the result of the constructor (the object of our implementation that it builds) - this should always be called `self`, so we have `result(self)`.
+
+Next we have the usual description for inclusion into the PDF document. This is followed by any module imports that we migth need:
+```
+    use :: Input_Parameters, only : inputParameters
+```
+Here we just import the `inputParameters` class from the `Input_Parameters` module. This is the type of our `parameters` argument, so we must include this.
+
+We then define all variables needed by our constructor function:
+```
+    implicit none
+    type            (starFormationTimescaleHaloScaling)                :: self
+    type            (inputParameters                  ), intent(inout) :: parameters
+    class           (cosmologyFunctionsClass          ), pointer       :: cosmologyFunctions_
+    class           (darkMatterHaloScaleClass         ), pointer       :: darkMatterHaloScale_
+    double precision                                                   :: timescale           , exponentVelocityVirial, &
+         &                                                                exponentRedshift
+```
+The `implicit none` just enforces that we must explicitly declare all variables (this is good practice). Then we have:
+```
+    type            (starFormationTimescaleHaloScaling)                :: self
+    type            (inputParameters                  ), intent(inout) :: parameters
+```
+The first of these lines defines our `self` object - the thing we will construct. It must be defined as a `type()` of our implementation type, `starFormationTimescaleHaloScaling`. The second line defines the argument - for this constructor that is always the `parameters` argument and _must_ have the form given above.
+
+After these, we typically have any variables that we need to get from the parameter file so that we can build our object. These will include any pointers to other classes (e.g. `cosmologyFunctions_` here), and parameters to be read from the parameter file. Note that the names of these should match the name of the corresponding entry in the [implementation type](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Creating-a-new-class/#the-implementation-type).
+
+> [!NOTE]  
+> The reason for this is that Galacticus will automatically match names in this constructor to those in the type, and automatically generate functions that allow the parameters of the object to be serialized and deserialized in various ways.
+
+> [!TIP]
+> Note that here we define a variable `timescale`, but in the implementation type we called this variable `timescale_` (with a trailing underscore to avoid conflicting with the name of a method). Galacticus knows to look for these trailing underscores and will correctly match up these two variables.
+
+We then begin getting parameter values and other class objects as needed from the parameter file. To get a parameter we include code like this (enclosed inside a `!![` `!!]` section):
+```
+    <inputParameter>
+      <name>exponentRedshift</name>
+      <defaultValue>0.0d0</defaultValue>
+      <description>The exponent of redshift in the timescale for star formation in the halo scaling timescale model.</description>
+      <source>parameters</source>
+    </inputParameter>
+```
+This `inputParameter` directive tells Galacticus to get a value from the parameter file and assign it to a variable. In this case we ask for the parameter `exponentRedshift` which will be assigned to the variable of the same name, and we specify (via the `source` element) that this parameter should be obtained from the `parameters` object that our function was given as an argument. We also give a description of the parameter (which, as usual, goes into the PDF documentation). We can also choose to specify a default value - here we chose `0.0d0`. If there is an obvious or sensible choice for a default, set one - if there isn't, leave this element out. If no default is given and the parameter file doesn't provide a value, Galacticus will write an error message and stop.
+
+To get pointers to objects of other classes we can use the `objectBuilder` directive, like this:
+```
+    <objectBuilder class="cosmologyFunctions"  name="cosmologyFunctions_"  source="parameters"/>
+```
+We simply tell it what class of object we want, `cosmologyFunctions`, what variable to assign this to, `cosmologyFunctions_` (note the trailing underscore), and from where to get this object, the `parameters` object. 
+
+Now that we have the parameters and other objects that we need, we need to actually construct our own object. A typical way to do this is to just call the "internal" constructor function, and make it do the work. The advantage to this is that we then don't have to duplicate the logic of setting up our object - we just do it all in the internal constructor function. So, we have:
+```
+    self=starFormationTimescaleHaloScaling(timescale,exponentVelocityVirial,exponentRedshift,cosmologyFunctions_,darkMatterHaloScale_)
+```
+where we call the constructor, `starFormationTimescaleHaloScaling` (note that when calling a constructor, we just use the name of the implementation itself - the compiler will figure out which constructor function we actually want here), giving it all of the arguments it requires (see below), and assign the result to our `self` object - which is now fully initialized.
+
+> [!TIP]
+> If you get the arguments to the internal constructor wrong (out of order, wrong type, wrong rank, etc.) you'll get a not so helpful error message from the compiler. If that happens, try temporarily calling the internal constructor function directly by replacing `starFormationTimescaleHaloScaling` in the above with `haloScalingConstructorInternal` - you'll probably get a more informative error message.
+
+We now just have to clean up, and return our resulting object. First, the clean up:
+```
+    !![
+    <inputParametersValidate source="parameters"/>
+    <objectDestructor name="cosmologyFunctions_" />
+    <objectDestructor name="darkMatterHaloScale_"/>
+    !!]
+```
+The first of these lines adds some automatic checking of the parameters provided to this function. If the parameter file included some parameter that was not recognized by this function, Galacticus will emit a warning.
+
+The next two lines destroy the two class objects that we needed to build our own object. It may seem strange to destroy these objects - they're still needed by our own object of course. Galacticus use a [_reference counting_](https://en.wikipedia.org/wiki/Reference_counting) approach, so it knows that, even though we've told it to destroy these objects, they're in use elsewhere, so it doesn't actually destroy them. It will keep them around until the last reference to them is removed, only then will it destroy the object.
+
+Now we just return our result, and end the function.
+```
+    return
+  end function haloScalingConstructorParameters
+```
+
+
+
+```
+  function haloScalingConstructorInternal(timescale,exponentVelocityVirial,exponentRedshift,cosmologyFunctions_,darkMatterHaloScale_) result(self)
+    !!{
+    Internal constructor for the {\normalfont \ttfamily haloScaling} timescale for star formation class.
+    !!}
+    implicit none
+    type            (starFormationTimescaleHaloScaling)                        :: self
+    double precision                                   , intent(in   )         :: timescale           , exponentVelocityVirial, &
+         &                                                                        exponentRedshift
+    class           (cosmologyFunctionsClass          ), intent(in   ), target :: cosmologyFunctions_
+    class           (darkMatterHaloScaleClass         ), intent(in   ), target :: darkMatterHaloScale_
+    !![
+    <constructorAssign variables="exponentVelocityVirial, exponentRedshift, *cosmologyFunctions_, *darkMatterHaloScale_"/>
+    !!]
+
+    self%lastUniqueID                 =-1_kind_int8
+    self%timescaleComputed            =.false.
+    self%velocityPrevious             =-1.0d0
+    self%velocityFactorPrevious       =-1.0d0
+    self%expansionFactorPrevious      =-1.0d0
+    self%expansionFactorFactorPrevious=-1.0d0
+    ! Compute the normalization of the timescale.
+    self%timeScale_            =+timescale
+    self%timeScaleNormalization=+timescale                                                &
+         &                      /velocityVirialNormalization**self%exponentVelocityVirial
+    return
+  end function haloScalingConstructorInternal
+
+  subroutine haloScalingAutoHook(self)
+    !!{
+    Attach to the calculation reset event.
+    !!}
+    use :: Events_Hooks, only : calculationResetEvent, openMPThreadBindingAllLevels
+    implicit none
+    class(starFormationTimescaleHaloScaling), intent(inout) :: self
+
+    call calculationResetEvent%attach(self,haloScalingCalculationReset,openMPThreadBindingAllLevels,label='starFormationTimescaleHaloScaling')
+    return
+  end subroutine haloScalingAutoHook
+
+  subroutine haloScalingDestructor(self)
+    !!{
+    Destructor for the {\normalfont \ttfamily haloScaling} timescale for star formation class.
+    !!}
+    use :: Events_Hooks, only : calculationResetEvent
+    implicit none
+    type(starFormationTimescaleHaloScaling), intent(inout) :: self
+
+    !![
+    <objectDestructor name="self%cosmologyFunctions_" />
+    <objectDestructor name="self%darkMatterHaloScale_"/>
+    !!]
+    if (calculationResetEvent%isAttached(self,haloScalingCalculationReset)) call calculationResetEvent%detach(self,haloScalingCalculationReset)
+    return
+  end subroutine haloScalingDestructor
+
+  subroutine haloScalingCalculationReset(self,node,uniqueID)
+    !!{
+    Reset the halo scaling star formation timescale calculation.
+    !!}
+    use :: Galacticus_Nodes, only : treeNode
+    use :: Kind_Numbers    , only : kind_int8
+    implicit none
+    class  (starFormationTimescaleHaloScaling), intent(inout) :: self
+    type   (treeNode                         ), intent(inout) :: node
+    integer(kind_int8                        ), intent(in   ) :: uniqueID
+    !$GLC attributes unused :: node
+
+    self%timescaleComputed=.false.
+    self%lastUniqueID     =uniqueID
+    return
+  end subroutine haloScalingCalculationReset
+
+  double precision function haloScalingTimescale(self,component)
+    !!{
+    Returns the timescale (in Gyr) for star formation in the given {\normalfont \ttfamily component} in the halo scaling
+    timescale model.
+    !!}
+    use :: Galacticus_Nodes, only : nodeComponentBasic
+    implicit none
+    class           (starFormationTimescaleHaloScaling), intent(inout) :: self
+    class           (nodeComponent                    ), intent(inout) :: component
+    class           (nodeComponentBasic               ), pointer       :: basic
+    double precision                                                   :: expansionFactor, velocityVirial
+
+    ! Check if node differs from previous one for which we performed calculations.
+    if (component%hostNode%uniqueID() /= self%lastUniqueID) call self%calculationReset(component%hostNode,component%hostNode%uniqueID())
+    ! Compute the timescale if necessary.
+    if (.not.self%timescaleComputed) then
+       ! Get virial velocity and expansion factor.
+       basic           => component%hostNode%basic                               (                    )
+       velocityVirial  =  self              %darkMatterHaloScale_%velocityVirial (component%hostNode  )
+       expansionFactor =  self              %cosmologyFunctions_ %expansionFactor(basic    %time    ())
+       ! Compute the velocity factor.
+       if (velocityVirial /= self%velocityPrevious) then
+           self%velocityPrevious      =velocityVirial
+           self%velocityFactorPrevious=velocityVirial**self%exponentVelocityVirial
+       end if
+       ! Compute the expansion-factor factor.
+       if (expansionFactor /= self%expansionFactorPrevious) then
+          self%expansionFactorPrevious      =      expansionFactor
+          self%expansionFactorFactorPrevious=1.0d0/expansionFactor**self%exponentRedshift
+       end if
+       ! Computed the timescale.
+       self%timescaleStored=+self%timeScaleNormalization        &
+            &               *self%velocityFactorPrevious        &
+            &               *self%expansionFactorFactorPrevious
+       ! Record that the timescale is now computed.
+       self%timescaleComputed=.true.
+    end if
+    ! Return the stored timescale.
+    haloScalingTimescale=self%timescaleStored
+    return
+  end function haloScalingTimescale
+```
