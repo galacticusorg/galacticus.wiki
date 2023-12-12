@@ -763,6 +763,9 @@ We then just return our constructed object and finish the function.
   end function haloScalingConstructorInternal
 ```
 
+### The `autoHook` method
+
+The `autoHook` method is a special that gets called automatically whenever an object is created or copied. This can be useful to perform actions on a new object. In our example case, the function linked to the `autoHook` method looks like this:
 ```
   subroutine haloScalingAutoHook(self)
     !!{
@@ -775,7 +778,17 @@ We then just return our constructed object and finish the function.
     call calculationResetEvent%attach(self,haloScalingCalculationReset,openMPThreadBindingAllLevels,label='starFormationTimescaleHaloScaling')
     return
   end subroutine haloScalingAutoHook
+```
+It takes a single argument, `self`, which must be declared with:
+```
+    class(starFormationTimescaleHaloScaling), intent(inout) :: self
+```
+This is the object that was created/copied. In this example, we're using the `autoHook` method to attach our object to the `calculationReset` event. We won't go into detail about this event (or events in general) here, but, briefly, the `calculationReset` event is called every time Galacticus updates a node in a merger tree. Since our implementation uses memoization to store and re-use results of its calculations it needs to know when those stored results are no longer valid. The `calculationReset` event lets it know that. 
 
+### Destructor
+
+We created our object with the constructors described above. When our object is no longer needed, we need to destroy it. That is handled by the [_destructor_](https://en.wikipedia.org/wiki/Destructor_(computer_programming)). This is a function that cleans up anything in the object before the memory associated with it is destroyed. In our example, the destructor looks like this:
+```
   subroutine haloScalingDestructor(self)
     !!{
     Destructor for the {\normalfont \ttfamily haloScaling} timescale for star formation class.
@@ -791,7 +804,22 @@ We then just return our constructed object and finish the function.
     if (calculationResetEvent%isAttached(self,haloScalingCalculationReset)) call calculationResetEvent%detach(self,haloScalingCalculationReset)
     return
   end subroutine haloScalingDestructor
+```
+Destructors have a single `self` argument, declared as:
+```
+    type(starFormationTimescaleHaloScaling), intent(inout) :: self
+```
+In our example, there are two things we need to do in our destructor:
+1. Detach from the `calculationReset` event (that we attached to in via the [`autoHook`](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Creating-a-new-class/#the-autohook-method) method);
+2. Destroy any objects that we kept pointers to in our object. This is done using the `objectDestructor` directive. For example:
+```
+    <objectDestructor name="self%cosmologyFunctions_" />
+```
+tells Galacticus that we are done with the object pointed to by `self%cosmologyFunctions_`. It will update the reference count to this object, and, if it decides the object is no longer in use anywhere, it will destroy it.
 
+
+
+```
   subroutine haloScalingCalculationReset(self,node,uniqueID)
     !!{
     Reset the halo scaling star formation timescale calculation.
@@ -808,7 +836,9 @@ We then just return our constructed object and finish the function.
     self%lastUniqueID     =uniqueID
     return
   end subroutine haloScalingCalculationReset
+```
 
+```
   double precision function haloScalingTimescale(self,component)
     !!{
     Returns the timescale (in Gyr) for star formation in the given {\normalfont \ttfamily component} in the halo scaling
