@@ -905,3 +905,28 @@ in which we compute the virial velocity of the node to which the `component` bel
     ! Return the stored timescale.
     timescale=self%timescaleStored
 ```
+
+## Using your new class
+
+You can now use your new class anywhere in Galacticus. For example, some other class might want to know the timescale for star formation. To do so, it would import the class:
+```
+use :: Star_Formation_Timescales, only : starFormationTimescaleClass
+```
+add a pointer to it inside its own implementation type:
+```
+class(starFormationTimescaleClass), pointer :: starFormationTimescale_ => null()
+```
+and build an instance of our new class using:
+```
+<objectBuilder class="starFormationTimescale" name="starFormationTimescale_" source="parameters"/>
+```
+in just the same way as our example implementation above made use of the `cosmologyFunctions` class.
+
+Then, when you compile Galacticus it will automatically discover your new class, build it, and link it in to the resulting `Galacticus.exe` executable. It will then recognize your new class, and its parameters, in the parameter file, e.g.:
+```
+  <starFormationTimescale value="haloScaling">
+    <exponentRedshift       value="0.0"/>
+    <exponentVelocityVirial value="0.0"/>
+    <timescale              value="1.0"/>
+  </starFormationTimescale>
+```
