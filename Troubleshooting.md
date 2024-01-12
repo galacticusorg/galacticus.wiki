@@ -5,6 +5,41 @@ This page contains information to help you when Galacticus fails, or doesn't do 
 
 Beyond actual error messages, sometimes Galacticus may be working (i.e. running without any error message), but not performing as you want. The remainder of this page describes some common problems that you may encounter when running Galacticus and offers advice about how to resolve them.
 
+# Warnings about parameters
+
+When Galacticus reads your parameter file it may issue warnings if there is something that it suspects is a problem (but which isn't definitely an error). These warnings will appear in the output log, and are highlighted by the text ${\color{magenta}\texttt{WARNING}}$. It is recommended that you should check these warnings messages carefully - usually they identify a real problem in your parameter file. If you are sure that the parameter identified is correct as you intended you can add an attribute `ignoreWarnings="yes"` to the parameter in question to suppress the error message.
+
+## `unrecognized parameter`
+
+If you see a message similar to:
+```
+unrecognized parameter [neutrinoMassSum in parameters/transferFunction/] (did you mean [neutrinoMassSummed]?)
+```
+this indicates that the named parameter, `neutrinoMassSum` in this case, was not recognized as a valid parameter name. Galacticus tells you where in your parameter file this parameter can be found (inside the `parameters/transferFunction/` section in this case), and also suggests what it thinks you might have intended - in this case the parameter name you probably wanted was `neutrinoMassSummed`. If you correct the name of the variable, the warning message will no longer appear.
+
+### Migrating parameter files to new versions
+
+**_Versioning of Galacticus is currently being revised - parameter migration may not work successfully until this is resolved_**
+
+The names and allowed values of parameters often change between versions
+of Galacticus. To permit easy and error-free migration between versions a script
+is provided to translate parameter files from earlier to later versions.
+To migrate a parameter file simply use:
+```
+    ./scripts/aux/parametersMigrate.pl parameters.xml newParameters.xml
+```
+By default, this script will translate from the previous to the current
+version of Galacticus. If your parameter file contains a `version`
+element then this will be used to determine which version of Galacticus the
+parameter file was constructed for. The migration script will then
+migrate the parameter file through all intermediate versions to bring it
+into compliance with the current version. You can also specify input and
+output versions directly:
+```
+    ./scripts/aux/parametersMigrate.pl parameters.xml newParameters.xml --inputVersion 0.9.0 --outputVersion 0.9.3
+```
+will convert `parameters.xml` from version 0.9.0 syntax to version 0.9.3 syntax.
+
 # Low CPU utilization with large numbers of output redshifts
 
 If a  model is failing to make use of the majority of the available CPU cycles, and you are running a model with a large number of output redshifts the problem may be that I/O to disk is limiting the rate at which merger trees can be processed. I/O occurs through the HDF5 library which provides caching functionality. Therefore, this problem can often
