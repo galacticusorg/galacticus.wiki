@@ -17,6 +17,12 @@ flowchart TB
   DynamicNotExist(See here)
   style DynamicNotExist fill:#74c7db
   click DynamicNotExist href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#dataset-xyz-does-not-exist-in-datasetsdynamic" "dummy"
+  ParameterEmptyValueQ{{"Error message includes the phrase 
+                    'empty value in parameter [xyz]'?"}}
+  ParameterEmptyValueQ --yes--> ParameterEmptyValue
+  ParameterEmptyValue(See here)
+  style ParameterEmptyValue fill:#74c7db
+  click ParameterEmptyValue href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#empty-value-in-parameter" "dummy"
   System{{Error message includes the phrase:}}
   System --Floating point exception--> FPE
   System --Segmentation fault--> SegFault
@@ -110,7 +116,20 @@ If you see this error, the first thing to try is to simply remove the file menti
 
 If the same error occurs again, please file a bug report using this [form](https://github.com/galacticusorg/galacticus/issues/new?assignees=abensonca&labels=bug&projects=&template=Bug-Report.yml&title=%5BBug%5D%3A+), providing as much information as you can so that we can diagnose and fix the problem.
 
-# Inconsistent assumptions
+# Empty value in parameter
+
+If you receive an error message of the form:
+```
+empty value in parameter [xyz]
+```
+this means that, in your parameter file, the named parameter (`xyz`) has no content in its `value` attribute. For example:
+```
+<xyz value=""/>
+```
+This is invalid - all parameters with a `value` attribute _must_ have a non-empty content for that value. To resolve this error, set the appropriate value in the named parameter.
+
+# Inconsistent assumptions for ram pressure models
+
 If you receive an error message of:
 ```
 only "disk" components are supported by the "simpleCylindrical" ramPressureStripping class
