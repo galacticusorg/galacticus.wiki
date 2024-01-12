@@ -40,6 +40,16 @@ output versions directly:
 ```
 will convert `parameters.xml` from version 0.9.0 syntax to version 0.9.3 syntax.
 
+## `multiple copies of parameter`
+
+If you see a message similar to:
+```
+multiple copies of parameter [cosmologyFunctions] present - only the first will be utilized
+```
+this indicates that the named parameter, `cosmologyFunctions` in this case, appears more than once in the same section of the parameter file. In most cases, Galacticus expects only a single copy of a parameter (exceptions to this are inside of specific classes which allow multiple copies of certain parameters, e.g. the `<nodeOperator value="multi">` parameter allows multiple `<nodeOperator....>` parameter inside of it - these will not cause warning messages). In this case, it is warning you that is is using the first copy, and will ignore the additional copies.
+
+Often, this can happen if you added a parameter to a parameter file without realizing that it was already present. You should check your parameter file carefully, and keep only the copy of the named parameter that you actually want - otherwise Galacticus might not be using the parameter settings that you intended.
+
 # Low CPU utilization with large numbers of output redshifts
 
 If a  model is failing to make use of the majority of the available CPU cycles, and you are running a model with a large number of output redshifts the problem may be that I/O to disk is limiting the rate at which merger trees can be processed. I/O occurs through the HDF5 library which provides caching functionality. Therefore, this problem can often
