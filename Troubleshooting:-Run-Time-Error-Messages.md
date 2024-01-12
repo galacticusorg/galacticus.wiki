@@ -137,28 +137,3 @@ The recommended approach is to include the relevant `ramPressureStripping` param
 </nodeOperator>
 ```
 This ensures that the ram pressure stripping model of the correct symmetry is found and utilized by the correct `nodeOperator`.
-
-# Unrecognized parameter names
-
-## Migrating parameter files to new versions
-
-**_Versioning of Galacticus is currently being revised - parameter migration may not work successfully until this is resolved_**
-
-The names and allowed values of parameters often change between versions
-of Galacticus. To permit easy and error-free migration between versions a script
-is provided to translate parameter files from earlier to later versions.
-To migrate a parameter file simply use:
-```
-    ./scripts/aux/parametersMigrate.pl parameters.xml newParameters.xml
-```
-By default, this script will translate from the previous to the current
-version of Galacticus. If your parameter file contains a `version`
-element then this will be used to determine which version of Galacticus the
-parameter file was constructed for. The migration script will then
-migrate the parameter file through all intermediate versions to bring it
-into compliance with the current version. You can also specify input and
-output versions directly:
-```
-    ./scripts/aux/parametersMigrate.pl parameters.xml newParameters.xml --inputVersion 0.9.0 --outputVersion 0.9.3
-```
-will convert `parameters.xml` from version 0.9.0 syntax to version 0.9.3 syntax.
