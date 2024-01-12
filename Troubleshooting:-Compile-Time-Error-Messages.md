@@ -23,5 +23,28 @@ source/foo.F90; line 76 [preprocessed line 86]; code 34
 ```
 tells you where the error occurred. In this case, the error occurs in file `source/foo.F90`, and at (or close to) line `76` of that file. Also reported is the error code (`34` here), which is typically not too useful. You'll also see that this line reports `preprocessed line 86`. Galacticus first pre-processes any Fortran file from the `source/` directory (manipulating the code in a variety of ways), and emits it to a similarly named file in `work/build/` with an extension `.p.F90` (so, `source/foo.F90` is pre-processed to become `work/build/foo.p.F90`). This part of the error message tells you the corresponding line causing the error in the pre-processed file - which is sometimes useful in tracking down errors that arise as a result of that pre-processing.
 
+The middle part of the error message:
+```
+   86 |   call bar(baz)
+      |                                  1
+Error: Symbol 'baz' at (1) has no IMPLICIT type
+```
+shows you the line of code that caused the error, along with the error message itself. Here the compiler is telling us that we're trying to use a symbol (a "symbol" refers to either a variable or a function name) `baz` of which it is unaware.
+
+The last line:
+```
+make: *** [work/build/foo.o] Error 1
+```
+is simply the `make` command telling you that, because an error occurred (in trying to make `work/build/foo.o` in this case) it is giving up.
+
+## Errors from the pre-processor
+
+You may also see errors that originate from Galacticus' pre-processor itself, which typically look something like:
+```
+foo: no matching unit closer was found for opener 'function bar(a,b,c) result(self)' at ./perl/Galacticus/Build/Baz.pm line 354, <$code> line 78
+```
+
+These can be identified by the path `perl/Galacticus/Build` which corresponds to the pre-processor. In the above, `foo` indicates the name of the preprocessor function which identified the error, and `./perl/Galacticus/Build/Baz.pm` indicates the file in which that function can be found. The error message itself is, in this case, `no matching unit closer was found for opener 'function bar(a,b,c) result(self)'` (which means that a `function` statement in a source file had no matching `end function` line).
+
 # Common error messages
 
