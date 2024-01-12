@@ -104,9 +104,32 @@ If you see this error, the first thing to try is to simply remove the file menti
 If the same error occurs again, please file a bug report using this [form](https://github.com/galacticusorg/galacticus/issues/new?assignees=abensonca&labels=bug&projects=&template=Bug-Report.yml&title=%5BBug%5D%3A+), providing as much information as you can so that we can diagnose and fix the problem.
 
 # Inconsistent assumptions
+If you receive an error message of:
+```
+only "disk" components are supported by the "simpleCylindrical" ramPressureStripping class
+```
+or
+```
+only "spheroid" components are supported by the "simpleSpherical" ramPressureStripping class
+```
+you are most likely attempting to use a ram pressure stripping model with a symmetry mismatched to the component to which it is being applied. For example, galactic disks have cylindrical symmetry - if you try to apply a ram pressure stripping model which assumes spherical symmetry to a disk component, you'll get an error like the above.
 
-* [Component not supported by `ramPressureStripping` class](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class)
-
+The recommended approach is to include the relevant `ramPressureStripping` parameter inside the corresponding `nodeOperator`. For example:
+```
+<nodeOperator value="ramPressureMassLossSpheroids">
+  <ramPressureStripping value="simpleSpherical">
+    <rateFractionalMaximum value="10.0"/>
+    <beta value="1"/>
+  </ramPressureStripping>
+</nodeOperator>
+<nodeOperator value="ramPressureMassLossDisks">
+  <ramPressureStripping value="simpleCylindrical"> 
+    <rateFractionalMaximum value="10.0"/>
+    <beta value="1"/>
+  </ramPressureStripping> 
+</nodeOperator>
+```
+This ensures that the ram pressure stripping model of the correct symmetry is found and utilized by the correct `nodeOperator`.
 
 # Unrecognized parameter names
 
