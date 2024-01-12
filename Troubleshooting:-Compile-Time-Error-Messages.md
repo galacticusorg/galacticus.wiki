@@ -48,3 +48,57 @@ These can be identified by the path `perl/Galacticus/Build` which corresponds to
 
 # Common error messages
 
+## Missing (or misnamed) function closer
+
+`Build_Children: no matching unit closer was found for opener 'function foo(a,b,c) result(self)' at /galacticus/perl/Galacticus/Build/SourceTree.pm line XYZ, <$code> line ABC.`
+
+This error means that the preprocessor could not find a matching closer line in a source file. An _opener_ is a line which begins a function (or subroutine, or module, or other code unit), such as `function foo` in the above. Every such opener must have a matching _closer_, in this case `end function foo`.
+
+If this error occurs then either:
+1. The closer line is entirely missing;
+2. The name of the function is incorrect, e.g. `end function foob` would not match `function foo`; or
+3. The name of of the function is missing from the closer, e.g. `end function` does not match `function foo`.
+
+## Derived-type must be abstract
+
+Error: Derived-type ‘foo’ declared at (1) must be ABSTRACT because ‘bar’ is DEFERRED and not overridden
+
+    Generally means that the named method has not been given a concrete implementation in the class - so the class can not be a concrete class. Commonly occurs if you forget to implement a function for the method, implement the function but forget to add a suitable procedure :: methodName => functionName or misspell methodName
+
+## Result mismatches
+
+procedure :: bar => fooBar; Error: Result mismatch for the overriding procedure ‘bar’ at (1): Rank mismatch in function result (2/1)
+
+    Function result variable must match that in the parent class
+
+## Private components
+
+Error: Component ‘foo’ at (1) is a PRIVATE component of ‘bar’
+
+    Compiler thinks you’re trying to call the default constructor - but you are not! Usually a mismatch in the arguments you are passing to the constructor with the ones it expects.
+
+## No rule to make target
+
+```
+Parse_Directives: failed parsing with message:
+
+mismatched tag at line 12, column 2, byte 579 at /home/abenson/perl5/lib/perl5/x86_64-linux-thread-multi/XML/Parser.pm line 187.
+
+<functionClass>
+<name>starFormationRateDisks</name>
+<descriptiveName>Rates for star formation in disks.</descriptiveName>
+<description>Class providing models of rates of star formation in disks.</description>
+<default>intgrtdSurfaceDensity</default>
+<method name="rate" >
+<description>Returns the rate (in units of $\mathrm{M}_\odot$ Gyr$^{-1}$) for star formation in the disk component of {\normalfont \ttfamily node}.</description>
+<type>double precision</type>
+<pass>yes</pass>
+<selfTarget>yes</selfTarget>
+<argument>type(treeNode), intent(inout), target :: node</argument>
+</functionClass>
+
+mismatched tag at line 12, column 2, byte 579 at /home/abenson/perl5/lib/perl5/x86_64-linux-thread-multi/XML/Parser.pm line 187.
+        ...propagated at /home/abenson/Galacticus/galacticus/perl/Galacticus/Build/SourceTree/Parse/Directives.pm line 101, <$code> line 19.
+```
+
+    Badly formed XML in a directive.
