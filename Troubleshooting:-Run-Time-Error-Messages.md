@@ -1,3 +1,6 @@
+As you are running Galacticus it's quite likely that you'll eventually run into an error. This page lists common types of such run-time errors, along with guidance on what they mean and how to fix them.
+
+For _compile-time_ errors (i.e. things that go wrong when you are actually running the compiled executable, `Galacticus.exe`) you should refer to this [page](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Compile-Time-Error-Messages). For other problems (Galacticus is not performing as you expect, or doing what you want) see the general troubleshooting [page](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting).
 
 # Error Message Diagnosis and Reporting
 
