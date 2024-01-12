@@ -14,6 +14,7 @@ flowchart TB
   DynamicNotExistQ{{"Error message includes the phrase 
                     'dataset 'xyz' does not exist in 'datasets/dynamic/..'?"}}
   DynamicNotExistQ --yes--> DynamicNotExist
+  DynamicNotExistQ --no--> ParameterEmptyValueQ
   DynamicNotExist(See here)
   style DynamicNotExist fill:#74c7db
   click DynamicNotExist href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#dataset-xyz-does-not-exist-in-datasetsdynamic" "dummy"
