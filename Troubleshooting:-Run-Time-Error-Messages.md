@@ -22,6 +22,7 @@ flowchart TB
   System --Segmentation fault--> SegFault
   System --Bus error--> Bus
   System --Illegal instruction--> Illegal
+  System --Command terminated by signal 9--> Signal9
   FPE(See here)
   style FPE fill:#74c7db
   click FPE href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#floating-point-errors-and-segfaults" "dummy"
@@ -30,19 +31,22 @@ flowchart TB
   click SegFault href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#floating-point-errors-and-segfaults" "dummy"
   Bus(See here)
   style Bus fill:#74c7db
-  click Bus href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#bus-errors-and-illegal-instructions" "dummy"
+  click Bus href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#bus-errors-illegal-instructions-and-signal-9" "dummy"
   Illegal(See here)
   style Illegal fill:#74c7db
-  click Illegal href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#bus-errors-and-illegal-instructions" "dummy"
+  click Illegal href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#bus-errors-illegal-instructions-and-signal-9" "dummy"
+  Signal9(See here)
+  style Signal9 fill:#74c7db
+  click Signal9 href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#bus-errors-illegal-instructions-and-signal-9" "dummy"
 ```
 
 ## Floating point errors and Segfaults
 
 A floating point exception or segmentation fault ("segfault") indicate a bug in Galacticus. These should never happen! If they do, please file a bug report using this [form](https://github.com/galacticusorg/galacticus/issues/new?assignees=abensonca&labels=bug&projects=&template=Bug-Report.yml&title=%5BBug%5D%3A+), providing as much information as you can so that we can diagnose and fix the problem.
 
-## Bus errors and Illegal instructions
+## Bus errors, Illegal instructions, and Signal 9
 
-Bus errors and Illegal instructions can sometimes occur if Galacticus runs out of memory. To see if this is a likely cause of the error, first look at the output log from Galacticus - you should see some reports of memory usage, which will look something like this:
+Bus errors, Illegal instructions, and Signal 9 can sometimes occur if Galacticus runs out of memory. To see if this is a likely cause of the error, first look at the output log from Galacticus - you should see some reports of memory usage, which will look something like this:
 ```
 Memory usage: 222.029 MB / 62.813 GB
 ```
