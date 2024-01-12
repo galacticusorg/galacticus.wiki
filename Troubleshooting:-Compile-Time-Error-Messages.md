@@ -59,30 +59,60 @@ If this error occurs then either:
 2. The name of the function is incorrect, e.g. `end function foob` would not match `function foo`; or
 3. The name of of the function is missing from the closer, e.g. `end function` does not match `function foo`.
 
+To fix this error, check that you have a matching `end` line in the source file, and that the name of the function/subroutine/module in that `end` line matches that in the opener.
+
 ## Derived-type must be abstract
 
+```
 Error: Derived-type ‘foo’ declared at (1) must be ABSTRACT because ‘bar’ is DEFERRED and not overridden
+```
 
-    Generally means that the named method has not been given a concrete implementation in the class - so the class can not be a concrete class. Commonly occurs if you forget to implement a function for the method, implement the function but forget to add a suitable procedure :: methodName => functionName or misspell methodName
+Generally means that the named method, `bar`, in the derived-type (i.e. `class`) named `foo` has not been given a concrete implementation in the class - so the class can not be a concrete class. The parent class has marked this method as `deferred` which means that it provides no implementation of the method, and so can not be a concrete class, and must instead be `abstract` (a class which is just a template for other classes, and can not actually be used itself). Any child class of this parent must therefore either provide an implementation of this method, or must itself be marked a being `abstract`.
+
+Commonly occurs if you forget to implement a function for the method, implemented the function (`baz`) but forget to add a suitable
+```
+procedure :: bar => baz
+```
+line in the `class` definition, or misspelled `bar` in this line.
+
+To fix this problem check that you _have_ a function in your class implementing this method, that you have the appropriate `procedure` line in the `class` definition, and that you have spelled the names of the method and function correctly.
 
 ## Result mismatches
 
+```
 procedure :: bar => fooBar; Error: Result mismatch for the overriding procedure ‘bar’ at (1): Rank mismatch in function result (2/1)
+```
 
-    Function result variable must match that in the parent class
+This error is telling you that the result returned by the function `fooBar` has a different rank than the function associated with method `bar` in the parent class. In this specific error `Rank mismatch in function result (2/1)` means that our function `fooBar` is returning a 2D array, while the parent classes function returned a 1D array. Ranks of function results of method must always match between parent and child classes.
+
+To fix this, change the rank of the function result in the function `fooBar` to match that in the parent. For example, in the above, the function result may have been defined using something like:
+```
+double precision, allocatable, dimension(:,:) :: fooBar
+```
+but should be:
+```
+double precision, allocatable, dimension(:) :: fooBar
+```
+to match the rank from the parent class.
 
 ## Private components
 
+```
 Error: Component ‘foo’ at (1) is a PRIVATE component of ‘bar’
+```
 
-    Compiler thinks you’re trying to call the default constructor - but you are not! Usually a mismatch in the arguments you are passing to the constructor with the ones it expects.
+This is often a confusing error message, which can be misleading. Usually, the cause is that you are calling the constructor for some class, but the arguments you are passing to it do not match those of any of the available constructors for that class. (The compiler then assumes that you're trying to default constructor, which simply sets all member variables of the object directly - but you are not! Since the content of the class is marked `private` these member variables can not be set, resulting in an error.)
 
-## No rule to make target
+Usually the cause of this error is a mismatch in the arguments you are providing to the constructor call, and those of the actual constructor that you intended to call. The mismatch could be in the number of arguments (i.e. missing one or more arguments, or having an extra argument), an argument with the wrong type, wrong dimension, of other attribute mismatch.
+
+To fix this error, find the constructor function that you intended to call and check carefully that the arguments you are providing in the call to the constructor match those that the constructor function is expecting.
+
+## `Parse_Directives` failed to parse
 
 ```
 Parse_Directives: failed parsing with message:
 
-mismatched tag at line 12, column 2, byte 579 at /home/abenson/perl5/lib/perl5/x86_64-linux-thread-multi/XML/Parser.pm line 187.
+mismatched tag at line 12, column 2, byte 579 at perl5/lib/perl5/x86_64-linux-thread-multi/XML/Parser.pm line 187.
 
 <functionClass>
 <name>starFormationRateDisks</name>
@@ -97,8 +127,10 @@ mismatched tag at line 12, column 2, byte 579 at /home/abenson/perl5/lib/perl5/x
 <argument>type(treeNode), intent(inout), target :: node</argument>
 </functionClass>
 
-mismatched tag at line 12, column 2, byte 579 at /home/abenson/perl5/lib/perl5/x86_64-linux-thread-multi/XML/Parser.pm line 187.
-        ...propagated at /home/abenson/Galacticus/galacticus/perl/Galacticus/Build/SourceTree/Parse/Directives.pm line 101, <$code> line 19.
+mismatched tag at line 12, column 2, byte 579 at perl5/lib/perl5/x86_64-linux-thread-multi/XML/Parser.pm line 187.
+        ...propagated at perl/Galacticus/Build/SourceTree/Parse/Directives.pm line 101, <$code> line 19.
 ```
 
-    Badly formed XML in a directive.
+This is an error message from the pre-processor. The pre-processor was attempting to parse a block of XML embedded in a Galacticus source file, but parsing that XML failed. The error message will include the XML that was being parsed (in the above, the section starting `<functionClass>`), and, below this, the error message reported by the XML parser. In this particular case, the XML parser reports `mismatched tag at line 12, column 2`. Looking at this line in the block of XML above we see that we have a closing `</functionClass>` tag, but this does not match the currently open tag, `<method>` - that means we are missing a closing `</method>` tag here. 
+
+To fix this type of problem, use the error message from the XML parser to help you understand why the XML is syntactically incorrect, and then correct it.
