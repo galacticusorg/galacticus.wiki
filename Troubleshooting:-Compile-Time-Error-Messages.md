@@ -1,6 +1,6 @@
 If you are developing Galacticus (adding new features, or modifying existing ones) it's very likely that you'll eventually run into an error while trying to compile Galacticus. This page lists common types of such compile-time errors, along with guidance on what they mean and how to fix them.
 
-For _run-time_ errors (i.e. things that go wrong when you are actually running the compiled executable, `Galacticus.exe`) you should refer to this [page](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting).
+For _run-time_ errors (i.e. things that go wrong when you are actually running the compiled executable, `Galacticus.exe`) you should refer to this [page](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Run-Time-Error-Messages). For other problems (Galacticus is not performing as you expect, or doing what you want) see the general troubleshooting [page](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting).
 
 To use the information on this page, search for an error message that most closely resembles that which you receive when you try to compile your code. Note that, throughout this page, we make use of the commonly used placeholder names, [`foo`, `bar`, and `baz`](https://en.wikipedia.org/wiki/Foobar) to represent the names of variables and functions. Of course, your error message will contain the names of the _actual_ variables and functions in Galacticus.
 
