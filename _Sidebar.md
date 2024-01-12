@@ -62,7 +62,8 @@
   </li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting">Troubleshooting</a></summary>
     <ul>
-      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Component-not-supported-by-ramPressureStripping-class">Component not supported by ramPressureStripping class</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Run-Time-Error-Messagess">Run-time error messages</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Compile-Time-Error-Messagess">Compile-time error messages</a></li>
     </ul>
 	</details>
   </li>
