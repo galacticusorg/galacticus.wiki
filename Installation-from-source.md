@@ -56,11 +56,11 @@ make
 make check
 make install
 ```
-* zlib [v1.3](https://zlib.net/zlib-1.3.tar.gz)
+* zlib [v1.3.1](https://zlib.net/zlib-1.3.1.tar.gz)
 ```
-wget https://zlib.net/zlib-1.3.tar.gz
-tar -vxzf zlib-1.3.tar.gz
-cd zlib-1.3
+wget https://zlib.net/zlib-1.3.1.tar.gz
+tar -vxzf zlib-1.3.1.tar.gz
+cd zlib-1.3.1
 ./configure --prefix=$INSTALL_PATH
 make
 make install
