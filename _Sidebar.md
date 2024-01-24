@@ -64,6 +64,7 @@
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Run-Time-Error-Messages">Run-time error messages</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Compile-Time-Error-Messages">Compile-time error messages</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Debugging">Debugging</a></li>
     </ul>
 	</details>
   </li>
