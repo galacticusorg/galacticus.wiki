@@ -39,19 +39,19 @@ flowchart TB
   System --Command terminated by signal 9--> Signal9
   FPE(See here)
   style FPE fill:#74c7db
-  click FPE href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#floating-point-errors-and-segfaults" "dummy"
+  click FPE href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages#floating-point-errors-and-segfaults" "dummy"
   SegFault(See here)
   style SegFault fill:#74c7db
-  click SegFault href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#floating-point-errors-and-segfaults" "dummy"
+  click SegFault href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages#floating-point-errors-and-segfaults" "dummy"
   Bus(See here)
   style Bus fill:#74c7db
-  click Bus href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#bus-errors-illegal-instructions-and-signal-9" "dummy"
+  click Bus href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages#bus-errors-illegal-instructions-and-signal-9" "dummy"
   Illegal(See here)
   style Illegal fill:#74c7db
-  click Illegal href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#bus-errors-illegal-instructions-and-signal-9" "dummy"
+  click Illegal href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages#bus-errors-illegal-instructions-and-signal-9" "dummy"
   Signal9(See here)
   style Signal9 fill:#74c7db
-  click Signal9 href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#bus-errors-illegal-instructions-and-signal-9" "dummy"
+  click Signal9 href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages#bus-errors-illegal-instructions-and-signal-9" "dummy"
 ```
 
 ## Floating point errors and Segfaults
