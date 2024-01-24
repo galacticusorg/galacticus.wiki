@@ -2,6 +2,7 @@ This page contains information to help you when Galacticus fails, or doesn't do 
 
 * For errors that occur when you are trying to compile Galacticus from source, see "[Compile Time Error Messages](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Compile-Time-Error-Messages)"
 * For errors that occur when you are running Galacticus, see "[Run Time Error Messages](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Run-Time-Error-Messages)"
+* For debugging help as you are developing Galacticus, see "[Debugging](https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Debugging)"
 
 Beyond actual error messages, sometimes Galacticus may be working (i.e. running without any error message), but not performing as you want. The remainder of this page describes some common problems that you may encounter when running Galacticus and offers advice about how to resolve them.
 
