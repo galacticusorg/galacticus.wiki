@@ -17,20 +17,20 @@ flowchart TB
   DynamicNotExistQ --no--> ParameterEmptyValueQ
   DynamicNotExist(See here)
   style DynamicNotExist fill:#74c7db
-  click DynamicNotExist href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting#dataset-xyz-does-not-exist-in-datasetsdynamic" "dummy"
+  click DynamicNotExist href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Run-Time-Error-Messages#dataset-xyz-does-not-exist-in-datasetsdynamic" "dummy"
   ParameterEmptyValueQ{{"Error message includes the phrase 
                     'empty value in parameter [xyz]'?"}}
   ParameterEmptyValueQ --yes--> ParameterEmptyValue
   ParameterEmptyValueQ --no--> RamPressureComponentQ
   ParameterEmptyValue(See here)
   style ParameterEmptyValue fill:#74c7db
-  click ParameterEmptyValue href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#empty-value-in-parameter" "dummy"
+  click ParameterEmptyValue href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting:-Run-Time-Error-Messages%3A-Run-Time-Error-Messages#empty-value-in-parameter" "dummy"
   RamPressureComponentQ{{"Error message includes the phrase 
                     'only ＂xyz＂ components are supported by the ＂abc＂ ramPressureStripping class'?"}}
   RamPressureComponentQ --yes--> RamPressureComponent
   RamPressureComponent(See here)
   style RamPressureComponent fill:#74c7db
-  click RamPressureComponent href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages/_edit#inconsistent-assumptions-for-ram-pressure-models" "dummy"
+  click RamPressureComponent href "https://github.com/galacticusorg/galacticus/wiki/Troubleshooting%3A-Run-Time-Error-Messages#inconsistent-assumptions-for-ram-pressure-models" "dummy"
   System{{Error message includes the phrase:}}
   System --Floating point exception--> FPE
   System --Segmentation fault--> SegFault
