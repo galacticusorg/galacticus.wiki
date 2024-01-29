@@ -134,3 +134,17 @@ mismatched tag at line 12, column 2, byte 579 at perl5/lib/perl5/x86_64-linux-th
 This is an error message from the pre-processor. The pre-processor was attempting to parse a block of XML embedded in a Galacticus source file, but parsing that XML failed. The error message will include the XML that was being parsed (in the above, the section starting `<functionClass>`), and, below this, the error message reported by the XML parser. In this particular case, the XML parser reports `mismatched tag at line 12, column 2`. Looking at this line in the block of XML above we see that we have a closing `</functionClass>` tag, but this does not match the currently open tag, `<method>` - that means we are missing a closing `</method>` tag here. 
 
 To fix this type of problem, use the error message from the XML parser to help you understand why the XML is syntactically incorrect, and then correct it.
+
+## Missing keyword name
+
+```
+foo=bar(compute=.false.,fast=.false.,baz)
+   |                                 1
+Error: Missing keyword name in actual argument list at (1)
+```
+
+Here we make a function call and make use of named arguments (e.g. `compute=.false.` here - we are naming the argument `compute` of the function and assigning it a value, `=.false.`, which allows us to put the arguments in any order, not just the order that they appear in the function itself). In this case, after the first named argument, _all_ arguments must be named. So, the above should be changed to:
+```
+foo=bar(compute=.false.,fast=.false.,darkMatterHaloScale_=baz)
+```
+for example (assuming that the argument you want to pass `baz` to was named `darkMatterHaloScale_` in the function itself).
