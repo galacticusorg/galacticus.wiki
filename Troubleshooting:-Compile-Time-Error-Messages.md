@@ -148,3 +148,22 @@ Here we make a function call and make use of named arguments (e.g. `compute=.fal
 foo=bar(compute=.false.,fast=.false.,darkMatterHaloScale_=baz)
 ```
 for example (assuming that the argument you want to pass `baz` to was named `darkMatterHaloScale_` in the function itself).
+
+## Not a member of the `functionClass` structure
+
+```
+Galacticus::Build::SourceTree::Process::Constructor::Process_Constructors():meta:26
+ 463 |  self%foo=foo
+   |             1
+Error: ‘foo’ at (1) is not a member of the ‘functionclass’ structure
+```
+
+This error occurs because the object `self` is a member of a class that does not contain a variable called `foo`. This type of error often occurs in constructors, particularly if you include a directive:
+```
+!![
+<constructorAssign variables="foo"/>
+!!]
+```
+which says to take the argument `foo` to this constructor and assign it to a variable named `foo` in the object (`self`) being constructed. We typically do this as the value of `foo` is something that we later want to use in one of the class' methods.
+
+The solution to this is to add a variable named `foo` to the type definition for this class (with the same type and rank as the argument `foo` in the constructor).
