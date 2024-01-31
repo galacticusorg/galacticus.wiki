@@ -164,3 +164,16 @@ The recommended approach is to include the relevant `ramPressureStripping` param
 </nodeOperator>
 ```
 This ensures that the ram pressure stripping model of the correct symmetry is found and utilized by the correct `nodeOperator`.
+
+# Unable to find data file
+
+An error of the form:
+```
+Fatal error:
+Unable to find data file "./static/foo/bar.xml"
+```
+means that Galacticus is looking for a data file (that it needs to read at run time), but is not finding it. Most commonly this is because you do not have the environment variable `GALACTICUS_DATA_PATH` set. This environment variable must be set to the path where you installed the [`datasets`](https://github.com/galacticusorg/datasets) repo. You can do this using, e.g.:
+```
+export GALACTICUS_DATA_PATH=/path/to/where/you/installed/datasets
+```
+(putting in the correct path of course).
