@@ -98,10 +98,11 @@
           <li><a href="https://galacticusorg.github.io/galacticus/dev/bench/milkyWayModel">Milky Way model</a></li>
 	</ul>
       </li>
-      <li>Validation plots
+      <li>Validation plots and data
 	<ul>
           <li><a href="https://galacticusorg.github.io/galacticus/dev/valid/darkMatterOnlySubhalos/">Dark matter only subhalos</a></li>
           <li><a href="https://galacticusorg.github.io/galacticus/dev/valid/milkyWayModel">Milky Way model</a></li>
+          <li><a href="https://galacticusorg.github.io/galacticus/dev/valid/strongLensing">Strong lensing calculations</a></li>
 	</ul>
       </li>
     </ul>
