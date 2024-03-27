@@ -51,6 +51,34 @@ this indicates that the named parameter, `cosmologyFunctions` in this case, appe
 
 Often, this can happen if you added a parameter to a parameter file without realizing that it was already present. You should check your parameter file carefully, and keep only the copy of the named parameter that you actually want - otherwise Galacticus might not be using the parameter settings that you intended.
 
+# Non-deterministic per-tree random number sequences
+
+Each merger tree in Galacticus is assigned its own random number generator (which is used for building trees via extended Press-Schechter theory, sampling subhalo orbital parameters from distribution functions, etc.). The random seed for this random number generator is set to `seed`+`treeIndex`, where `seed` is typically a value set via the parameter file - for example, for the commonly-used GSL random number generator class a parameter file might contain:
+```
+  <randomNumberGenerator value="GSL">
+    <seed value="219"/>
+  </randomNumberGenerator>
+```
+
+In the above, `treeIndex` is the numerical index of the tree. This ensures that each tree has a unique random number sequence, determined by the `treeIndex`. As such, the sequence of random numbers for each tree will be identical every time a model is run (allowing for deterministic behavior).
+
+Many random number generators (including the `GSL` class) allow for the `seed` to be offset by either the OpenMP thread number, the MPI process number, or both. This can be necessary in other applications (e.g. MCMC simulations) where each thread/process is required to produce different sequences of random numbers. However, for tree building this results in non-deterministic behavior - if you re-run the same model, a given tree may be processed by a different thread/process and so will receive a different `seed`, resulting in completely different tree structure and evolution.
+
+Potentially worse, it's possible in this case for two or more trees to be run with exactly the same seed, resulting in identical (or, at least, strongly correlated) trees.
+
+If such behavior is detected, you will see a warning message:
+```
+WARNING: per-tree random number sequences may not be deterministic
+```
+
+For the `GSL` random number generator class, deterministic behavior is the default. If you see the above message you can enforce deterministic behavior by explicitly disabling offsetting of the seed by OpenMP thread number or MPI process number:
+```
+  <randomNumberGenerator value="GSL">
+    <seed value="219"/>
+    <mpiRankOffset value="false"/>
+    <ompThreadOffset value="false"/>                                                                                                                                                                                                                                  </randomNumberGenerator>
+```
+
 # Low CPU utilization with large numbers of output redshifts
 
 If a  model is failing to make use of the majority of the available CPU cycles, and you are running a model with a large number of output redshifts the problem may be that I/O to disk is limiting the rate at which merger trees can be processed. I/O occurs through the HDF5 library which provides caching functionality. Therefore, this problem can often
