@@ -4,7 +4,18 @@ The following are a collection of useful reference works (papers, presentations,
 
 * "[Introduction to Cosmology](http://carina.fcaglp.unlp.edu.ar/extragalactica/Bibliografia/Ryden_IntroCosmo.pdf)" - Barbara Ryden's upper-level undergrad textbook - a nice introduction to the basics of cosmology
 
+# Linear growth of structure
+
+* [Lecture 3](https://people.astro.umass.edu/~hjmo/astro850/lecture3.pdf) of Hojun Mo's class "Formation and evolution of galaxies" has a detailed derivation of the growth of small perturbations in an expanding universe
+
 # Power spectra
 
-# Merger trees
+* [Lecture 4](https://people.astro.umass.edu/~hjmo/astro850/lecture4.pdf) of Hojun Mo's class "Formation and evolution of galaxies" explains how the power spectrum is defined and computed
 
+# Nonlinear collapse
+
+* [Lecture 5](https://people.astro.umass.edu/~hjmo/astro850/lecture5.pdf) of Hojun Mo's class "Formation and evolution of galaxies" derives solutions for spherical collapse of nonlinear perturbations
+
+# Dark matter halos and Merger trees
+
+* [Lecture 6](https://people.astro.umass.edu/~hjmo/astro850/lecture6.pdf) of Hojun Mo's class "Formation and evolution of galaxies" explains dark matter halos, the derivation of the Press-Schechter mass function, and has a simple overview of how this is used to construct merger trees
