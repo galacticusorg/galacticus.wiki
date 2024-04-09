@@ -1,6 +1,6 @@
 **MacOS support is in beta-testing - this may or may not work for you. Please report success or failure in the [discussion forum](https://github.com/galacticusorg/galacticus/discussions).**
 
-This assumes that you want to install Galacticus in a folder called `Galacticus` from your home directory.
+This assumes that you want to install a pre-compiled Galacticus in a folder called `Galacticus` from your home directory. (You can also attempt to [install Galacticus from source](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS) - usually necessary only if you want to modify the code.)
 
 1. Download and unpack the [source](https://github.com/galacticusorg/galacticus/archive/master.zip) and [datasets](https://github.com/galacticusorg/datasets) that are needed at run-time:
 
