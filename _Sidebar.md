@@ -1,12 +1,10 @@
 <ul>
   <li><details><summary>Installation</summary>
-	<ul>
-	  <li><a href="https://github.com/galacticusorg/galacticus/wiki#installing-using-a-pre-compiled-binary">Using Pre-compiled Binaries (Linux)</a></li>
-	  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS">Using Pre-compiled Binaries (MacOS)</a></li>
-	  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source">Installation from source (Linux)</a>
-	  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS">Installation from source (MacOS)</a></li>
-        </ul>
-	</li>
+    <ul>
+	<li><a href="https://github.com/galacticusorg/galacticus/wiki#installing-using-a-pre-compiled-binary">Using Pre-compiled Binaries (Linux)</a></li>
+	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS">Using Pre-compiled Binaries (MacOS)</a></li>
+	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source">Installation from source (Linux)</a>
+        <li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS">Installation from source (MacOS)</a></li>
 	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus">Containerized Galacticus</a></li>
 	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Advanced-Compilation-Options">Advanced compilation options</a></li>
 	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Verions-and-Releases">Versions and releases</a>	</li>
