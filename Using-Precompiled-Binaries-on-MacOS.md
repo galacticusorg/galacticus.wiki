@@ -1,4 +1,4 @@
-**MacOS support is in beta-testing - this may or may not work for you. Please report success or failure to [Andrew Benson](mailto:abenson@carnegiescience.edu).**
+**MacOS support is in beta-testing - this may or may not work for you. Please report success or failure in the [discussion forum](https://github.com/galacticusorg/galacticus/discussions).**
 
 This assumes that you want to install Galacticus in a folder called `Galacticus` from your home directory.
 
@@ -15,7 +15,7 @@ mv galacticus-master galacticus
 mv datasets-master datasets
 ```
 
-2. Download the pre-compiled binar  and the tools package, move them to the `~/Galacticus` folder, and unpack it:
+2. Download the pre-compiled binary and the tools package, move them to the `~/Galacticus` folder, and unpack it:
 
 * For x86 chips (older Macs):
 ```
