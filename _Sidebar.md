@@ -90,6 +90,7 @@
 	</details>
   </li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics">Metrics</a></summary></details></li>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Reference-Library">Reference library</a></summary></li>
   <li><details><summary>Reference models</summary>
     <ul>
       <li>Benchmarks and validation scores
