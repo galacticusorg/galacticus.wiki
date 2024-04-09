@@ -5,7 +5,7 @@
 	  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Using-Precompiled-Binaries-on-MacOS">Using Pre-compiled Binaries (MacOS)</a></li>
 	  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source">Installation from source (Linux)</a>
 	  <li><a href="https://github.com/galacticusorg/galacticus/wiki/Installation-from-source-on-MacOS">Installation from source (MacOS)</a></li>
-
+        </ul>
 	</li>
 	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Containerized-Galacticus">Containerized Galacticus</a></li>
 	<li><a href="https://github.com/galacticusorg/galacticus/wiki/Advanced-Compilation-Options">Advanced compilation options</a></li>
