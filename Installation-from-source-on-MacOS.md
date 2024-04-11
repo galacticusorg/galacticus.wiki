@@ -234,7 +234,7 @@ sudo perl -MCPAN -e 'force("install","Sub::Identify")'
 ## Install Galacticus
 
 ```
-git clone https://github.com/galacticusorg/galacticus.github
+git clone https://github.com/galacticusorg/galacticus.git
 cd galacticus
 export GALACTICUS_EXEC_PATH=`pwd`
 export FCCOMPILER=gfortran-mp-12
