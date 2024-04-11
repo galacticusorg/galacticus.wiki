@@ -7,7 +7,10 @@ A beta-release of an installation script (that automates the process of installi
 If you don't already have the Xcode command line tools installed, install them now:
 
 ```
-xcode-select --install
+if [[ ! $(xcode-select -p) ]]; then
+    xcode-select --install
+fi
+export PATH=$PATH:/opt/local/bin:/usr/local/bin
 ```
 
 ## Install MacPorts
@@ -16,16 +19,16 @@ Download the appropriate MacPorts for your system. The following will detect you
 ```
 os_ver=$(sw_vers -productVersion)
 IFS='.' read -r -a ver <<< "$os_ver"
-if [[ "${OS_VER}" -eq 11 ]]; then
+if [[ "${ver}" -eq 11 ]]; then
     macportsversion=2.7.1
     macportsbase=2.7.1-11-BigSur
-elif [[ "${OS_VER}" -eq 12 ]]; then
+elif [[ "${ver}" -eq 12 ]]; then
     macportsversion=2.9.1
     macportsbase=2.9.1-12-Monterey
-elif [[ "${OS_VER}" -eq 13 ]]; then
+elif [[ "${ver}" -eq 13 ]]; then
     macportsversion=2.9.1
     macportsbase=2.9.1-13-Ventura
-elif [[ "${OS_VER}" -eq 14 ]]; then
+elif [[ "${ver}" -eq 14 ]]; then
     macportsversion=2.9.1
     macportsbase=2.9.1-14-Sonoma
 else
@@ -149,7 +152,7 @@ sudo perl -MCPAN  -e 'install Bundle::CPAN'
 
 First, install `CPAN`:
 ```
-if [[ "${OS_VER}" -ge 14 ]]; then
+if [[ "${ver}" -ge 14 ]]; then
     sudo port install openssl11
     export OPENSSL_PREFIX=/opt/local/libexec/openssl11
 fi
@@ -187,7 +190,7 @@ Can't locate object method "install" via package "Cwd" at -e line 1.
 just ignore it - it means you already have the package installed.
 
 ```
-if [[ "${OS_VER}" -eq 14 ]]; then
+if [[ "${ver}" -eq 14 ]]; then
     PERLCFLAGS=-I/Library/Developer/CommandLineTools/SDKs/MacOSX14.2.sdk/System/Library/Perl/5.30/darwin-thread-multi-2level/CORE perl -MCPAN -e 'force("install","Alien::Base::Wrapper")'
 else
     PERLCFLAGS=
@@ -203,7 +206,7 @@ sudo CFLAGS=${PERLCFLAGS} perl -MCPAN -e 'force("install","Alien::Base::Wrapper"
 sudo  perl -MCPAN -e 'force("install","Alien::Libxml2")'
 sudo perl -MCPAN -e 'force("install","XML::LibXML::SAX")'
 sudo perl -MCPAN -e 'force("install","XML::LibXML::SAX::Parser")'
-if [[ "${OS_VER}" -ge 12 ]]; then
+if [[ "${ver}" -ge 12 ]]; then
     # For OS versions 12 and above we need to ensure that the ParserDetails.ini is set up.
     sudo perl -MXML::SAX -e "XML::SAX->add_parser('XML::SAX::PurePerl')->save_parsers()" || true
     sudo perl -MXML::SAX -e "XML::SAX->add_parser('XML::LibXML::SAX::Parser')->save_parsers()" 
