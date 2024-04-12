@@ -94,9 +94,9 @@ curl -L https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.20/src/
 tar -vxzf hdf5-1.8.20.tar.gz 
 cd hdf5-1.8.20 
 sed -E -i~ 's/^(# *include +<limits\.h>.*)$/\1\n#include <sys\/syslimits.h>\n/' src/H5private.h src/H5public.h
-if   [[ "${ver}" -ge 13 ]]; then
+if   [[ "${ver}" -eq 13 ]]; then
     HDF5LDFLAGS="$LDFLAGS -Wl,-ld_classic"
-elif [[ "${ver}" -ge 14 ]]; then
+elif [[ "${ver}" -eq 14 ]]; then
     HDF5CFLAGS=-I/Library/Developer/CommandLineTools/SDKs/MacOSX14.2.sdk/usr/include
     mkdir sys
     cp /Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk/usr/include/sys/cdefs.h sys/
@@ -249,6 +249,9 @@ export FCCOMPILER=gfortran-mp-12
 export CCOMPILER=gcc-mp-12
 export CPPCOMPILER=g++-mp-12
 export GALACTICUS_FCFLAGS="-fintrinsic-modules-path /usr/local/include -fintrinsic-modules-path /usr/local/finclude -L/usr/local/lib -L/opt/local/lib"
+if [[ "${ver}" -eq 13 ]]; then
+    export GALACTICUS_FCFLAGS="$GALACTICUS_FCFLAGS -Wl,-ld_classic"
+fi
 export GALACTICUS_CFLAGS="-I/usr/local/include -I/opt/local/include"
 export GALACTICUS_CPPFLAGS="-I/usr/local/include -I/opt/local/include"
 make -j Galacticus.exe
