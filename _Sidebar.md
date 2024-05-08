@@ -75,6 +75,7 @@
       <li>Coding tutorials</li>
       <ul>
          <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Creating-a-new-class">Creating a new class</a></li>
+         <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Traversing-a-merge-tree">Traversing merger trees</a></li>
       </ul>
     </ul>
 	</details>
