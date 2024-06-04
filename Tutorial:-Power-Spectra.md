@@ -98,7 +98,7 @@ Finally we specify a file to output the results to, and a set of redshifts at wh
 
 # Understanding the output
 
-The output file ```powerSpectrum.hdf5``` is an [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) file - it contains datasets organized into a hierarchical tree of "groups" (like files in a directories in a filesystem). Most programming languages have tools to interact with HDF5 files. Here we'll explore the output file using the command-line tools [```h5ls```](https://docs.hdfgroup.org/hdf5/develop/_view_tools_view.html#subsecViewToolsViewContent_h5ls) and [```h5dump```](https://docs.hdfgroup.org/hdf5/develop/_view_tools_view.html#subsecViewToolsViewContent_h5dump). 
+The output file ```powerSpectrum.hdf5``` is an [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) file - it contains datasets organized into a hierarchical tree of "groups" (like files in a directories in a filesystem). Most programming languages have tools to interact with HDF5 files. Here we'll explore the output file using the command-line tools [```h5ls```](https://docs.hdfgroup.org/archive/support/HDF5/doc/RM/Tools.html#Tools-Ls) and [```h5dump```](https://docs.hdfgroup.org/archive/support/HDF5/doc/RM/Tools.html#Tools-Dump). 
 
 To see the content of the file use:
 ```
