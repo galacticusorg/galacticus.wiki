@@ -103,7 +103,7 @@ Any problems with the parameters will be reported. As an example, try running th
 ```
 The output should be:
 ```
-Parameter 'treeNodeMethodSpin' has multiple values
+Parameter 'componentSpin' has multiple values
 ```
 informing you that a parameter appears multiple times in the file.
 
@@ -141,13 +141,13 @@ ambiguous value for parameter [countTrees]
 ```
 indicate that you have mixed the new and old-styles of parameters, for example:
 ```xml
-<countTrees value=10"> <!-- New-style is to define the value via the value attribute here. -->
-  <value>20</value>    <!-- Old-style is to define the value in a seperate value element.  -->
+<countTrees value="10"> <!-- New-style is to define the value via the value attribute here. -->
+  <value>20</value>    <!-- Old-style is to define the value in a separate value element.  -->
 </countTrees>
 ```
 which leads to an ambiguous choice of value for this parameter. The old-style, while still supported, is deprecated and should not be used, so replace the above with:
 ```xml
-<countTrees value=10"/>
+<countTrees value="10"/>
 ```
 
 ### Unrecognized parameter
