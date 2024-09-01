@@ -35,7 +35,7 @@ Many of the HDF5 attributes discussed in this document are indicated to
 be scalar (rank 0) attributes. It is allowable within the standard that
 these be pseudo-scalars (rank 1 arrays contaning a single element). This
 allows such attributes to be created using the
-[h5lt](https://support.hdfgroup.org/HDF5/doc/HL/RM_H5LT.html) API for
+[h5lt](https://docs.hdfgroup.org/hdf5/v1_14/group___h5_l_t.html) API for
 example.
 
 Example File Structure
