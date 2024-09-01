@@ -124,7 +124,7 @@ The parameters have the following meanings:
 
 # Understanding the output
 
-The output file ```haloMassFunction.hdf5``` is an [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) file - it contains datasets organized into a hierarchical tree of "groups" (like files in a directories in a filesystem). Most programming languages have tools to interact with HDF5 files. Here we'll explore the output file using the command-line tools [```h5ls```](https://docs.hdfgroup.org/archive/support/HDF5/doc/RM/Tools.html#Tools-Ls) and [```h5dump```](https://docs.hdfgroup.org/archive/support/HDF5/doc/RM/Tools.html#Tools-Dump). 
+The output file ```haloMassFunction.hdf5``` is an [HDF5](https://docs.hdfgroup.org/hdf5/v1_14/_intro_h_d_f5.html) file - it contains datasets organized into a hierarchical tree of "groups" (like files in a directories in a filesystem). Most programming languages have tools to interact with HDF5 files. Here we'll explore the output file using the command-line tools [```h5ls```](https://docs.hdfgroup.org/archive/support/HDF5/doc/RM/Tools.html#Tools-Ls) and [```h5dump```](https://docs.hdfgroup.org/archive/support/HDF5/doc/RM/Tools.html#Tools-Dump). 
 
 To see the content of the file use:
 ```
