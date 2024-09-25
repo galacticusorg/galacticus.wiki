@@ -16,7 +16,7 @@ The "API" for Galacticus consists of:
 
 Changes to the format or syntax of any of these files are considered to incompatible API changes. Note that additions to the formats that don't break backward compatibility (e.g. adding a new class with new parameters) _are_ backwards compatible and so do not require a major version increment. 
 
-Versions are implemented through GitHub's "[release](https://docs.github.com/en/github/administering-a-repository/releasing-projects-on-github/about-releases)" mechanism, and so are based on `git` "[tags](https://git-scm.com/book/en/Git-Basics-Tagging)". Associated with each release are a statically-linked binary executable and documentation. Additionally a Docker image is built for each version, which can be retrieved using `docker pull galacticusorg/galacticus:X.Y.Z`.
+Versions are implemented through GitHub's "[release](https://docs.github.com/en/github/administering-a-repository/releasing-projects-on-github/about-releases)" mechanism, and so are based on `git` "[tags](https://git-scm.com/book/en/v2/Git-Basics-Tagging)". Associated with each release are a statically-linked binary executable and documentation. Additionally a Docker image is built for each version, which can be retrieved using `docker pull galacticusorg/galacticus:X.Y.Z`.
 
 The Galacticus `datasets` repo has corresponding versions - it's recommended to using matching versions of the [`galacticus`](https://github.com/galacticusorg/galacticus) and [`datasets`](https://github.com/galacticusorg/galacticus) repos.
 
