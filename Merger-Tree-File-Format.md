@@ -768,7 +768,12 @@ Standard Datasets
 `forestWeight`: A weight factor specifying the number density of each forest
     required to construct a representative sample. If not present, it is
     acceptable to assume that the weight is 1/`boxSize`<sup>3</sup>
-    if that attribute is present in the `simulation` group.
+    if that attribute is present in the `simulation` group. In cases where a
+    simulation has been split into multiple subvolumes, the `forestWeight`
+    should still be the weight required to construct a representative sample
+    from the _entire_ volume. That is, for a cubic simulation of side length
+    $L$ split into $N$ equal-volume subvolumes, `forestWeight` should be
+    $1/L^3$ in each subvolume's merger tree file, _not_ $N/L^3$.
 
 Forests Group
 =============
