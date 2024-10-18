@@ -30,6 +30,7 @@
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees">Using N-body Merger Trees</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones">Generating Mock Catalogs with Lightcones</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters">Constraining Galacticus parameters</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-galaxy-merger-trees">Generating galaxy merger trees</a></li>
     </ul>
   </details>
   </li>
