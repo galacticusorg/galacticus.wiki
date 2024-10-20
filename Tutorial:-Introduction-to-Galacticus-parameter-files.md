@@ -170,7 +170,7 @@ The value must have the correct "type" for each parameter. For example, you can 
 * Reals, e.g. "`5.432e-8`";
 * Booleans, e.g. "`true`", "`false`".
 
-In the [Functions](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#chapter.3) section of the documentation a parameter description defines the cardinality, for example, the [`haloMassFunctionShethTormen`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#subsection.3.60.11) class details the following parameters:
+In the [Functions](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#chapter.3) section of the documentation a parameter description defines the cardinality, for example, the [`haloMassFunctionShethTormen`](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.haloMassFunctionShethTormen) class details the following parameters:
 
 > _Parameters_<br>
 > `[a]` (real; 0,1) {`0.707e0`} The parameter $a$ in the Sheth et al. [2001] halo mass function fit.<br>
