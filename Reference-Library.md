@@ -18,7 +18,7 @@ The following are a collection of useful reference works (papers, presentations,
 
 # Dark matter
 
-* [A Primer on Dark Matter](https://arxiv.org/abs/2411.05062)
+* [A Primer on Dark Matter](https://arxiv.org/abs/2411.05062) _In this article we review the basic evidence for dark matter and the role it plays in cosmology and astrophysics, and discuss experimental searches and potential candidates. Rather than targeting researchers in the field, we aim to provide an accessible and concise summary of the most important ideas and results, which can serve as a first entry point for advanced undergraduate students of physics or astronomy._
 
 # Dark matter halos and Merger trees
 
