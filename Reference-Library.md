@@ -16,6 +16,10 @@ The following are a collection of useful reference works (papers, presentations,
 
 * [Lecture 5](https://people.astro.umass.edu/~hjmo/astro850/lecture5.pdf) of Hojun Mo's class "Formation and evolution of galaxies" derives solutions for spherical collapse of nonlinear perturbations
 
+# Dark matter
+
+* [A Primer on Dark Matter](https://arxiv.org/abs/2411.05062)
+
 # Dark matter halos and Merger trees
 
 * [Lecture 6](https://people.astro.umass.edu/~hjmo/astro850/lecture6.pdf) of Hojun Mo's class "Formation and evolution of galaxies" explains dark matter halos, the derivation of the Press-Schechter mass function, and has a simple overview of how this is used to construct merger trees
