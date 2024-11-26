@@ -324,7 +324,7 @@ The other key part of the base parameter file is in defining the target datasets
     <redshiftInterval                     value="1"      />
     <computeScatter                       value="false"  />
     <systematicErrorPolynomialCoefficient value="0.0 0.0"/>
-    <likelihoodBin                        value="11"     />
+    <likelihoodBins                       value="9"      />
   </outputAnalysis>
 ```
 This tells Galacticus to compute its prediction for the stellar mass-halo mass relation of [Leauthaud et al. (2012)](http://adsabs.harvard.edu/abs/2012ApJ...744..159L) - specifically in the first redshift interval ([Leauthaud et al. (2012)](http://adsabs.harvard.edu/abs/2012ApJ...744..159L) compute the relation in three redshift intervals), and to compute the likelihood of the model given this dataset using only halo mass bin number 11 (since for this simple tutorial we only compute halos falling within that bin). The `computeScatter` option is set to `false` such that we compute the mean of the relation - if it were instead set to `true` the scatter in the relation would be computed instead. The `systematicErrorPolynomialCoefficient` parameter allows for the possibility of including and constraining a model of observational systematic errors here, but we ignore it for now (setting the values of this parameter to zero).
