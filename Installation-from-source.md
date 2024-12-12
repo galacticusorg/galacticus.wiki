@@ -122,6 +122,7 @@ Galacticus uses Perl during compilation to preprocess the source code. The follo
 * Term::ANSIColor:triangular_flag_on_post:
 * Text::Table:triangular_flag_on_post:
 * Text::Template:triangular_flag_on_post:
+* Text::Levenshtein:triangular_flag_on_post:
 * XML::LibXML::PrettyPrint
 * XML::SAX::ParserFactory:triangular_flag_on_post:
 * XML::Simple:triangular_flag_on_post:
