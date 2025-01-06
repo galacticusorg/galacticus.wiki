@@ -173,13 +173,13 @@ We begin by specifying the "task" to perform - we choose `posteriorSample` which
 
 ```
   <posteriorSampleLikelihood value="galaxyPopulation">
-    <baseParametersFileName   value="parameters/tutorials/mcmcBase.xml"      />
-    <failedParametersFileName value="./failedParameters.xml"/>
-    <randomize                value="false"                                    />
-    <evolveForestsVerbosity   value="0"                                        />
+    <baseParametersFileName   value="parameters/tutorials/mcmcBase.xml"/>
+    <failedParametersFileName value="./failedParameters.xml"           />
+    <randomize                value="false"                            />
+    <evolveForestsVerbosity   value="silent"                           />
   </posteriorSampleLikelihood>
 ```
-In this section we specify how the likelihood function for the model should be computed. Many different likelihood functions can be used, but here we use the `galaxyPopulation` likelihood function - which causes Galacticus to run a model generating a population of galaxies, computed some observables from that population, and then find the likelihood of that model given some target datasets. We specify a `baseParametersFileName` which gives the path to a parameter file describing the galaxy population model to run - this will be described in more detail below. We also specify a path for the output of failed parameter sets - sometimes while exploring the model parameter space a model will fail to complete - its parameters will be output to this file for further exploration. The `randomize` option specifies whether or not to change the random number seed for the model on each evaluation. Finally, we set `evolveForestsVerbosity` to 0 to switch off output of logging messages while running the galaxy population calculation (this just keeps the amount of output reasonable).
+In this section we specify how the likelihood function for the model should be computed. Many different likelihood functions can be used, but here we use the `galaxyPopulation` likelihood function - which causes Galacticus to run a model generating a population of galaxies, computed some observables from that population, and then find the likelihood of that model given some target datasets. We specify a `baseParametersFileName` which gives the path to a parameter file describing the galaxy population model to run - this will be described in more detail below. We also specify a path for the output of failed parameter sets - sometimes while exploring the model parameter space a model will fail to complete - its parameters will be output to this file for further exploration. The `randomize` option specifies whether or not to change the random number seed for the model on each evaluation. Finally, we set `evolveForestsVerbosity` to `silent` to switch off output of logging messages while running the galaxy population calculation (this just keeps the amount of output reasonable).
 
 ```
   <!-- MCMC -->
