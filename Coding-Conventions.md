@@ -54,6 +54,6 @@ and include a bibliography entry in `docs/Galacticus.bib` for this paper (this w
 * Floating point constants should be written as explicitly double precision, so `7.0` should be `7.0d0` for example.
 * Avoid arbitrary numbers appearing in the code, e.g. instead of `3.2408d-14`, define a variable that has a descriptive name, e.g.:
 ```
-double precision, parameter :: importantPhysicalConstant=3.2408d-14`
+double precision, parameter :: importantPhysicalConstant=3.2408d-14
 ```
 so that it is obvious to what this number refers.
