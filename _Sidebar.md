@@ -78,6 +78,7 @@
          <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Creating-a-new-class">Creating a new class</a></li>
          <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Traversing-a-merger-tree">Traversing merger trees</a></li>
       </ul>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Profiling-Galacticus-runs">Profiling Galacticus run-time performance</a></li>
     </ul>
 	</details>
   </li>
