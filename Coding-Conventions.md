@@ -57,3 +57,18 @@ and include a bibliography entry in `docs/Galacticus.bib` for this paper (this w
 double precision, parameter :: importantPhysicalConstant=3.2408d-14
 ```
 so that it is obvious to what this number refers.
+
+## Unit Conversion Constants
+
+Defined constants that convert between units should follow the naming convention: `unitAToUnitB` which implies that multiplying a quantity in units of `unitA` by `unitAToUnitB` will give that same quantity in units of `unitB`. For example, the constant `metersToAngstroms`$=10^{10}$ when multiplying a length in meters will give the corresponding length in Angstroms.
+
+## Indicating Units of Defined Constants
+
+The unit system in which a constant is defined should be indicated by a suffix starting with an underscore. The default, which requires no suffix, is the SI system. So, for example, the defined constant `massSolar` (which has no suffix) will be in SI units of kilograms. The defined constant `lymanSeriesLimitWavelengthHydrogen_atomic` is in the "atomic" unit system, so will be in units of Angstroms.
+
+Currently, defined unit systems are:
+
+* no suffix: With no suffix, the defined constant is in the [SI[(https://en.wikipedia.org/wiki/International_System_of_Units) unit system.
+* `_internal`: The "internal" suffix indicates a defined constant is in Galacticus's internal unit system of $\mathrm{M}_\odot$, Mpc, Gyr, and km/s.
+* `_atomic`: The "atomic" suffix indicates atomic units (Å).
+* `_cgs`: The "cgs" suffix indicates a defined constant is in the [CGS]({https://en.wikipedia.org/wiki/Centimetre%E2%80%93gram%E2%80%93second_system_of_units) unit system.
