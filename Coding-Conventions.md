@@ -71,4 +71,4 @@ Currently, defined unit systems are:
 * no suffix: With no suffix, the defined constant is in the [SI[(https://en.wikipedia.org/wiki/International_System_of_Units) unit system.
 * `_internal`: The "internal" suffix indicates a defined constant is in Galacticus's internal unit system of $\mathrm{M}_\odot$, Mpc, Gyr, and km/s.
 * `_atomic`: The "atomic" suffix indicates atomic units (Å).
-* `_cgs`: The "cgs" suffix indicates a defined constant is in the [CGS]({https://en.wikipedia.org/wiki/Centimetre%E2%80%93gram%E2%80%93second_system_of_units) unit system.
+* `_cgs`: The "cgs" suffix indicates a defined constant is in the [CGS](https://en.wikipedia.org/wiki/Centimetre%E2%80%93gram%E2%80%93second_system_of_units) unit system.
