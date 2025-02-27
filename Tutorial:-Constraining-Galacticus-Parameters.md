@@ -179,7 +179,7 @@ We begin by specifying the "task" to perform - we choose `posteriorSample` which
     <evolveForestsVerbosity   value="silent"                           />
   </posteriorSampleLikelihood>
 ```
-In this section we specify how the likelihood function for the model should be computed. Many different likelihood functions can be used, but here we use the `galaxyPopulation` likelihood function - which causes Galacticus to run a model generating a population of galaxies, computed some observables from that population, and then find the likelihood of that model given some target datasets. We specify a `baseParametersFileName` which gives the path to a parameter file describing the galaxy population model to run - this will be described in more detail below. We also specify a path for the output of failed parameter sets - sometimes while exploring the model parameter space a model will fail to complete - its parameters will be output to this file for further exploration. The `randomize` option specifies whether or not to change the random number seed for the model on each evaluation. Finally, we set `evolveForestsVerbosity` to `silent` to switch off output of logging messages while running the galaxy population calculation (this just keeps the amount of output reasonable).
+In this section we specify how the likelihood function for the model should be computed. Many different likelihood functions can be used, but here we use the `galaxyPopulation` likelihood function - which causes Galacticus to run a model generating a population of galaxies, computed some observables from that population, and then find the likelihood of that model given some target datasets. We specify a `baseParametersFileName` which gives the path to a parameter file describing the galaxy population model to run - this will be described in more detail below (note that a set of [parameter change files](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Introduction-to-Galacticus-parameter-files#changing-parameters) can be applied to this base parameter file before it is used - these can be specified as a space-separated list via the `changeParametersFileNames` parameter added to the above section). We also specify a path for the output of failed parameter sets - sometimes while exploring the model parameter space a model will fail to complete - its parameters will be output to this file for further exploration. The `randomize` option specifies whether or not to change the random number seed for the model on each evaluation. Finally, we set `evolveForestsVerbosity` to `silent` to switch off output of logging messages while running the galaxy population calculation (this just keeps the amount of output reasonable).
 
 ```
   <!-- MCMC -->
@@ -250,7 +250,7 @@ In the differential evolution MCMC algorithm new proposed states are generated b
 ```
      <!-- Feedback -->
      <modelParameter value="active">
-       <name value="nodeOperator::nodeOperator[2]::stellarFeedbackOutflows::stellarFeedbackOutflows::velocityCharacteristic"/>
+       <name value="nodeOperator::nodeOperator[@value='stellarFeedbackDisks']::stellarFeedbackOutflows::stellarFeedbackOutflows::velocityCharacteristic"/>
        <distributionFunction1DPrior value="uniform">
 	 <limitLower value="25.0"/>
 	 <limitUpper value="500.0"/>
@@ -313,7 +313,7 @@ In addition to the `mcmcConfig.xml` parameter file that we examined above, a sec
   </nodeOperator>
 ```
 
-In the `mcmcConfig.xml` file we referred to a parameter "`nodeOperator::nodeOperator[2]::stellarFeedbackOutflows::stellarFeedbackOutflows::velocityCharacteristic`". This refers to the parameter indicated (by a comment) in the above - we first find the `nodeOperator` element in `mcmcBase.xml`. Next we look for the third `nodeOperator` element within that element (remember that `nodeOperator[2]` indexes the third `nodeOperator` element as our indexing starts at 0). Next we find the `stellarFeedbackOutflows` element inside that element, then the `stellarFeedbackOutflows` inside that element, and finally locate the `velocityCharacteristic` element inside that element. It is the value of this parameter which will be varied.
+In the `mcmcConfig.xml` file we referred to a parameter "`nodeOperator::nodeOperator[@value='stellarFeedbackDisks']::stellarFeedbackOutflows::stellarFeedbackOutflows::velocityCharacteristic`". This refers to the parameter indicated (by a comment) in the above - we first find the `nodeOperator` element in `mcmcBase.xml`. Next we look for the `nodeOperator` element within that element which has a `value` attribute equal to `stellarFeedbackDisks` (we can also reference by index, e.g. `nodeOperator[3]` would reference this same element as it is the third `nodeOperator` in this list - element as our indexing starts at 1 as is standard for [XPath](http://www.w3schools.com/Xml/xpath_syntax.asp) indexing). Next we find the `stellarFeedbackOutflows` element inside that element, then the `stellarFeedbackOutflows` inside that element, and finally locate the `velocityCharacteristic` element inside that element. It is the value of this parameter which will be varied.
 
 Of course, you can specify any other parameters in the base parameter file also - their values will be fixed throughout the MCMC simulation.
 
