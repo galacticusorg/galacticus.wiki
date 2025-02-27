@@ -459,4 +459,50 @@ which will cause Galacticus to first read the `parameters.xml` file, then apply 
 
 An example change file can be found [here](https://raw.githubusercontent.com/galacticusorg/galacticus/master/testSuite/parameters/changes.xml), and looks as follows:
 ```
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Change a parameter file -->
+<changes>
+
+  <!-- Append a parameter to the top-level section -->
+  <change type="append" path="">
+    <galacticFilter value="haloIsolated"/>
+  </change>
+
+  <!-- Insert a parameter before a specific parameter -->
+  <change type="insertBefore" path="nodeOperator/nodeOperator[@value='barInstability']">
+    <nodeOperator value="indexShift"/>
+    <nodeOperator value="null"      />
+  </change>
+
+  <!-- Insert a parameter after a specific parameter -->
+  <change type="insertAfter" path="nodeOperator/nodeOperator[@value='blackHolesSeed']">
+    <nodeOperator value="indexBranchTip"/>
+  </change>
+
+  <!-- Insert a parameter after a specific parameter (the last parameter in this case) -->
+  <change type="insertAfter" path="nodeOperator/nodeOperator[@value='blackHolesCGMHeating']">
+    <nodeOperator value="indexLastHost"/>
+  </change>
+
+  <!-- Remove a parameter -->
+  <change type="remove" path="nodeOperator/nodeOperator[@value='blackHolesWinds']">
+  </change>
+
+  <!-- Replace a parameter -->
+  <change type="replace" path="nodeOperator/nodeOperator[@value='stellarFeedbackSpheroids']/stellarFeedbackOutflows/stellarFeedbackOutflows">
+    <stellarFeedbackOutflows value="vlctyMxSclng">
+      <fraction value="0.015"/>
+      <exponentVelocity value="3.5"/>
+    </stellarFeedbackOutflows>
+  </change>
+
+  <!-- Update a parameter value -->
+  <change type="update" path="nodeOperator/nodeOperator[@value='barInstability']/galacticDynamicsBarInstability/stabilityThresholdGaseous" value="0.75">
+  </change>
+
+</changes>
 ```
+A parameter change file should contain one or more `change` elements. Each `change` element must have a `path` attribute which gives an [XPath](http://www.w3schools.com/Xml/xpath_syntax.asp) expression that identifies a parameter in the parameter file that will be acted upon by the change. (Note that currently only a limited set of XPath functionality is supported - matching of element names and single attributes only.) An empty `path` indicates the top-level section of the parameter file.
+
+Each `change` element must also have a `type` attribute which specifies the type of change to be made. Supported types are:
+* `append`: This will append all parameters enclosed within the `change` element to the children of the parameter specified by the `path` attribute.
