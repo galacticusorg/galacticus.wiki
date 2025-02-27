@@ -250,7 +250,7 @@ In the differential evolution MCMC algorithm new proposed states are generated b
 ```
      <!-- Feedback -->
      <modelParameter value="active">
-       <name value="nodeOperator::nodeOperator[@value='stellarFeedbackDisks']::stellarFeedbackOutflows::stellarFeedbackOutflows::velocityCharacteristic"/>
+       <name value="nodeOperator/nodeOperator[@value='stellarFeedbackDisks']/stellarFeedbackOutflows/stellarFeedbackOutflows/velocityCharacteristic"/>
        <distributionFunction1DPrior value="uniform">
 	 <limitLower value="25.0"/>
 	 <limitUpper value="500.0"/>
@@ -313,7 +313,7 @@ In addition to the `mcmcConfig.xml` parameter file that we examined above, a sec
   </nodeOperator>
 ```
 
-In the `mcmcConfig.xml` file we referred to a parameter "`nodeOperator::nodeOperator[@value='stellarFeedbackDisks']::stellarFeedbackOutflows::stellarFeedbackOutflows::velocityCharacteristic`". This refers to the parameter indicated (by a comment) in the above - we first find the `nodeOperator` element in `mcmcBase.xml`. Next we look for the `nodeOperator` element within that element which has a `value` attribute equal to `stellarFeedbackDisks` (we can also reference by index, e.g. `nodeOperator[3]` would reference this same element as it is the third `nodeOperator` in this list - element as our indexing starts at 1 as is standard for [XPath](http://www.w3schools.com/Xml/xpath_syntax.asp) indexing). Next we find the `stellarFeedbackOutflows` element inside that element, then the `stellarFeedbackOutflows` inside that element, and finally locate the `velocityCharacteristic` element inside that element. It is the value of this parameter which will be varied.
+In the `mcmcConfig.xml` file we referred to a parameter "`nodeOperator/nodeOperator[@value='stellarFeedbackDisks']/stellarFeedbackOutflows/stellarFeedbackOutflows/velocityCharacteristic`". This refers to the parameter indicated (by a comment) in the above - we first find the `nodeOperator` element in `mcmcBase.xml`. Next we look for the `nodeOperator` element within that element which has a `value` attribute equal to `stellarFeedbackDisks` (we can also reference by index, e.g. `nodeOperator[3]` would reference this same element as it is the third `nodeOperator` in this list - element as our indexing starts at 1 as is standard for [XPath](http://www.w3schools.com/Xml/xpath_syntax.asp) indexing). Next we find the `stellarFeedbackOutflows` element inside that element, then the `stellarFeedbackOutflows` inside that element, and finally locate the `velocityCharacteristic` element inside that element. It is the value of this parameter which will be varied.
 
 Of course, you can specify any other parameters in the base parameter file also - their values will be fixed throughout the MCMC simulation.
 
