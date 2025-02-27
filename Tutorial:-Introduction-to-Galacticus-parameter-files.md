@@ -446,3 +446,17 @@ MM:     empty value for parameter [myIntentionallyEmptyParameter]
 MM: <- 
 ```
 but with the inclusion of the `ignoreWarnings="true"` attribute this warning is silenced.
+
+## Changing Parameters
+
+Galacticus allows parameter files to be modified before they are run, using a set of changes specified in one or more "change files". This can be useful to allow, for example, one base parameter file to be defined, and then to make small changes to allow different models/calculations to be performed (e.g. changing from running a fixed mass merger tree to simulate the Milky Way, to a distribution of merger tree masses to simulate an entire population of galaxies).
+
+Change files are simple XML files with a syntax described below. They can be included on the Galacticus command line after the primary parameter file, e.g.:
+```
+./Galacticus.exe parameters.xml changes1.xml changes2.xml
+```
+which will cause Galacticus to first read the `parameters.xml` file, then apply changes from `changes1.xml` to it, and then to apply changes from `changes2.xml`.
+
+An example change file can be found [here](https://raw.githubusercontent.com/galacticusorg/galacticus/master/testSuite/parameters/changes.xml), and looks as follows:
+```
+```
