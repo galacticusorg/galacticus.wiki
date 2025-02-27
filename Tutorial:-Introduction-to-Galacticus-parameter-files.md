@@ -403,7 +403,7 @@ would achieve the same result (although the last one is a contrived example!).
 Sometimes it can be useful to "reuse" an entire section of parameters elsewhere in the parameter file. For example, if you need to create the exact same object more than once, but want to avoid having to update both copies if you decide to change some parameter value. This can be achieved by using parameter IDs and ID references. For example:
 ```xml
 
-<cosmologicalMassVariance value="peackBackgroundSplit">                                                                                                                                                                                     
+<cosmologicalMassVariance value="peakBackgroundSplit">                                                                                                                                                                                     
   <cosmologicalMassVariance value="filteredPower" id="myCMV">                                                                                                                                                                                   
     <sigma_8 value="0.812"/>                                                                                                                                                                                                                    
   </cosmologicalMassVariance>
