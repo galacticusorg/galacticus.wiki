@@ -506,3 +506,8 @@ A parameter change file should contain one or more `change` elements. Each `chan
 
 Each `change` element must also have a `type` attribute which specifies the type of change to be made. Supported types are:
 * `append`: This will append all parameters enclosed within the `change` element to the children of the parameter specified by the `path` attribute.
+* `insertBefore`: This will insert all parameters enclosed within the `change` element before the parameter specified by the `path` attribute.
+* `insertAfter`: This will insert all parameters enclosed within the `change` element after the parameter specified by the `path` attribute.
+* `replace`: This will replace the parameter specified by the `path` attribute with all parameters enclosed within the `change` element.
+* `remove`: This will remove the parameter specified by the `path` attribute.
+* `update`: This will update the value of the parameter specified by the `path` attribute with that given by the `value` attribute of the `change` element.
