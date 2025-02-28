@@ -496,6 +496,11 @@ An example change file can be found [here](https://raw.githubusercontent.com/gal
     </stellarFeedbackOutflows>
   </change>
 
+  <!-- Replace or append a parameter -->
+  <change type="replaceOrAppend" path="starFormationRateSpheroids/starFormationTimescale/efficiency">
+    <efficiency value="0.06"/>
+  </change>
+
   <!-- Update a parameter value -->
   <change type="update" path="nodeOperator/nodeOperator[@value='barInstability']/galacticDynamicsBarInstability/stabilityThresholdGaseous" value="0.75">
   </change>
@@ -509,5 +514,6 @@ Each `change` element must also have a `type` attribute which specifies the type
 * `insertBefore`: This will insert all parameters enclosed within the `change` element before the parameter specified by the `path` attribute.
 * `insertAfter`: This will insert all parameters enclosed within the `change` element after the parameter specified by the `path` attribute.
 * `replace`: This will replace the parameter specified by the `path` attribute with all parameters enclosed within the `change` element.
+* `replaceOrAppend`: This will replace the parameter specified by the path attribute, if it exists, with all parameters enclosed within the change element. If the parameter does not exist, instead all parameters enclosed within the change element will be appended to the children of the parent element.
 * `remove`: This will remove the parameter specified by the `path` attribute.
 * `update`: This will update the value of the parameter specified by the `path` attribute with that given by the `value` attribute of the `change` element.
