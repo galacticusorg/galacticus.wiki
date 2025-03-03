@@ -360,7 +360,7 @@ would appear in the output file as:
 
 ## Math evaluation
 
-Parameter values of type real and cardinality 1 can be written as equations using basic mathematical operations and referencing other [(type](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#type) real, [cardinality](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#cardinality) 1) parameters as variables.
+Parameter values of type real and cardinality 1 can be written as equations using basic mathematical operations and referencing other [(type](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#types) real, [cardinality](https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Introduction-to-Galacticus-parameter-files#cardinality) 1) parameters as variables.
 
 This functionality is provided via [`libmatheval`](https://github.com/galacticusorg/libmatheval). This library automatically compiled into the pre-compiled versions of Galacticus. If you compile your own Galacticus then you must have `libmatheval` available, otherwise math expressions in the parameter file will cause a run-time error.
 
