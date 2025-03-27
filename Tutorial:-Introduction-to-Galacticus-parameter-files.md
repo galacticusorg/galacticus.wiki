@@ -496,6 +496,9 @@ An example change file can be found [here](https://raw.githubusercontent.com/gal
     </stellarFeedbackOutflows>
   </change>
 
+  <!-- Replace a parameter with a different parameter-->
+  <change type="replace" path="nodeOperator/nodeOperator[@value='stellarFeedbackSpheroids']/stellarFeedbackOutflows/stellarFeedbackOutflows" target="nodeOperator/nodeOperator[@value='stellarFeedbackDisks']/stellarFeedbackOutflows/stellarFeedbackOutflows"/>
+
   <!-- Replace or append a parameter -->
   <change type="replaceOrAppend" path="starFormationRateSpheroids/starFormationTimescale/efficiency">
     <efficiency value="0.06"/>
