@@ -31,6 +31,7 @@
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-Mock-Catalogs-with-Lightcones">Generating Mock Catalogs with Lightcones</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters">Constraining Galacticus parameters</a></li>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Generating-galaxy-merger-trees">Generating galaxy merger trees</a></li>
+      <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Extracting-star-formation-histories">Extracting star formation histories</a></li>
     </ul>
   </details>
   </li>
