@@ -2,8 +2,9 @@ Star formation histories (SFHs) are stored in the output `nodeData` group but ha
 
 If you read a star formation history dataset using `h5py`, what you get is not a` numpy` array directly, but actually a list with one entry per galaxy. Each entry in that list is another list (or the entry might be empty if no star formation history was recorded for that galaxy). That second-level list typically has one entry per metallicity, and each of those entries is a `numpy` array containing the SFH for that galaxy in that metallicity bin.
 
-Often, what is of interest is the total SFH summed over all metallicity bins. To get this, first read the dataset, e.g.:
+Often, what is of interest is the total SFH summed over all metallicity bins. To get this, first read the dataset, e.g. assuming you have a Galacticus output file called `myModelFile.hdf5` and you want the star formation histories from the first output group:
 ```
+model   = h5py.File('myModelFile.hdf5','r')
 diskSFH = model['Outputs/Output1/nodeData/diskStarFormationHistoryMass'][:]
 ```
 Then, the SFH (summed over metallicity) for galaxy `i` can be retrieved using:
