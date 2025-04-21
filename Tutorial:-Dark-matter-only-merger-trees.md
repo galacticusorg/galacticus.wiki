@@ -219,11 +219,12 @@ $ h5ls darkMatterOnlyMergerTrees.hdf5
 $ h5ls darkMatterOnlyMergerTrees.hdf5/Outputs/Output2
 mergerTreeCount          Dataset {6/Inf}
 mergerTreeIndex          Dataset {6/Inf}
+mergerTreeSeed           Dataset {6/Inf}
 mergerTreeStartIndex     Dataset {6/Inf}
 mergerTreeWeight         Dataset {6/Inf}
 nodeData                 Group
 ```
-This output group now contains four datasets, plus another group. Let's look at the datasets first. The "```{6/Inf}```" after each dataset means that they each contain 6 entries - one for each of our 6 merger trees. Let's take a look at one of the datasets:
+This output group now contains five datasets, plus another group. Let's look at the datasets first. The "```{6/Inf}```" after each dataset means that they each contain 6 entries - one for each of our 6 merger trees. Let's take a look at one of the datasets:
 ```
 $ h5ls -d darkMatterOnlyMergerTrees.hdf5/Outputs/Output2/mergerTreeIndex
 mergerTreeIndex          Dataset {6/Inf}
@@ -240,6 +241,8 @@ mergerTreeWeight         Dataset {6/Inf}
         (0) 0.0190718657104551, 0.01883711019377, 0.0188628587556674, 0.0189205005044752, 0.0196372577870537, 0.0508381724391334
 ```
 This dataset tells you the number of each tree per unit volume (in units of Mpc<sup>-3</sup>) of the universe that you'd need to have to construct a fair sample of halos. So, if you wanted to construct a halo mass function for example you could just bin up the halo masses, weighting by these values. The weights will depend on how you choose to sample halo masses.
+
+The "```mergerTreeSeed```" dataset records the seed value used by each tree when generating random numbers - this can be useful to reproduce the same tree again in a different run.
 
 We'll come back to the remaining two datasets soon, but for now let's look at the "```nodeData```" group:
 ```
