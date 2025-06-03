@@ -521,3 +521,13 @@ Each `change` element must also have a `type` attribute which specifies the type
 * `replaceOrAppend`: This will replace the parameter specified by the path attribute, if it exists, with all parameters enclosed within the change element. If the parameter does not exist, instead all parameters enclosed within the change element will be appended to the children of the parent element.
 * `remove`: This will remove the parameter specified by the `path` attribute.
 * `update`: This will update the value of the parameter specified by the `path` attribute with that given by the `value` attribute of the `change` element - if the optional `append` attribute is set to `true` then the value is appended to the current value (instead of replacing it).
+
+### Outputing changed parameter files
+
+It is possible to have Galacticus output a new parameter file after processing any `XInclude` elements (to include other parameter files) and applying any change files as described above. The new parameter file will therefore be a standalone file that can be run without reference to any included files or changes files, and will maintain the structure and comments from the original files.
+
+To output a processed parameter file use the `--output-processed-parameters` option. For example:
+```
+./Galacticus.exe myParameters.xml myChanges.xml --output-processed-parameters processedParameters.xml
+```
+This will parse the `myParameters.xml` file, apply changes from the `myChanges.xml` file and then output the modified parameters to `processedParameters.xml`.
