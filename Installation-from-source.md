@@ -74,11 +74,11 @@ F9X=gfortran ./configure --prefix=$INSTALL_PATH --enable-fortran --enable-produc
 make
 make install
 ```
-* FoX [v4.1.0](https://github.com/andreww/fox/archive/4.1.0.tar.gz)
+* FoX [v4.1.3](https://github.com/galacticusorg/fox/archive/refs/tags/v4.1.3.tar.gz)
 ```
-wget https://github.com/andreww/fox/archive/4.1.0.tar.gz -O fox-4.1.0.tar.gz
-tar -vxzf fox-4.1.0.tar.gz
-cd fox-4.1.0
+wget https://github.com/galacticusorg/fox/archive/refs/tags/v4.1.3.tar.gz -O fox-4.1.3.tar.gz
+tar -vxzf fox-4.1.3.tar.gz
+cd fox-4.1.3
 FC=gfortran ./configure --prefix=$INSTALL_PATH 
 make
 make install

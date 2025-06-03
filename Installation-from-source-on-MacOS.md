@@ -113,14 +113,14 @@ rm -rf hdf5-1.8.20 hdf5-1.8.20.tar.gz
 ## Install FoX
 
 ```
-curl -L https://github.com/andreww/fox/archive/refs/tags/4.1.0.tar.gz --output FoX-4.1.0.tar.gz
-tar xvfz FoX-4.1.0.tar.gz
-cd fox-4.1.0
+curl -L https://github.com/galacticusorg/fox/archive/refs/tags/v4.1.3.tar.gz --output FoX-4.1.3.tar.gz
+tar xvfz FoX-4.1.3.tar.gz
+cd fox-4.1.3
 FC=gfortran-mp-12 ./configure --prefix=/usr/local
 make -j
 sudo make install
 cd ..
-rm -rf fox-4.1.0 FoX-4.1.0.tar.gz
+rm -rf fox-4.1.3 FoX-4.1.3.tar.gz
 ```
 
 ## Install FFTW3
