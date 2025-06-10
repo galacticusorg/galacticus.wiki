@@ -504,6 +504,13 @@ An example change file can be found [here](https://raw.githubusercontent.com/gal
     <efficiency value="0.06"/>
   </change>
 
+  <!-- Encapsulate a parameter -->
+  <change type="encapsulate" path="cosmologicalMassVariance">
+    <cosmologicalMassVariance value="scaled">
+      <scale value="0.689"/>
+    </cosmologicalMassVariance>
+  </change>
+
   <!-- Update a parameter value -->
   <change type="update" path="nodeOperator/nodeOperator[@value='barInstability']/galacticDynamicsBarInstability/stabilityThresholdGaseous" value="0.75" append="false">
   </change>
@@ -518,7 +525,8 @@ Each `change` element must also have a `type` attribute which specifies the type
 * `insertAfter`: This will insert all parameters enclosed within the `change` element after the parameter specified by the `path` attribute.
 * `replace`: This will replace the parameter specified by the `path` attribute with all parameters enclosed within the `change` element.
 * `replaceWith`: This will replace the parameter specified by the `path` attribute with the parameter (and all children) from the parameter file at the path specified by the `target` attribute (note that the parameter identified by the `target` element is _not_ removed)
-* `replaceOrAppend`: This will replace the parameter specified by the path attribute, if it exists, with all parameters enclosed within the change element. If the parameter does not exist, instead all parameters enclosed within the change element will be appended to the children of the parent element.
+* `replaceOrAppend`: This will replace the parameter specified by the path attribute, if it exists, with all parameters enclosed within the change element. If the parameter does not exist, instead, all parameters enclosed within the change element will be appended to the children of the parent element.
+* `encapsulate`: This will take the parameter specified by the {\normalfont \ttfamily path} attribute, replace it with all parameters enclosed within the change element, and then reinsert the parameter specified by the {\normalfont \ttfamily path} attribute as a child of the first element enclosed within the change element. This allows an existing parameter to be encapsulated inside a new parameter.
 * `remove`: This will remove the parameter specified by the `path` attribute.
 * `update`: This will update the value of the parameter specified by the `path` attribute with that given by the `value` attribute of the `change` element - if the optional `append` attribute is set to `true` then the value is appended to the current value (instead of replacing it).
 
