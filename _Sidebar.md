@@ -12,6 +12,7 @@
     </details>
   </li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Python-interface-(experimental)">Python interface (experimental)</a></summary></details></li>
+  <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Analysis-tools">Analysis tools</a></summary></details></li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorials">Tutorials</summary></a>
     <ul>
       <li><a href="https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Introduction-to-Galacticus-parameter-files">Introduction to Galacticus parameter files</a></li>
