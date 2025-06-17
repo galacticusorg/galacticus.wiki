@@ -31,3 +31,8 @@ Note that the later tutorials build on the ideas presented in the earlier ones, 
 * [Constraining Galacticus parameters](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Constraining-Galacticus-Parameters)
 * [Extracting star formation histories](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Extracting-star-formation-histories)
 
+# Interactive tutorials
+
+These are typically Jupyter notebook-based interactive examples of how to work with Galacticus data:
+
+* [Basics of Galacticus and galaxy formation](https://github.com/cgannonucm/BSA/blob/main/checkpoints/wednesday/structure_formation.ipynb) (aimed at advanced high school students / beginning undergrads; created by [Charles Gannon](https://github.com/cgannonucm))
