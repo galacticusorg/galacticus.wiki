@@ -94,22 +94,11 @@
   </li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Galacticus-Metrics">Metrics</a></summary></details></li>
   <li><details><summary><a href="https://github.com/galacticusorg/galacticus/wiki/Reference-Library">Reference library</a></summary></li>
-  <li><details><summary>Reference models</summary>
-    <ul>
-      <li>Benchmarks and validation scores
-	<ul>
-          <li><a href="https://galacticusorg.github.io/galacticus/dev/bench/darkMatterOnlySubhalos/">Dark matter only subhalos</a></li>
-          <li><a href="https://galacticusorg.github.io/galacticus/dev/bench/milkyWayModel">Milky Way model</a></li>
-	</ul>
-      </li>
-      <li>Validation plots and data
-	<ul>
-          <li><a href="https://galacticusorg.github.io/galacticus/dev/valid/darkMatterOnlySubhalos/">Dark matter only subhalos</a></li>
-          <li><a href="https://galacticusorg.github.io/galacticus/dev/valid/milkyWayModel">Milky Way model</a></li>
-          <li><a href="https://galacticusorg.github.io/galacticus/dev/valid/strongLensing">Strong lensing calculations</a></li>
-	</ul>
-      </li>
-    </ul>
-	</details>
+  <li><details><summary>Benchmarks and validation</summary>
+     <ul>
+       <li><a href="https://galacticusorg.github.io/galacticus">Benchmark data and validation plots for Galacticus</a></li>
+       <li><a href="https://galacticusorg.github.io/datasets">Visualizations of Galacticus datasets</a></li>
+     </ul>
+    </details>
   </li>
 </ul>
