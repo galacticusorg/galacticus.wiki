@@ -6,15 +6,15 @@ The following are a collection of useful reference works (papers, presentations,
 
 # Linear growth of structure
 
-* [Lecture 3](https://people.astro.umass.edu/~hjmo/astro850/lecture3.pdf) of Hojun Mo's class "Formation and evolution of galaxies" has a detailed derivation of the growth of small perturbations in an expanding universe
+* Chapter 3 of Tom Theuns' course notes on [physical cosmology](https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) has a detailed derivation of the growth of small perturbations in an expanding universe
 
 # Power spectra
 
-* [Lecture 4](https://people.astro.umass.edu/~hjmo/astro850/lecture4.pdf) of Hojun Mo's class "Formation and evolution of galaxies" explains how the power spectrum is defined and computed
+* Chapter 3 of Tom Theuns' course notes on [physical cosmology](https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) explains how the power spectrum is defined and computed
 
 # Nonlinear collapse
 
-* [Lecture 5](https://people.astro.umass.edu/~hjmo/astro850/lecture5.pdf) of Hojun Mo's class "Formation and evolution of galaxies" derives solutions for spherical collapse of nonlinear perturbations
+* Chapter 4 of Tom Theuns' course notes on [physical cosmology](https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) derives solutions for spherical collapse of nonlinear perturbations
 
 # Dark matter
 
@@ -22,4 +22,4 @@ The following are a collection of useful reference works (papers, presentations,
 
 # Dark matter halos and Merger trees
 
-* [Lecture 6](https://people.astro.umass.edu/~hjmo/astro850/lecture6.pdf) of Hojun Mo's class "Formation and evolution of galaxies" explains dark matter halos, the derivation of the Press-Schechter mass function, and has a simple overview of how this is used to construct merger trees
+* [Lecture 10](http://www.astro.yale.edu/vdbosch/astro610_lecture10.pdf) of Frank van den Bosch's class "Theory of galaxy formation" explains dark matter halos, the derivation of the Press-Schechter mass function, and has a simple overview of how this is used to construct merger trees
