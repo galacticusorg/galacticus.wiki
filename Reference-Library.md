@@ -20,6 +20,8 @@ The following are a collection of useful reference works (papers, presentations,
 
 * [A Primer on Dark Matter](https://arxiv.org/abs/2411.05062) _In this article we review the basic evidence for dark matter and the role it plays in cosmology and astrophysics, and discuss experimental searches and potential candidates. Rather than targeting researchers in the field, we aim to provide an accessible and concise summary of the most important ideas and results, which can serve as a first entry point for advanced undergraduate students of physics or astronomy._
 
+* [Ultralight fuzzy dark matter review](https://arxiv.org/abs/2507.00705) _"Ultralight dark matter refers to the lightest potential dark matter candidates. We will focus on the mass range that has been studied using astrophysical and cosmological observations, corresponding to a mass . We will discuss the motivations for this mass range. The most studied model in this range corresponds to a minimally coupled, single, classical, spin-0 field comprising all dark matter. However, the work exploring extensions of this model (for example, higher spin, self-coupled, multiple field, and mixed models) will be one of the focuses of this review. "_
+
 # Dark matter halos and Merger trees
 
 * [Lecture 10](http://www.astro.yale.edu/vdbosch/astro610_lecture10.pdf) of Frank van den Bosch's class "Theory of galaxy formation" explains dark matter halos, the derivation of the Press-Schechter mass function, and has a simple overview of how this is used to construct merger trees
