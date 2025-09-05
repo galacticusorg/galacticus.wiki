@@ -18,7 +18,7 @@ will run the command `make install` as root, but ensuring that the relevant envi
 
 ## Compilers ##
 
-Galacticus is usually built using the GCC compiler. Currently a very recent version of GCC is needed to support the Fortran 2003/2008 features which Galacticus uses. It is recommended to use [GCC 12](https://gcc.gnu.org/gcc-12/criteria.html) - earlier versions contain compiler bugs which will prevent Galacticus from being compiled. Currently, GCC 12 should be compiled from source, as follows:
+Galacticus is usually built using the GCC compiler. Currently a very recent version of GCC is needed to support the Fortran 2003/2008 features which Galacticus uses. It is recommended to use [GCC 12](https://gcc.gnu.org/gcc-12/criteria.html) - earlier versions contain compiler bugs which will prevent Galacticus from being compiled, and later versions are currently not compatible with Galacticus. Currently, GCC 12 should be compiled from source, as follows:
 
 
 ```
