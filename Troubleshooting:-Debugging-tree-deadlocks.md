@@ -2,14 +2,23 @@ A tree deadlock occurs when Galacticus is unable to find any node in a merger tr
 
 Deadlocks can be difficult to diagnose, particularly in very large trees. To aid in this, if Galacticus detects a deadlock it will write an extensive report to the output log, and will also write tree data to a [GraphViz](https://www.graphviz.org/) format file (including information on evolution interdependencies between nodes) for visualization with [`dot`](https://www.graphviz.org/docs/layouts/dot/) for example, named `galacticusDeadlockTree_1.gv` (if more than one deadlocked tree is found then multiple trees are written, with the numerical suffix increasing for 1 for each).
 
-This [GraphViz](https://www.graphviz.org/) file can also be used as a means to detect cycles in the node interdependencies, which can help to isolate the cause of the deadlock. Cycle detection can be performed using the [`dot_find_cycles.py`](https://github.com/jantman/misc-scripts/blob/master/dot_find_cycles.py) script (see the blog post [here](http://blog.jasonantman.com/2012/03/python-script-to-find-dependency-cycles-in-graphviz-dot-files/)) from [Jason Antman](https://blog.jasonantman.com/pages/about.html). Before using this script it is generally good to remove from the [GraphViz](https://www.graphviz.org/) files any nodes that depend only on themselves for their evolution (these can be single node trees, or nodes in the future of the requested output) as they are typically unrelated to the deadlock. To do this, and then run [`dot_find_cycles.py`](https://github.com/jantman/misc-scripts/blob/master/dot_find_cycles.py) use:
+This [GraphViz](https://www.graphviz.org/) file can also be used as a means to detect cycles in the node interdependencies, which can help to isolate the cause of the deadlock. Cycle detection can be performed using [`scripts/aux/mergerTreeDeadlockCycleDetector.py`](https://github.com/galacticusorg/galacticus/blob/master/scripts/aux/mergerTreeDeadlockCycleDetector.py) script 
+
+If cycles are detected, they will be output as follows:
 ```
-awk 'BEGIN {p=-100} {if (index($0,"parent") > 0 || index($0,"future") > 0) p=NR; if (NR > p+1) print $0}' galacticusDeadlockTree_1.gv > galacticusDeadlockTree_1_cleaned.gv
-./dot_find_cycles.py galacticusDeadlockTree_1_cleaned.gv
+Cycle in tree 32464292 consisting of 3 nodes:                                                        
+   (63575) -> (64194) [nodeID: 1272608; time: 0.8684125404; reason: hosted satellite]
+   (64195) -> (63575) [nodeID: 880134; time: 0.9984304302; reason: satellite in host]
+   (64194) -> (64195) [nodeID: 880133; time: 0.8684125404; reason: mergee ( 0.8684)] 
 ```
-If cycles are detected they will be output as follows:
+which shows a cycle consisting of three nodes. The numbers displayed in parentheses show indicate a dependency between two nodes, identified by their `uniqueIDs`, _not_ the node indices - the node index is shown as `nodeID`. Also shown is the time at which the node exists, and the reason why it can not evolve. As can be seen in the above example, these dependencies result in a circular dependence which prevents the tree from evolving.
+
+The [`scripts/aux/mergerTreeDeadlockCycleDetector.py`](https://github.com/galacticusorg/galacticus/blob/master/scripts/aux/mergerTreeDeadlockCycleDetector.py) script will attempt to diagnose the cause of any cycles. For example in the above case it will show:
 ```
-0000000000143110 -> 0000000000026179 -> 0000000000143110
-0000000000143111 -> 0000000000027822 -> 0000000000143111
+Diagnosis:
+   Nodes with mergees present, but these exist after their merging time.
+   Check that you have either
+      <mergerTreeTimestep value="satellite"/>, or
+      <mergerTreeTimestep value="standard"/>
+    set in your parameter file.
 ```
-which shows two cycles, each containing two nodes. Note that the numbers displayed are the `uniqueIDs` of the nodes, _not_ the node indices.
