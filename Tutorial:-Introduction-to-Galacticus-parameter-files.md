@@ -8,7 +8,7 @@ An extremely simple parameter file (taken from the [power spectrum tutorial](htt
 <!-- Parameters for tutorial on computing the power spectrum - https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Power-spectra -->
 <parameters>
   <formatVersion>2</formatVersion>
-  <version>0.9.4</version>
+  <lastModified revision="975fffd5aadf697707003f16bf9b4caee8ebe97d" time="2025-10-22T21:34:03" strict="true"/>
 
   <!-- Specify tasks to perform -->
   <task value="powerSpectra"/>
@@ -57,7 +57,7 @@ The first few lines:
 <!-- Parameters for tutorial on computing the power spectrum - https://github.com/galacticusorg/galacticus/wiki/Tutorial%3A-Power-spectra -->
 <parameters>
   <formatVersion>2</formatVersion>
-  <version>0.9.4</version>
+  <lastModified revision="975fffd5aadf697707003f16bf9b4caee8ebe97d" time="2025-10-22T21:34:03" strict="true"/>
 ```
 contain some header information. 
 
@@ -78,9 +78,11 @@ element at the end of the file.
 The remaining two lines in this opening section:
 ```xml
   <formatVersion>2</formatVersion>
-  <version>0.9.4</version>
+  <lastModified revision="975fffd5aadf697707003f16bf9b4caee8ebe97d" time="2025-10-22T21:34:03" strict="true"/>
 ```
-give some useful metadata. They are optional but are usually included. The first, `formatVersion`, identifies the version of the parameter file format used - it should currently be set to `2` (an older format, version `1`, is no longer supported). The second, `version`, can be used to indicate the version of Galacticus with which this parameter file is intended to be used.
+give some useful metadata. They are optional but are usually included. The first, `formatVersion`, identifies the version of the parameter file format used - it should currently be set to `2` (an older format, version `1`, is no longer supported).
+
+The second, `lastModified`, can be used to indicate the version of Galacticus with which this parameter file is intended to be used. The `revision` element records the `git` commit hash corresponding to the last version of Galacticus for which this parameter file was updated to work with. When the parameter file is run, Galacticus will check if any more recent changes to the code may require changes to the parameter file (or if the parameter file corresponds to a later version of Galacticus than the one currently being used) - and will issue a warning if so. The `time` element is informational only, and indicates the time at which the parameter file was updated. Finally, the optional `strict` element, if set to `true` (if not present, it defaults to `false`), causes any warnings about parameters (version mismatches as described above, or unknown parameter names, etc.) to be treated as fatal errors. This can be useful if you want to be sure that your parameter file has been updated before running it with a new version of Galacticus.
 
 # Parameters
 
