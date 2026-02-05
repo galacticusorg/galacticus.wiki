@@ -245,12 +245,13 @@ export GALACTICUS_EXEC_PATH=`pwd`
 export FCCOMPILER=gfortran-mp-12
 export CCOMPILER=gcc-mp-12
 export CPPCOMPILER=g++-mp-12
-export GALACTICUS_FCFLAGS="-fintrinsic-modules-path /usr/local/include -fintrinsic-modules-path /usr/local/finclude -L/usr/local/lib -L/opt/local/lib"
+export LIBRARY_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/lib
+export GALACTICUS_FCFLAGS="-fintrinsic-modules-path /usr/local/include -fintrinsic-modules-path /usr/local/finclude -L/usr/local/lib -L/opt/local/lib -I/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/include"
 if [[ "${ver}" -eq 13 ]]; then
     export GALACTICUS_FCFLAGS="$GALACTICUS_FCFLAGS -Wl,-ld_classic"
 fi
-export GALACTICUS_CFLAGS="-I/usr/local/include -I/opt/local/include"
-export GALACTICUS_CPPFLAGS="-I/usr/local/include -I/opt/local/include"
+export GALACTICUS_CFLAGS="-I/usr/local/include -I/opt/local/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/include"
+export GALACTICUS_CPPFLAGS="-I/usr/local/include -I/opt/local/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/include"
 make -j Galacticus.exe
 ```
 
