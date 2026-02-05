@@ -92,7 +92,7 @@ rm -rf qhull-2020-src-8.0.2.tgz qhull-2020.2
 ```
 curl -L https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.12/hdf5-1.12.1/src/hdf5-1.12.1.tar.gz --output hdf5-1.12.1.tar.gz
 tar -vxzf hdf5-1.12.1.tar.gz 
-cd hdf5-1.8.20 
+cd hdf5-1.12.1 
 sed -E -i~ 's/^(# *include +<limits\.h>.*)$/\1\n#include <sys\/syslimits.h>\n/' src/H5private.h src/H5public.h
 if   [[ "${ver}" -eq 13 ]]; then
     HDF5LDFLAGS="$LDFLAGS -Wl,-ld_classic"
