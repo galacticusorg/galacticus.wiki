@@ -90,24 +90,19 @@ rm -rf qhull-2020-src-8.0.2.tgz qhull-2020.2
 ## Install HDF5
 
 ```
-curl -L https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.12/hdf5-1.12.1/src/hdf5-1.12.1.tar.gz --output hdf5-1.12.1.tar.gz
-tar -vxzf hdf5-1.12.1.tar.gz 
-cd hdf5-1.12.1 
-sed -E -i~ 's/^(# *include +<limits\.h>.*)$/\1\n#include <sys\/syslimits.h>\n/' src/H5private.h src/H5public.h
-if   [[ "${ver}" -eq 13 ]]; then
-    HDF5LDFLAGS="$LDFLAGS -Wl,-ld_classic"
-elif [[ "${ver}" -eq 14 ]]; then
-    HDF5CFLAGS=-I/Library/Developer/CommandLineTools/SDKs/MacOSX14.2.sdk/usr/include
-    mkdir sys
-    cp /Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk/usr/include/sys/cdefs.h sys/
-    sed -E -i~ s/"clang::"/"clang"/ sys/cdefs.h
-    HDF5CFLAGS="-I`pwd` ${HDF5CFLAGS}"
+curl -L https://support.hdfgroup.org/releases/hdf5/v1_14/v1_14_5/downloads/hdf5-1.14.5.tar.gz --output hdf5-1.14.5.tar.gz
+tar -vxzf hdf5-1.14.5.tar.gz
+cd hdf5-1.14.5
+if [[ "${OS_VER}" -eq 13 ]]; then
+   # For MacOS 13 force use of the classic linker as the new linker does not support the '-commons' option - see https://trac.macports.org/ticket/68194#comment:15
+   CC=gcc-15 CXX=g++-15 FC=gfortran-12 LDFLAGS=-Wl,-ld_classic ./configure --prefix=/usr/local --enable-fortran --enable-build-mode=production
+else
+   CC=gcc-15 CXX=g++-15 FC=gfortran-12                         ./configure --prefix=/usr/local --enable-fortran --enable-build-mode=production
 fi
-CC=gcc-mp-12 CXX=g++-mp-12 FC=gfortran-mp-12 CFLAGS=${HDF5CFLAGS} LDFLAGS=${HDF5LDFLAGS} ./configure --prefix=/usr/local --enable-fortran --enable-build-mode=production 
-make -j
+make -j3
 sudo make install
 cd ..
-rm -rf hdf5-1.12.1 hdf5-1.12.1.tar.gz
+rm -rf hdf5-1.14.5 hdf5-1.14.5.tar.gz
 ```
 
 ## Install FoX
