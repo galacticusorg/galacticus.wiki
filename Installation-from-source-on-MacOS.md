@@ -63,17 +63,15 @@ sudo port install gsl
 # Install `libmatheval`
 
 ```
-curl -L https://github.com/galacticusorg/libmatheval/releases/download/latest/libmatheval-1.1.12.tar.gz --output libmatheval-1.1.12.tar.gz
-tar xvfz libmatheval-1.1.12.tar.gz
-cd libmatheval-1.1.12
+curl -L https://github.com/galacticusorg/libmatheval/releases/download/latest/libmatheval-1.1.13.tar.gz --output libmatheval-1.1.13.tar.gz
+tar xvfz libmatheval-1.1.13.tar.gz
+cd libmatheval-1.1.13
 sed -E -i~ s/"#undef HAVE_SCM_T_BITS"/"#define HAVE_SCM_T_BITS 1"/ config.h.in
-sed -E -i~ s/"-lguile"/"-lguile18"/ configure
-sed -E -i~ s/"libguile.h"/"libguile18.h"/g configure tests/matheval.c
-CC=gcc-mp-12 GUILE=/opt/local/bin/guile18 GUILE_CONFIG=/opt/local/bin/guile18-config GUILE_TOOLS=/opt/local/bin/guile18-tools ./configure --prefix=/usr/local
+CC=gcc-mp-12 ./configure --prefix=/usr/local
 make -j
 sudo make install
 cd ..
-rm -rf libmatheval-1.1.12.tar.gz libmatheval-1.1.12
+rm -rf libmatheval-1.1.13.tar.gz libmatheval-1.1.13
 ```
 ### Install QHull
 
