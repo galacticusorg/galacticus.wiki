@@ -50,7 +50,7 @@ sudo port install gcc12
 ## Install Guile
 
 ```
-sudo port install guile18
+sudo port install guile-3.0
 ```
 
 
