@@ -46,7 +46,7 @@ export LD_LIBRARY_PATH=$INSTALL_PATH/lib64:$INSTALL_PATH/lib:$LD_LIBRARY_PATH
 
 ### Required ###
 
-* GSL:triangular_flag_on_post: [v2.6](http://mirror.rit.edu/gnu/gsl/gsl-2.6.tar.gz)
+* GSL :triangular_flag_on_post: [v2.6](http://mirror.rit.edu/gnu/gsl/gsl-2.6.tar.gz)
 ```
 wget "http://mirror.rit.edu/gnu/gsl/gsl-2.6.tar.gz"
 tar xvfz gsl-2.6.tar.gz
@@ -65,12 +65,12 @@ cd zlib-1.3.2
 make
 make install
 ```
-* HDF5 [v1.8.20](https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.20/src/hdf5-1.8.20.tar.gz)
+* HDF5 [v1.14.5](https://support.hdfgroup.org/releases/hdf5/v1_14/v1_14_5/downloads/hdf5-1.14.5.tar.gz)
 ```
-wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.20/src/hdf5-1.8.20.tar.gz
-tar -vxzf hdf5-1.8.20.tar.gz
-cd hdf5-1.8.20
-F9X=gfortran ./configure --prefix=$INSTALL_PATH --enable-fortran --enable-production
+wget https://support.hdfgroup.org/releases/hdf5/v1_14/v1_14_5/downloads/hdf5-1.14.5.tar.gz
+tar -vxzf hdf5-1.14.5.tar.gz
+cd hdf5-1.14.5
+F9X=gfortran ./configure --prefix=$INSTALL_PATH --enable-fortran --enable-build-mode=production
 make
 make install
 ```
