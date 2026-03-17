@@ -83,7 +83,7 @@ FC=gfortran ./configure --prefix=$INSTALL_PATH
 make
 make install
 ```
-* BLAS:triangular_flag_on_post:
+* BLAS :triangular_flag_on_post:
 ```
 wget http://www.netlib.org/blas/blas-3.11.0.tgz
 tar -vxzf blas-3.11.0.tgz
@@ -98,34 +98,35 @@ The following libraries are optional. Galacticus will detect them at build time 
 
 * FFTW [v3.3.4](http://www.fftw.org/fftw-3.3.4.tar.gz)
     * Used only for calculations related to survey geometries - unless you know for sure that you want to do such calculations with Galacticus you do not need to install FFTW
-* ann:triangular_flag_on_post: [v1.1.2](http://www.cs.umd.edu/~mount/ANN/Files/1.1.2/ann_1.1.2.tar.gz)
+* ann :triangular_flag_on_post: [v1.1.2](http://www.cs.umd.edu/~mount/ANN/Files/1.1.2/ann_1.1.2.tar.gz)
     * Used only for analysis of N-body point data and when using MCMC chain posteriors as priors on parameters - if you don't plan to do either of these you do not need to install ann.
-* matheval:triangular_flag_on_post: [v1.1.13](https://github.com/galacticusorg/libmatheval/releases/download/latest/libmatheval-1.1.13.tar.gz)
+* matheval :triangular_flag_on_post: [v1.1.13](https://github.com/galacticusorg/libmatheval/releases/download/latest/libmatheval-1.1.13.tar.gz)
     * Used only for evaluating of derived parameter expressions when performing simulations of the model posterior - if you don't plan to do this you do not need to install matheval
 
 ## Perl modules ##
 
 Galacticus uses Perl during compilation to preprocess the source code. The following Perl modules are required:
 
-* Clone:triangular_flag_on_post:
-* Cwd:triangular_flag_on_post:
-* Data::Dumper:triangular_flag_on_post:
-* DateTime:triangular_flag_on_post:
-* File::Copy:triangular_flag_on_post:
-* File::Slurp:triangular_flag_on_post:
-* IO::Scalar:triangular_flag_on_post:
-* LaTeX::Encode:triangular_flag_on_post:
-* List::Uniq:triangular_flag_on_post:
-* NestedMap:triangular_flag_on_post:
-* Regexp::Common:triangular_flag_on_post:
-* Scalar::Util:triangular_flag_on_post:
-* Term::ANSIColor:triangular_flag_on_post:
+* Clone :triangular_flag_on_post:
+* Cwd :triangular_flag_on_post:
+* Data::Dumper :triangular_flag_on_post:
+* DateTime :triangular_flag_on_post:
+* File::Copy
+:triangular_flag_on_post:
+* File::Slurp :triangular_flag_on_post:
+* IO::Scalar :triangular_flag_on_post:
+* LaTeX::Encode :triangular_flag_on_post:
+* List::Uniq :triangular_flag_on_post:
+* NestedMap :triangular_flag_on_post:
+* Regexp::Common :triangular_flag_on_post:
+* Scalar::Util :triangular_flag_on_post:
+* Term::ANSIColor :triangular_flag_on_post:
 * Text::Table:triangular_flag_on_post:
-* Text::Template:triangular_flag_on_post:
-* Text::Levenshtein:triangular_flag_on_post:
+* Text::Template :triangular_flag_on_post:
+* Text::Levenshtein :triangular_flag_on_post:
 * XML::LibXML::PrettyPrint
-* XML::Simple:triangular_flag_on_post:
-* XML::LibXML:triangular_flag_on_post:
+* XML::Simple :triangular_flag_on_post:
+* XML::LibXML :triangular_flag_on_post:
 
 
 If you cannot install these packages via you distro's package manager you can install via CPAN, e.g.:
