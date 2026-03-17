@@ -112,7 +112,7 @@ Galacticus uses Perl during compilation to preprocess the source code. The follo
 * Data::Dumper :triangular_flag_on_post:
 * DateTime :triangular_flag_on_post:
 * File::Copy
-:triangular_flag_on_post:
+ :triangular_flag_on_post:
 * File::Slurp :triangular_flag_on_post:
 * IO::Scalar :triangular_flag_on_post:
 * LaTeX::Encode :triangular_flag_on_post:
