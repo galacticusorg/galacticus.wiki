@@ -124,9 +124,8 @@ Galacticus uses Perl during compilation to preprocess the source code. The follo
 * Text::Template:triangular_flag_on_post:
 * Text::Levenshtein:triangular_flag_on_post:
 * XML::LibXML::PrettyPrint
-* XML::SAX::ParserFactory:triangular_flag_on_post:
 * XML::Simple:triangular_flag_on_post:
-* XML::Validator::Schema:triangular_flag_on_post:
+* XML::LibXML:triangular_flag_on_post:
 
 
 If you cannot install these packages via you distro's package manager you can install via CPAN, e.g.:
