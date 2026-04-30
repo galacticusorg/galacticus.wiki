@@ -363,3 +363,20 @@ Each line corresponds to one step in the MCMC chain. The columns are as follows:
 5. The logarithm of the posterior probability of this state;
 6. The logarithm of the likelihood of this state;
 7. (and any further columns) The values of the model parameters in this state.
+
+# Analyzing the chains
+
+Once the MCMC simulation has completed (or while it is still running) you will likely want to analyze the resulting chains - for example to assess convergence, extract a maximum-likelihood model, or visualize the posterior distribution. This is supported by the [Dendros](https://github.com/galacticusorg/dendros) package, the companion analysis and visualization package for Galacticus, which provides:
+
+* Convergence diagnostics (e.g. Gelman-Rubin statistic, acceptance rate);
+* Maximum-likelihood model extraction;
+* Posterior predictive checks;
+* Kernel density estimates and corner plots of the posterior distribution.
+
+Dendros is available on [PyPI](https://pypi.org/project/dendros/):
+
+```bash
+pip install dendros
+```
+
+See the [Dendros documentation](https://github.com/galacticusorg/dendros) for usage examples.

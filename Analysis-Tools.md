@@ -1,3 +1,9 @@
 A collection of tools useful for analyzing Galacticus data:
 
-* [SubScript](https://github.com/cgannonucm/SubScript) - Utility functions for analyzing subhalo distributions, focusing on the Galacticus output format. The goal of this package is to facilitate quick statistical analysis of subhalo distributions across multiple trees. Written by (Charles Gannon)[https://github.com/cgannonucm].
+* [Dendros](https://github.com/galacticusorg/dendros) - The companion analysis and visualization package for Galacticus. Dendros provides automated plotting of Galacticus on-the-fly analyses, MCMC chain diagnostics (e.g. Gelman-Rubin convergence, acceptance rate, posterior predictive checks), maximum-likelihood model extraction, and posterior visualization (kernel density estimates, corner plots). Available on [PyPI](https://pypi.org/project/dendros/):
+
+  ```bash
+  pip install dendros
+  ```
+
+* [SubScript](https://github.com/cgannonucm/SubScript) - Utility functions for analyzing subhalo distributions, focusing on the Galacticus output format. The goal of this package is to facilitate quick statistical analysis of subhalo distributions across multiple trees. Written by [Charles Gannon](https://github.com/cgannonucm).

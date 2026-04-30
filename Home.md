@@ -88,6 +88,10 @@ To install Galacticus from source (necessary only if you want to modify or add t
 
 Step-by-step instructions on how to compile Galacticus on [Linux](https://github.com/galacticusorg/galacticus/wiki/Installation-from-source) yourself are also available.
 
+## Analyzing Galacticus output
+
+Analysis and visualization of Galacticus outputs - including plotting of on-the-fly analyses, MCMC chain diagnostics, and posterior corner plots - is provided by the companion [Dendros](https://github.com/galacticusorg/dendros) package, available on [PyPI](https://pypi.org/project/dendros/) (`pip install dendros`). See the [Analysis tools](https://github.com/galacticusorg/galacticus/wiki/Analysis-Tools) page for more.
+
 ## Tutorials
 
 You can find a collection of tutorials on how to use Galacticus [here](https://github.com/galacticusorg/galacticus/wiki/Tutorials).
