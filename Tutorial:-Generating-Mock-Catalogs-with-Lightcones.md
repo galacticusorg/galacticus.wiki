@@ -5,48 +5,13 @@ halos which happen to lie within the cone which that area makes as it is
 projected from the observer through the Universe.
 
 Generating such a mock catalog using Galacticus involves first extracting the
-halos (and their merger trees) within this “lightcone” from a suitable
-N-body simulation, and then processing them through . In this tutorial,
-we will specifically make use of the [Millennium Simulation
-database](http://gavo.mpa-garching.mpg.de/MyMillennium3/MyDB) to provide
-the merger trees, but the same principles apply to any N-body
-simulation.
+halos (and their merger trees) within this “lightcone” from a suitable N-body
+simulation, and then processing them through. In this tutorial, we will assume
+that you have merger trees from a cosmological simulation available in
+Galacticus' merger tree file format.
 
-The script, `scripts/aux/Millennium_Lightcone_Grab.pl` can
-be used to retrieve merger trees that intersect a given lightcone from
-the Millennium Database and to store them in ’s format (see
-[here](https://github.com/galacticusorg/galacticus/wiki/Merger-Tree-File-Format)).
-The script is used as follows:
-```
-    scripts/aux/Millennium_Lightcone_Grab.pl <lightconeDirectory> <fieldSize> <maximumRedshift>
-        --user <myUserName> --password <myPassword> --treesPerFile <treesPerFile>
-```
-Here, `<lightconeDirectory>` is the name of a
-(pre-existing) directory into which merger tree data will be stored,
-`<fieldSize>` is the length (in degrees) of one side of
-the square field of view of the lightcone,
-`<maximumRedshift>` is the highist redshift for which
-halos should be included in the catalog. The `--user` and
-`--password` options allow you to specify your username and
-password for accessing the Millennium Simulation database. Finally, the
-`--treesPerFile` specifies how many merger trees should be
-stored in each file (the script will split the lightcone between many
-files—this is primarily so that each request sent to the Millennium
-Database server is not too large). If no value is specified a default of
-200 trees per file will be used.
-
-The script generates multiple SQL queries to the Millennium database in
-order to first find all halos which intersect the lightcone and second
-to retrieve the complete merger tree associated with each such halo.
-These merger trees are then stored in ’s merger tree file format in
-files named `Lightcone_Trees_AAA:BBB.hdf5` in the given
-`<lightconeDirectory>`, where `AAA` and
-`BBB` are numbers giving the first and last trees in the
-file[<sup>5</sup>](#footnote5).
-
-Each of the merger tree files created can then be run through Galacticus in the
-usual way (see the tutorial on "[Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)"). Outputs should be requested at every
-Millennium snapshot (up to the largest redshift to be considered), and
+Each such merger tree file can then be run through Galacticus in the
+usual way (see the tutorial on "[Using N-body Merger Trees](https://github.com/galacticusorg/galacticus/wiki/Tutorial:-Using-N-body-Merger-Trees)"). Outputs should be requested at every snapshot (up to the largest redshift to be considered), and
 the `lightcone` filter should be used to cause only those
 galaxies which intersect the lightcone to be output—for example:
 ```
