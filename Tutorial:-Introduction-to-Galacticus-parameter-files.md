@@ -95,13 +95,13 @@ defines a parameter named "`cosmologyFunctions`" to have a value of "`matterLamb
 
 ## Checking your parameter file
 
-You can check that your parameter file has correct syntax using the `validateParameters.pl` script. For example, to run this script on a parameter file named `myParameterFile.xml` you would do:
+You can check that your parameter file has correct syntax using the `validateParameters.py` script. For example, to run this script on a parameter file named `myParameterFile.xml` you would do:
 ```
-./scripts/aux/validateParameters.pl myParameterFile.xml
+./scripts/aux/validateParameters.py myParameterFile.xml
 ```
 Any problems with the parameters will be reported. As an example, try running the script on the (intentionally) incorrect parameter file `testSuite/parameters/validation/duplicate-value-invalid.xml`:
 ```
-./scripts/aux/validateParameters.pl testSuite/parameters/validation/duplicate-value-invalid.xml
+./scripts/aux/validateParameters.py testSuite/parameters/validation/duplicate-value-invalid.xml
 ```
 The output should be:
 ```

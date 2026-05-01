@@ -103,50 +103,24 @@ The following libraries are optional. Galacticus will detect them at build time 
 * matheval :triangular_flag_on_post: [v1.1.13](https://github.com/galacticusorg/libmatheval/releases/download/latest/libmatheval-1.1.13.tar.gz)
     * Used only for evaluating of derived parameter expressions when performing simulations of the model posterior - if you don't plan to do this you do not need to install matheval
 
-## Perl modules ##
+## Python dependencies ##
 
-Galacticus uses Perl during compilation to preprocess the source code. The following Perl modules are required:
+Galacticus uses Python during compilation to preprocess the source code, and ships a number of Python scripts under `scripts/` for analysis and pipeline tasks.  Python ≥ 3.9 is required.
 
-* Clone :triangular_flag_on_post:
-* Cwd :triangular_flag_on_post:
-* Data::Dumper :triangular_flag_on_post:
-* DateTime :triangular_flag_on_post:
-* File::Copy 🚩 
-* File::Slurp :triangular_flag_on_post:
-* IO::Scalar :triangular_flag_on_post:
-* LaTeX::Encode :triangular_flag_on_post:
-* List::Uniq :triangular_flag_on_post:
-* NestedMap :triangular_flag_on_post:
-* Regexp::Common :triangular_flag_on_post:
-* Scalar::Util :triangular_flag_on_post:
-* Term::ANSIColor :triangular_flag_on_post:
-* Text::Table :triangular_flag_on_post:
-* Text::Template :triangular_flag_on_post:
-* Text::Levenshtein :triangular_flag_on_post:
-* XML::LibXML::PrettyPrint
-* XML::Simple :triangular_flag_on_post:
-* XML::LibXML :triangular_flag_on_post:
-
-
-If you cannot install these packages via you distro's package manager you can install via CPAN, e.g.:
+The Python package `galacticus` (declared in the top-level `pyproject.toml`) installs the modules under `python/` onto the Python import path together with their third-party dependencies — `numpy`, `scipy`, `h5py`, `lxml`, `matplotlib`, `requests`, `PyYAML`, `GitPython`, `PyPDF2`, `termcolor` — via a single editable install run from the repository root:
 ```
-perl -MCPAN -e 'install(Scalar::Util)'
+pip install -e .
 ```
-Note that if you do not have root access you will first need to install Perls' ```local::lib``` module to permit you to install these packages as a non-root user:
+This is sufficient for compiling Galacticus and running its supporting scripts.
+
+Two optional extras are also available:
+
+* `pip install -e '.[emulation]'` — adds the heavier dependencies needed by the emulator pipelines under `scripts/emulation/` (TensorFlow, lenstronomy, colossus, samana, tf-keras, tqdm, mcfit).
+* `pip install -e '.[test]'` — adds `pytest` for running the Python unit-test suite.
+
+If `pip` is not available system-wide, exporting `PYTHONPATH` before invoking `make` is also sufficient to put the Galacticus modules on the import path (the third-party dependencies must then be available in the active Python environment by some other means):
 ```
-cd $INSTALL_PATH
-mkdir .cpan
-mkdir perl5
-ln -sf $INSTALL_PATH/.cpan $HOME/
-ln -sf $INSTALL_PATH/perl5 $HOME/
-wget http://search.cpan.org/CPAN/authors/id/A/AP/APEIRON/local-lib-1.008004.tar.gz
-tar xvfz local-lib-1.008004.tar.gz 
-cd local-lib-1.008004
-perl Makefile.PL --bootstrap
-make
-make test
-make install
-perl -I$HOME/perl5/lib/perl5 -Mlocal::lib >> $HOME/.bashrc
+export PYTHONPATH=$(pwd)/python:$PYTHONPATH
 ```
 
 ## Compiling Galacticus ##

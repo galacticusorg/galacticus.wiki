@@ -39,18 +39,25 @@ is simply the `make` command telling you that, because an error occurred (in try
 
 ## Errors from the pre-processor
 
-You may also see errors that originate from Galacticus' pre-processor itself, which typically look something like:
+You may also see errors that originate from Galacticus' pre-processor itself.  These appear as Python tracebacks ending with a raised exception; an illustrative example is:
 ```
-foo: no matching unit closer was found for opener 'function bar(a,b,c) result(self)' at ./perl/Galacticus/Build/Baz.pm line 354, <$code> line 78
+Traceback (most recent call last):
+  ...
+  File "./python/Galacticus/Build/Baz.py", line 354, in foo
+    raise ValueError("no matching unit closer was found for opener 'function bar(a,b,c) result(self)'")
+ValueError: no matching unit closer was found for opener 'function bar(a,b,c) result(self)'
 ```
 
-These can be identified by the path `perl/Galacticus/Build` which corresponds to the pre-processor. In the above, `foo` indicates the name of the preprocessor function which identified the error, and `./perl/Galacticus/Build/Baz.pm` indicates the file in which that function can be found. The error message itself is, in this case, `no matching unit closer was found for opener 'function bar(a,b,c) result(self)'` (which means that a `function` statement in a source file had no matching `end function` line).
+These can be identified by the `python/Galacticus/Build` path in the traceback, which corresponds to the pre-processor.  In the above, `foo` indicates the name of the preprocessor function which identified the error, and `./python/Galacticus/Build/Baz.py` indicates the file in which that function can be found.  The error message itself is, in this case, `no matching unit closer was found for opener 'function bar(a,b,c) result(self)'` (which means that a `function` statement in a source file had no matching `end function` line).
 
 # Common error messages
 
 ## Missing (or misnamed) function closer
 
-`Build_Children: no matching unit closer was found for opener 'function foo(a,b,c) result(self)' at /galacticus/perl/Galacticus/Build/SourceTree.pm line XYZ, <$code> line ABC.`
+```
+ValueError: Build_Children: no matching unit closer was found for opener 'function foo(a,b,c) result(self)'
+```
+(raised from `python/Galacticus/Build/SourceTree.py`)
 
 This error means that the preprocessor could not find a matching closer line in a source file. An _opener_ is a line which begins a function (or subroutine, or module, or other code unit), such as `function foo` in the above. Every such opener must have a matching _closer_, in this case `end function foo`.
 
@@ -110,10 +117,12 @@ To fix this error, find the constructor function that you intended to call and c
 ## `Parse_Directives` failed to parse
 
 ```
-Parse_Directives: failed parsing with message:
-
-mismatched tag at line 12, column 2, byte 579 at perl5/lib/perl5/x86_64-linux-thread-multi/XML/Parser.pm line 187.
-
+Traceback (most recent call last):
+  ...
+  File "python/Galacticus/Build/Directives.py", line 134, in _parse_xml_block
+    raise RuntimeError(
+RuntimeError: extract_directives: failed parsing XML while extracting directive 'functionClass' from 'source/star_formation.rates.disks.F90': mismatched tag: line 12, column 2
+XML content was:
 <functionClass>
 <name>starFormationRateDisks</name>
 <descriptiveName>Rates for star formation in disks.</descriptiveName>
@@ -126,9 +135,6 @@ mismatched tag at line 12, column 2, byte 579 at perl5/lib/perl5/x86_64-linux-th
 <selfTarget>yes</selfTarget>
 <argument>type(treeNode), intent(inout), target :: node</argument>
 </functionClass>
-
-mismatched tag at line 12, column 2, byte 579 at perl5/lib/perl5/x86_64-linux-thread-multi/XML/Parser.pm line 187.
-        ...propagated at perl/Galacticus/Build/SourceTree/Parse/Directives.pm line 101, <$code> line 19.
 ```
 
 This is an error message from the pre-processor. The pre-processor was attempting to parse a block of XML embedded in a Galacticus source file, but parsing that XML failed. The error message will include the XML that was being parsed (in the above, the section starting `<functionClass>`), and, below this, the error message reported by the XML parser. In this particular case, the XML parser reports `mismatched tag at line 12, column 2`. Looking at this line in the block of XML above we see that we have a closing `</functionClass>` tag, but this does not match the currently open tag, `<method>` - that means we are missing a closing `</method>` tag here. 

@@ -142,96 +142,18 @@ sudo cp lib/* /usr/local/lib/.
 sudo cp -R include/* /usr/local/include/.
 ```
 
-## Install CPAN
+## Install Python dependencies
 
-During this, and all subsequent Perl module installs, accept all defaults (you can just press `enter` at each prompt):
-```
-sudo perl -MCPAN -e shell
-sudo perl -MCPAN  -e 'install Bundle::CPAN'
-```	
+Galacticus uses Python during compilation to preprocess the source code, and ships various Python scripts under `scripts/` for analysis and pipeline tasks.  Python ≥ 3.9 is required.
 
-## Install various Perl modules
+The Python package `galacticus` (declared in the top-level `pyproject.toml`) installs the modules under `python/` onto the Python import path together with their third-party dependencies — `numpy`, `scipy`, `h5py`, `lxml`, `matplotlib`, `requests`, `PyYAML`, `GitPython`, `PyPDF2`, `termcolor` — via a single editable install run from the cloned repository's root:
+```
+pip3 install -e .
+```
+This is sufficient for compiling Galacticus and running its supporting scripts.  Two optional extras are also available:
 
-First, install `CPAN`:
-```
-if [[ "${ver}" -ge 14 ]]; then
-    sudo port install openssl11
-    export OPENSSL_PREFIX=/opt/local/libexec/openssl11
-fi
-curl -L https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-1.90.tar.gz --output Net-SSLeay-1.90.tar.gz
-tar xvfz Net-SSLeay-1.90.tar.gz
-cd Net-SSLeay-1.90
-perl Makefile.PL
-make -j
-sudo make install
-cd ..
-rm -rf Net-SSLeay-1.90.tar.gz Net-SSLeay-1.90
-curl -L https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-1.966.tar.gz --output IO-Socket-SSL-1.966.tar.gz
-tar xvfz IO-Socket-SSL-1.966.tar.gz
-cd IO-Socket-SSL-1.966
-perl Makefile.PL
-make -j
-sudo make install
-cd ..
-rm -rf IO-Socket-SSL-1.966.tar.gz IO-Socket-SSL-1.966
-curl -L https://cpan.metacpan.org/authors/id/M/MK/MKODERER/Sys-CPU-0.52.tar.gz --output Sys-CPU-0.52.tar.gz
-tar xvfz Sys-CPU-0.52.tar.gz
-cd Sys-CPU-0.52
-perl Makefile.PL CCFLAGS=-Wno-error=implicit-function-declaration
-make -j
-sudo make install
-cd ..
-rm -rf Sys-CPU-0.52.tar.gz Sys-CPU-0.52
-sudo perl -MCPAN -e 'install Bundle::CPAN'
-```
-
-Next install modules. If the command reports something like:
-```
-Can't locate object method "install" via package "Cwd" at -e line 1.
-```
-just ignore it - it means you already have the package installed.
-
-```
-if [[ "${ver}" -eq 14 ]]; then
-    PERLCFLAGS=-I/Library/Developer/CommandLineTools/SDKs/MacOSX14.2.sdk/System/Library/Perl/5.30/darwin-thread-multi-2level/CORE perl -MCPAN -e 'force("install","Alien::Base::Wrapper")'
-else
-    PERLCFLAGS=
-fi
-sudo perl -MCPAN -e 'force("install","NestedMap")'
-sudo perl -MCPAN -e 'force("install","Scalar::Util")'
-sudo perl -MCPAN -e 'force("install","Term::ANSIColor")'
-sudo perl -MCPAN -e 'force("install","Text::Table")'
-sudo perl -MCPAN -e 'force("install","ExtUtils::ParseXS")'
-sudo perl -MCPAN -e 'force("install","Path::Tiny")'
-sudo perl -MCPAN -e 'force("install","PkgConfig")'
-sudo CFLAGS=${PERLCFLAGS} perl -MCPAN -e 'force("install","Alien::Base::Wrapper")'
-sudo  perl -MCPAN -e 'force("install","Alien::Libxml2")'
-sudo perl -MCPAN -e 'force("install","XML::LibXML::SAX")'
-sudo perl -MCPAN -e 'force("install","XML::LibXML::SAX::Parser")'
-if [[ "${ver}" -ge 12 ]]; then
-    # For OS versions 12 and above we need to ensure that the ParserDetails.ini is set up.
-    sudo perl -MXML::SAX -e "XML::SAX->add_parser('XML::SAX::PurePerl')->save_parsers()" || true
-    sudo perl -MXML::SAX -e "XML::SAX->add_parser('XML::LibXML::SAX::Parser')->save_parsers()" 
-    sudo perl -MXML::SAX -e "XML::SAX->add_parser('XML::LibXML::SAX')->save_parsers()" 
-fi
-sudo perl -MCPAN -e 'force("install","XML::LibXML")'
-sudo perl -MCPAN -e 'force("install","Text::Template")'
-sudo perl -MCPAN -e 'force("install","Text::Levenshtein")'
-sudo perl -MCPAN -e 'force("install","List::Uniq")'
-sudo perl -MCPAN -e 'force("install","IO::Util")'
-sudo perl -MCPAN -e 'force("install","Class::Util")'
-sudo perl -MCPAN -e 'force("install","CGI::Builder")'
-sudo perl -MCPAN -e 'force("install","Simple")'
-sudo perl -MCPAN -e 'force("install","Readonly")'
-sudo perl -MCPAN -e 'force("install","File::Slurp")'
-sudo perl -MCPAN -e 'force("install","XML::Simple")'
-sudo CFLAGS=${PERLCFLAGS} perl -MCPAN -e 'force("install","List::MoreUtils")'
-sudo perl -MCPAN -e 'force("install","Clone")'
-sudo perl -MCPAN -e 'force("install","IO::Scalar")'
-sudo perl -MCPAN -e 'force("install","Regexp::Common")'
-sudo perl -MCPAN -e 'force("install","LaTeX::Encode")'
-sudo perl -MCPAN -e 'force("install","Sub::Identify")'
-```
+* `pip3 install -e '.[emulation]'` — adds dependencies needed by the emulator pipelines under `scripts/emulation/`.
+* `pip3 install -e '.[test]'` — adds `pytest` for running the Python unit-test suite.
 
 ## Install Galacticus
 
