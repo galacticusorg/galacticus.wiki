@@ -18,17 +18,17 @@ will run the command `make install` as root, but ensuring that the relevant envi
 
 ## Compilers ##
 
-Galacticus is usually built using the GCC compiler. Currently a very recent version of GCC is needed to support the Fortran 2003/2008 features which Galacticus uses. It is recommended to use [GCC 12](https://gcc.gnu.org/gcc-12/criteria.html) - earlier versions contain compiler bugs which will prevent Galacticus from being compiled, and later versions are currently not compatible with Galacticus. Currently, GCC 12 should be compiled from source, as follows:
+Galacticus is usually built using the GCC compiler. Currently a very recent version of GCC is needed to support the Fortran 2003/2008 features which Galacticus uses. It is recommended to use [GCC 16](https://gcc.gnu.org/gcc-16/criteria.html) - earlier versions are not compatiable with Galacticus and will not compile it. Later versions may also work, but have not been extensively tested. Currently, GCC 16 can be compiled from source, as follows:
 
 
 ```
-wget https://bigsearcher.com/mirrors/gcc/snapshots/12-20210426/gcc-12-20210426.tar.xz
-tar xvf gcc-12-20210426.tar.xz
-cd gcc-12-20210426
+wget https://ftp.gnu.org/gnu/gcc/gcc-16.0.1/gcc-16.0.1.tar.gz
+tar xvf gcc-16.0.1.tar.gz
+cd gcc-16.0.1
 ./contrib/download_prerequisites
 cd..
-mkdir gcc-12-20210426-build
-cd gcc-12-20210426-build
+mkdir gcc-build
+cd gcc-build
 ../gcc/configure --prefix=$INSTALL_PATH --enable-languages=c,c++,fortran --disable-multilib
 make -j8
 make -j8 install

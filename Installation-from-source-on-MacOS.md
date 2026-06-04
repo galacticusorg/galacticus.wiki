@@ -42,10 +42,18 @@ rm ./MacPorts-${macportsbase}.pkg
 
 ## Install GCC
 
-A recent GCC is required to build Galacticus. The following will install version 12 with an `-mp-12` suffix on the executables to avoid possible conflict with other installations of GCC on your system.
+A recent GCC is required to build Galacticus. The following will install version 16 with an `-16` suffix on the executables to avoid possible conflict with other installations of GCC on your system.
 ```
-sudo port install gcc12
+brew install gcc16
 ```
+
+:warning: (06/04/2026) A "bottle" for GCC 16 has not yet been created by HomeBrew :warning:
+
+So the above command will currently not work. Until a bottle is created, you can install the very latest GCC from HomeBrew using:
+```
+brew install gcc --HEAD
+```
+Note that this will need to build from source which can be very slow.
 
 ## Install Guile
 
@@ -67,7 +75,7 @@ curl -L https://github.com/galacticusorg/libmatheval/releases/download/latest/li
 tar xvfz libmatheval-1.1.13.tar.gz
 cd libmatheval-1.1.13
 sed -E -i~ s/"#undef HAVE_SCM_T_BITS"/"#define HAVE_SCM_T_BITS 1"/ config.h.in
-CC=gcc-mp-12 ./configure --prefix=/usr/local
+CC=gcc-mp-16 ./configure --prefix=/usr/local
 make -j
 sudo make install
 cd ..
@@ -79,7 +87,7 @@ rm -rf libmatheval-1.1.13.tar.gz libmatheval-1.1.13
 curl -L http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz --output qhull-2020-src-8.0.2.tgz
 tar xvfz qhull-2020-src-8.0.2.tgz
 cd qhull-2020.2
-make -j CC=gcc-mp-12 CXX=g++-mp-12
+make -j CC=gcc-mp-16 CXX=g++-mp-16
 sudo make install
 cd ..
 rm -rf qhull-2020-src-8.0.2.tgz qhull-2020.2
@@ -109,7 +117,7 @@ rm -rf hdf5-1.14.5 hdf5-1.14.5.tar.gz
 curl -L https://github.com/galacticusorg/fox/archive/refs/tags/v4.1.3.tar.gz --output FoX-4.1.3.tar.gz
 tar xvfz FoX-4.1.3.tar.gz
 cd fox-4.1.3
-FC=gfortran-mp-12 ./configure --prefix=/usr/local
+FC=gfortran-mp-16 ./configure --prefix=/usr/local
 make -j
 sudo make install
 cd ..
@@ -122,7 +130,7 @@ rm -rf fox-4.1.3 FoX-4.1.3.tar.gz
 curl -L ftp://ftp.fftw.org/pub/fftw/fftw-3.3.4.tar.gz --output fftw-3.3.4.tar.gz
 tar xvfz fftw-3.3.4.tar.gz
 cd fftw-3.3.4
-F77=gfortran-mp-12 CC=gcc-mp-12 ./configure --prefix=/usr/local
+F77=gfortran-mp-16 CC=gcc-mp-16 ./configure --prefix=/usr/local
 make -j
 sudo make install
 cd ..
@@ -161,9 +169,9 @@ This is sufficient for compiling Galacticus and running its supporting scripts. 
 git clone https://github.com/galacticusorg/galacticus.git
 cd galacticus
 export GALACTICUS_EXEC_PATH=`pwd`
-export FCCOMPILER=gfortran-mp-12
-export CCOMPILER=gcc-mp-12
-export CPPCOMPILER=g++-mp-12
+export FCCOMPILER=gfortran-mp-16
+export CCOMPILER=gcc-mp-16
+export CPPCOMPILER=g++-mp-16
 export LIBRARY_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/lib
 export GALACTICUS_FCFLAGS="-fintrinsic-modules-path /usr/local/include -fintrinsic-modules-path /usr/local/finclude -L/usr/local/lib -L/opt/local/lib -I/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/include"
 if [[ "${ver}" -eq 13 ]]; then

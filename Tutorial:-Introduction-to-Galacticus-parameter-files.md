@@ -381,7 +381,7 @@ It is also possible to reference the values of other parameters to use as variab
   <cosmologyParameters value="simple">
     <HubbleConstant  value="67.36000"/>
     <OmegaMatter     value=" 0.31530"/>
-    <OmegaDarkEnergy value="=1.0-[.::OmegaMatter]"/>
+    <OmegaDarkEnergy value="=1.0-[./OmegaMatter]"/>
     <OmegaBaryon     value=" 0.04930"/>
     <temperatureCMB  value=" 2.72548"/>
   </cosmologyParameters>
@@ -390,14 +390,14 @@ It is also possible to reference the values of other parameters to use as variab
 ```
 Here, the value of `OmegaDarkEnergy` is set to equal `1.0` minus the value of `OmegaMatter` - thereby enforcing a flat universe, i.e. $\Omega_\mathrm{m}+\Omega_\Lambda=1$. 
 
-Multiple levels of the parameter structure can be navigated by separating parameter names by `::`.
+Multiple levels of the parameter structure can be navigated by separating parameter names by `/`.
 
-Paths to parameters can be relative to the location of the current parameter by prefixing the parameter name with `.::` as in the above, and you can navigate to higher levels in the parameter hierarchy using `..::` (i.e. `.` and `..` work similarly to their counterparts in the Unix `cd` command for navigating directories). If neither `.::` or `..::` is found at the start of the path, the path is assumed to start from the top of the parameter file. 
+Paths to parameters can be relative to the location of the current parameter by prefixing the parameter name with `./` as in the above, and you can navigate to higher levels in the parameter hierarchy using `../` (i.e. `.` and `..` work similarly to their counterparts in the Unix `cd` command for navigating directories). If neither `./` or `../` is found at the start of the path, the path is assumed to start from the top of the parameter file. 
 
 So, in the above example each of:
-1. `OmegaDarkEnergy value="=1.0-[.::OmegaMatter]"/>`
-2. `OmegaDarkEnergy value="=1.0-[cosmologyParameters::OmegaMatter]"/>`
-3. `OmegaDarkEnergy value="=1.0-[.::..::cosmologyParameters::OmegaMatter]"/>`
+1. `OmegaDarkEnergy value="=1.0-[./OmegaMatter]"/>`
+2. `OmegaDarkEnergy value="=1.0-[cosmologyParameters/OmegaMatter]"/>`
+3. `OmegaDarkEnergy value="=1.0-[./../cosmologyParameters/OmegaMatter]"/>`
 would achieve the same result (although the last one is a contrived example!).
 
 ## Referencing other parameters
