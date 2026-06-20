@@ -1,4 +1,7 @@
-Some additional datasets, which are too large to be stored as part of the Galactcus repository on GitHub, are made available through Zenodo. These include:
+# This page has moved
 
-* [Simple Stellar Population Datasets](https://github.com/galacticusorg/galacticus/wiki/Simple-Stellar-Population-Datasets)
-* [Dust Compendium Datasets](https://github.com/galacticusorg/galacticus/wiki/Dust-Compendium-Datasets)
+This content is now part of the Galacticus documentation on ReadTheDocs:
+
+### ➡️ **[Open this page on ReadTheDocs](https://galacticus.readthedocs.io/en/latest/manuals/user-guide/data/index.html)**
+
+The full Galacticus documentation now lives at **[galacticus.readthedocs.io](https://galacticus.readthedocs.io/en/latest/)**.

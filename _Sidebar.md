@@ -1,3 +1,7 @@
+### 📖 [Full documentation on ReadTheDocs](https://galacticus.readthedocs.io/en/latest/)
+
+---
+
 <ul>
   <li><details><summary>Installation</summary>
     <ul>

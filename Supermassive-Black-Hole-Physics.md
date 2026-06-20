@@ -1,14 +1,7 @@
-Below is a flowchart indicating the physical components and processes that typically occur in the evolution of supermassive black holes. (Galacticus is highly modular - many different components and processes can be included and excluded - this is intended just as a typical example.)
+# This page has moved
 
-```mermaid
-flowchart LR
-    IGM
-    CGM[<a href='https://github.com/galacticusorg/galacticus/wiki/CGM-Physics' style='text-decoration: none'>CGM</a>]
-    Spheroid
-    Disk[Accretion disk]
-    SMBH
-    CGM -- accretion --> SMBH
-    Spheroid -- accretion --> SMBH
-    Disk -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.accretionDisks' style='text-decoration: none'>energy input</a>| Spheroid -- outflow --> CGM
-    Disk -->|<a href='https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus_Physics.pdf#physics.accretionDisks' style='text-decoration: none'>energy input</a>| CGM -- outflow --> IGM
-```
+This content is now part of the Galacticus documentation on ReadTheDocs:
+
+### ➡️ **[Open this page on ReadTheDocs](https://galacticus.readthedocs.io/en/latest/manuals/physics/overview/black-holes.html)**
+
+The full Galacticus documentation now lives at **[galacticus.readthedocs.io](https://galacticus.readthedocs.io/en/latest/)**.
