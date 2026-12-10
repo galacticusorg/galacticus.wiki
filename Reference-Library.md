@@ -6,15 +6,15 @@ The following are a collection of useful reference works (papers, presentations,
 
 # Linear growth of structure
 
-* Chapter 3 of Tom Theuns' course notes on [physical cosmology](https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) has a detailed derivation of the growth of small perturbations in an expanding universe
+* Chapter 3 of Tom Theuns' course notes on [physical cosmology](https://web.archive.org/web/20240615210952/https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) has a detailed derivation of the growth of small perturbations in an expanding universe
 
 # Power spectra
 
-* Chapter 3 of Tom Theuns' course notes on [physical cosmology](https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) explains how the power spectrum is defined and computed
+* Chapter 3 of Tom Theuns' course notes on [physical cosmology](https://web.archive.org/web/20240615210952/https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) explains how the power spectrum is defined and computed
 
 # Nonlinear collapse
 
-* Chapter 4 of Tom Theuns' course notes on [physical cosmology](https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) derives solutions for spherical collapse of nonlinear perturbations
+* Chapter 4 of Tom Theuns' course notes on [physical cosmology](https://web.archive.org/web/20240615210952/https://icc.dur.ac.uk/~tt/Lectures/UA/L4/cosmology.pdf) derives solutions for spherical collapse of nonlinear perturbations
 
 # Dark matter
 
