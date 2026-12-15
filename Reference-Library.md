@@ -2,7 +2,7 @@ The following are a collection of useful reference works (papers, presentations,
 
 # Cosmology
 
-* "[Introduction to Cosmology](https://assa.saao.ac.za/wp-content/uploads/sites/23/2018/08/Ryden_IntroCosmo.pdf)" - Barbara Ryden's upper-level undergrad textbook - a nice introduction to the basics of cosmology
+* "[Introduction to Cosmology](https://web.archive.org/web/20260412165737/https://assa.saao.ac.za/wp-content/uploads/sites/23/2018/08/Ryden_IntroCosmo.pdf)" - Barbara Ryden's upper-level undergrad textbook - a nice introduction to the basics of cosmology
 
 # Linear growth of structure
 

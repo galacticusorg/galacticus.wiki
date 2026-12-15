@@ -16,7 +16,7 @@ Galacticus is a semi-analytic model of galaxy formation — a toolkit for modeli
 * [Bundled source code](https://github.com/galacticusorg/galacticus/archive/master.zip)
 * [Statically-linked binary (Linux x86_64)](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/Galacticus.exe)
 * [Bundled datasets](https://github.com/galacticusorg/datasets/archive/master.zip)
-* [Bundled external tools](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/tools.tar.bz2)
+* [Bundled external tools](https://github.com/galacticusorg/galacticus/releases/download/bleeding-edge/tools.tar.zst)
 
 ## Getting help
 
